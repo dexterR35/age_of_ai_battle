@@ -1,12 +1,10 @@
 // Main menu: battle setup, API keys and models, codex.
 import { AI, AI_KEYS, CIVS, PLAYER_COLORS, MAP_TYPES, PROVIDERS, UNITS, BUILDINGS, GOVERNMENTS, DOCTRINES, DEPARTMENTS, AGES, RITES } from '../config.js';
 import { listReplays, deleteReplay, importReplay, downloadJSON } from '../replay.js';
-import { schedule, applyElo, rankResult, ELO_START } from '../tourney.js';
-import { addRecords, loadPrices, savePrices } from '../records.js';
+import { loadPrices, savePrices } from '../records.js';
 import { DEFAULT_PRICES } from '../analytics.js';
 const fmtMin = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ELO_LS = 'aoai-elo';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
@@ -19,38 +17,46 @@ export class Menu {
   constructor(onStart, onReplay) {
     this.onStart = onStart; this.onReplay = onReplay;
     const saved = load();
-    this.keys = saved.keys || {};
-    this.remember = !!saved.remember;
+    this.keyStatus = {};
     this.models = saved.models || {};
     this.setup = saved.setup || null;
     this.mapType = this.setup?.mapType || 'continental';
     this.players = this.setup?.players || this.defaultPlayers(4);
     this.bind();
-    this.renderMaps(); this.renderPlayers(); this.renderKeys(); this.renderCodex(); this.renderReplays(); this.initTourney();
+    this.renderMaps(); this.renderPlayers(); this.renderKeys(); this.renderCodex(); this.renderReplays();
     $('#opt-seed').value = (Math.random() * 1e6) | 0;
     if (this.setup) for (const [id, k] of [['#opt-budget', 'budget'], ['#opt-smart', 'smart'], ['#opt-defeat', 'defeat'], ['#opt-llm', 'llmInterval'], ['#opt-victory', 'victory'], ['#opt-size', 'size'], ['#opt-mode', 'mode'], ['#opt-res', 'resources'], ['#opt-peace', 'peace'], ['#opt-speed', 'speed']]) if (this.setup[k] != null) $(id).value = this.setup[k];
-    fetch('/api/env-keys').then(r => r.json()).then(e => { this.envKeys = e; this.renderKeys(); }).catch(() => {});
+    this.refreshKeys();
   }
-  defaultPlayers(n) { return AI_KEYS.slice(0, n).map((k, i) => ({ ai: k, civ: AI[k].civ, color: i, team: i % 2, live: false })); }
+  defaultPlayers(n) { return AI_KEYS.slice(0, n).map((k, i) => ({ ai: k, civ: AI[k].civ, color: i, team: i % 2 })); }
   show(which = 'home') {
     $('#menu').classList.remove('hidden');
-    for (const p of ['home', 'setup', 'keys', 'codex', 'replays', 'tourney']) $('#menu-' + p).classList.toggle('hidden', p !== which);
+    for (const p of ['home', 'setup', 'keys', 'codex', 'replays', 'league']) $('#menu-' + p).classList.toggle('hidden', p !== which);
     if (which === 'replays') this.renderReplays();
+    if (which === 'league') this.renderLeague();
+    if (which === 'keys' || which === 'setup') this.refreshKeys();
   }
   hide() { $('#menu').classList.add('hidden'); }
   bind() {
     document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => this.show(b.dataset.go));
     $('#reseed').onclick = () => { $('#opt-seed').value = (Math.random() * 1e6) | 0; };
-    $('#addp').onclick = () => { if (this.players.length >= 8) return; const used = new Set(this.players.map(p => p.ai)); const k = AI_KEYS.find(a => !used.has(a)) || AI_KEYS[this.players.length % 8]; const usedC = new Set(this.players.map(p => p.color)); this.players.push({ ai: k, civ: AI[k].civ, color: [...Array(8).keys()].find(c => !usedC.has(c)), team: this.players.length % 2, live: false }); this.renderPlayers(); };
+    $('#addp').onclick = () => { if (this.players.length >= 8) return; const used = new Set(this.players.map(p => p.ai)); const k = AI_KEYS.find(a => !used.has(a)) || AI_KEYS[this.players.length % 8]; const usedC = new Set(this.players.map(p => p.color)); this.players.push({ ai: k, civ: AI[k].civ, color: [...Array(8).keys()].find(c => !usedC.has(c)), team: this.players.length % 2 }); this.renderPlayers(); };
     $('#all8').onclick = () => { this.players = this.defaultPlayers(8); this.renderPlayers(); };
-    $('#duel').onclick = () => { this.players = [{ ai: 'claude', civ: AI.claude.civ, color: 0, team: 0, live: false }, { ai: 'chatgpt', civ: AI.chatgpt.civ, color: 1, team: 1, live: false }]; $('#opt-size').value = '256'; this.renderPlayers(); };
+    $('#duel').onclick = () => { this.players = [{ ai: 'claude', civ: AI.claude.civ, color: 0, team: 0 }, { ai: 'chatgpt', civ: AI.chatgpt.civ, color: 1, team: 1 }]; $('#opt-size').value = '256'; this.renderPlayers(); };
     $('#opt-mode').onchange = () => this.renderPlayers();
     $('#start').onclick = () => this.start();
     $('#quick8').onclick = () => { this.players = this.defaultPlayers(8); this.mapType = 'continental'; $('#opt-size').value = '512'; $('#opt-mode').value = 'ffa'; this.renderPlayers(); this.renderMaps(); this.start(); };
-    $('#remember').checked = this.remember;
-    $('#remember').onchange = () => { this.remember = $('#remember').checked; this.persist(); };
+    $('#lg-refresh').onclick = () => this.renderLeague();
   }
-  persist() { save({ remember: this.remember, keys: this.remember ? this.keys : {}, models: this.models, setup: this.setup }); }
+  persist() { save({ models: this.models, setup: this.setup }); }
+  // which providers have a key on the server (the keys themselves never come back)
+  refreshKeys() { return fetch('/api/keys').then(r => r.json()).then(st => { this.keyStatus = st; this.renderBadges(); this.renderPlayers(); }).catch(() => {}); }
+  async saveKey(provider, key) {
+    const r = await fetch('/api/keys', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ provider, key }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Could not save the key');
+    this.keyStatus = d; this.renderBadges(); this.renderPlayers();
+  }
+  seat(p) { const a = AI[p.ai]; return { provider: this.models[p.ai + ':p'] || a.provider, model: this.models[p.ai] || a.model }; }
   renderMaps() {
     const box = $('#map-types'); box.innerHTML = '';
     for (const [k, m] of Object.entries(MAP_TYPES)) {
@@ -68,7 +74,7 @@ export class Menu {
       const row = el('div', { class: 'prow' });
       const sw = el('div', { class: 'sw', title: 'Change colour', style: `background:${PLAYER_COLORS[p.color].hex}` });
       sw.onclick = () => { const used = new Set(this.players.map(q => q.color)); let c = p.color; do { c = (c + 1) % 8; } while (used.has(c) && c !== p.color); p.color = c; this.renderPlayers(); };
-      const ai = el('select'); for (const k of AI_KEYS) ai.appendChild(el('option', { value: k, ...(k === p.ai ? { selected: '' } : {}) }, `${AI[k].name} — ${AI[k].style}`));
+      const ai = el('select', { title: 'Seat: name and default model' }); for (const k of AI_KEYS) ai.appendChild(el('option', { value: k, ...(k === p.ai ? { selected: '' } : {}) }, AI[k].name));
       ai.onchange = () => { p.ai = ai.value; p.civ = AI[p.ai].civ; this.renderPlayers(); };
       const civ = el('select'); civ.appendChild(el('option', { value: 'random' }, '🎲 Random nation'));
       for (const [k, c] of Object.entries(CIVS)) civ.appendChild(el('option', { value: k, ...(k === p.civ ? { selected: '' } : {}) }, `${c.name} (${c.kind})`));
@@ -76,8 +82,9 @@ export class Menu {
       const team = el('select', { class: 'teamsel' }); for (let t = 0; t < 4; t++) team.appendChild(el('option', { value: t, ...(t === p.team ? { selected: '' } : {}) }, `Team ${t + 1}`));
       team.onchange = () => { p.team = +team.value; };
       if (!teams) team.disabled = true;
-      const live = el('label', { class: 'live', title: `Use the real ${prof.name} API (${this.models[p.ai] || prof.model})` }, `<input type="checkbox" ${p.live ? 'checked' : ''}/> Live`);
-      live.querySelector('input').onchange = e => { p.live = e.target.checked; };
+      const st = this.seat(p), ready = !!this.keyStatus[st.provider];
+      const live = el('span', { class: 'live' + (ready ? '' : ' missing'), title: ready ? 'This model rules the nation' : `No ${PROVIDERS[st.provider]} key saved: add it under AI Keys & Models` }, `🧠 ${escH(st.model)}${ready ? '' : ' · no key'}`);
+      void prof;
       const x = el('button', { class: 'x', title: 'Remove' }, '✕'); x.onclick = () => { if (this.players.length > 2) { this.players.splice(i, 1); this.renderPlayers(); } };
       row.append(sw, ai, civ, team, live, x);
       const C = CIVS[p.civ];
@@ -89,14 +96,13 @@ export class Menu {
     const box = $('#keys'); box.innerHTML = '';
     for (const [k, name] of Object.entries(PROVIDERS)) {
       const row = el('div', { class: 'krow' });
-      const env = this.envKeys?.[k];
       row.appendChild(el('div', {}, `<b>${name}</b>`));
-      const inp = el('input', { type: 'password', placeholder: k === 'custom' ? 'API key for your OpenAI-compatible server' : env ? 'Using server environment key' : 'API key', value: this.keys[k] || '', autocomplete: 'off' });
-      inp.oninput = () => { this.keys[k] = inp.value.trim(); this.persist(); this.renderBadges(); };
-      row.appendChild(inp);
-      row.appendChild(el('span', { class: 'badge', 'data-badge': k }));
+      const inp = el('input', { type: 'password', placeholder: 'Paste a key and press Save', autocomplete: 'off' });
+      const saveB = el('button', { class: 'btn small' }, 'Save'), del = el('button', { class: 'btn ghost small', title: 'Remove the saved key' }, 'Remove');
+      saveB.onclick = async () => { if (!inp.value.trim()) return; saveB.disabled = true; try { await this.saveKey(k, inp.value.trim()); inp.value = ''; } catch (e) { alert(e.message); } saveB.disabled = false; };
+      del.onclick = async () => { try { await this.saveKey(k, ''); } catch (e) { alert(e.message); } };
+      row.append(inp, el('span', { class: 'badge', 'data-badge': k }), saveB, del);
       box.appendChild(row);
-      if (k === 'custom') { const r2 = el('div', { class: 'krow' }); r2.appendChild(el('div', {}, 'Custom base URL')); const u = el('input', { type: 'text', placeholder: 'http://localhost:11434/v1', value: this.keys.customUrl || '' }); u.oninput = () => { this.keys.customUrl = u.value.trim(); this.persist(); }; r2.append(u, el('span')); box.appendChild(r2); }
     }
     this.renderBadges();
     const mb = $('#models'); mb.innerHTML = '';
@@ -116,7 +122,14 @@ export class Menu {
       row.append(prov, mi, pin, pout); mb.appendChild(row);
     }
   }
-  renderBadges() { document.querySelectorAll('[data-badge]').forEach(b => { const k = b.dataset.badge; const ok = this.keys[k] || this.envKeys?.[k]; b.className = 'badge' + (ok ? ' ok' : ''); b.textContent = ok ? (this.keys[k] ? 'key set' : 'env key') : 'no key'; }); }
+  renderBadges() { document.querySelectorAll('[data-badge]').forEach(b => { const st = this.keyStatus[b.dataset.badge]; b.className = 'badge' + (st ? ' ok' : ''); b.textContent = st === 'saved' ? 'key saved' : st === 'env' ? 'env key' : 'no key'; }); }
+  // ------------------------------------------------------------ league: Elo, record, spend and lessons per model; finished matches
+  async renderLeague() {
+    const [table, matches] = await Promise.all([fetch('/api/league').then(r => r.json()).catch(() => []), fetch('/api/matches').then(r => r.json()).catch(() => [])]);
+    $('#league-table').innerHTML = table.length ? `<table class="ladder"><tr><th>#</th><th>Model</th><th>Elo</th><th>Games</th><th>W</th><th>L</th><th>Win %</th><th>Tokens</th><th>Spent</th><th>Lessons</th></tr>${table.map((p, i) => `<tr><td>${i + 1}</td><td><b>${escH(p.id)}</b></td><td>${p.elo}</td><td>${p.games}</td><td>${p.wins}</td><td>${p.losses}</td><td>${p.games ? Math.round(p.wins / p.games * 100) : 0}%</td><td>${(p.tokens / 1000).toFixed(0)}k</td><td>$${(p.cost || 0).toFixed(2)}</td><td>${p.lessons}</td></tr>`).join('')}</table>` : '<p class="hint">No finished matches yet. Every model starts at 1200.</p>';
+    $('#league-matches').innerHTML = matches.length ? matches.slice(0, 60).map(m => `<div class="rep-row"><b>${new Date(m.at).toLocaleString()}</b> · ${escH(m.map)} · ${m.minutes} min · ${m.over?.how ? escH(m.over.how) + ' · ' : ''}${[...m.players].sort((a, b) => a.placement - b.placement).map(p => `${p.placement}. ${escH(p.name)} <small>${escH(p.model)} ${p.eloChange >= 0 ? '+' : ''}${p.eloChange ?? ''} · $${(p.stats?.cost || 0).toFixed(2)} · ${p.stats?.accepted || 0}✓/${p.stats?.rejected || 0}✗</small>`).join(' · ')} <button class="btn ghost small" data-report="${escH(m.id)}">Report JSON</button></div>`).join('') : '<p class="hint">Finished matches appear here.</p>';
+    document.querySelectorAll('[data-report]').forEach(b => b.onclick = async () => { const m = await fetch('/api/matches/' + encodeURIComponent(b.dataset.report)).then(r => r.json()); downloadJSON(m.report || m, `dominion-report-${b.dataset.report}.json`); });
+  }
   renderCodex() {
     const box = $('#codex');
     const t = rows => `<table>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -130,7 +143,6 @@ export class Menu {
       `<div class="cx"><h4>Governments</h4>${t(Object.values(GOVERNMENTS).map(g => [g.name, `Age ${g.age} · ${g.desc}`]))}</div>`,
       `<div class="cx"><h4>Ministries (Council Hall)</h4>${t(Object.values(DEPARTMENTS).map(d => [d.name, Object.entries(d.fx).map(([k, v]) => `${k} ${v > 0 ? '+' : ''}${v}`).join(', ') + ' per level']))}</div>`,
       `<div class="cx"><h4>Invented religions</h4>${t(Object.values(DOCTRINES).map(d => [d.name, `${d.deity}. ${d.desc}`]))}<p class="hint">Rites: ${Object.values(RITES).map(r => `${r.name} (${r.faith} faith)`).join(', ')}.</p></div>`,
-      `<div class="cx"><h4>AI personalities</h4>${t(AI_KEYS.map(k => [AI[k].name, `${AI[k].style} · prefers ${CIVS[AI[k].civ].name}, ${GOVERNMENTS[AI[k].gov].name}`]))}</div>`,
     ].join('');
   }
   // ------------------------------------------------------------ replays
@@ -140,7 +152,7 @@ export class Menu {
     box.innerHTML = list.length ? '' : '<p class="hint">No replays yet. Watch a battle; it is saved when it ends or when you return to the menu.</p>';
     for (const r of list) {
       const s = r.summary || {};
-      const row = el('div', { class: 'reprow' }, `<div><b>${(s.players || []).map(p => `<span style="color:${p.color}">${escH(p.name)}${p.live ? ' 🧠' : ''}</span>`).join(' · ')}</b>
+      const row = el('div', { class: 'reprow' }, `<div><b>${(s.players || []).map(p => `<span style="color:${p.color}">${escH(p.name)}</span>`).join(' · ')}</b>
         <div class="hint">${new Date(r.date).toLocaleString()} · ${escH(s.map || '')} ${s.size || ''} · ${fmtMin(s.time || 0)} · ${s.winners?.length ? '🏆 ' + escH(s.winners.join(' & ')) + ' (' + escH(s.how) + ')' : escH(s.how || 'unfinished')}</div></div>`);
       const watch = el('button', { class: 'btn primary small' }, '▶ Watch'); watch.onclick = () => this.onReplay(r);
       const dl = el('button', { class: 'btn small' }, '💾'); dl.title = 'Download file'; dl.onclick = () => downloadJSON(r, `dominion-replay-${r.setup.seed}.json`);
@@ -152,59 +164,6 @@ export class Menu {
     if (f && !f.onchange) f.onchange = () => { const file = f.files[0]; if (!file) return; file.text().then(t => { try { importReplay(t); this.renderReplays(); } catch (e) { alert('Could not open this replay: ' + e.message); } f.value = ''; }); };
   }
 
-  // ------------------------------------------------------------ tournament
-  initTourney() {
-    const box = $('#t-ais'); if (!box) return;
-    box.innerHTML = AI_KEYS.map(k => `<label class="check"><input type="checkbox" value="${k}" checked /> ${AI[k].name} <small>${AI[k].style}</small></label>`).join('');
-    const wsel = $('#t-workers'), cores = Math.max(1, (navigator.hardwareConcurrency || 4) - 1);
-    for (let i = 1; i <= Math.min(8, cores); i++) wsel.appendChild(el('option', { value: i, ...(i === Math.min(4, cores) ? { selected: '' } : {}) }, String(i)));
-    $('#t-run').onclick = () => this.running ? this.stopTourney() : this.runTourney();
-    $('#t-reset').onclick = () => { try { localStorage.removeItem(ELO_LS); } catch { /* ignore */ } this.renderLadder(); };
-    this.renderLadder();
-  }
-  ladder() { try { return JSON.parse(localStorage.getItem(ELO_LS) || '{}'); } catch { return {}; } }
-  renderLadder(live) {
-    const t = this.ladder(), rows = Object.entries(t).sort((a, b) => b[1].elo - a[1].elo);
-    $('#t-ladder').innerHTML = rows.length ? `<table class="ladder"><tr><th>#</th><th>AI</th><th>Elo</th><th>Wins</th><th>Games</th><th>Win %</th></tr>${rows.map(([k, r], i) => `<tr><td>${i + 1}</td><td><b>${AI[k]?.name || k}</b> <small>${AI[k]?.style || ''}</small></td><td>${Math.round(r.elo)}${live?.[k] ? ` <small class="${live[k] > 0 ? 'up' : 'down'}">${live[k] > 0 ? '+' : ''}${Math.round(live[k])}</small>` : ''}</td><td>${r.wins}</td><td>${r.games}</td><td>${r.games ? Math.round(r.wins / r.games * 100) : 0}%</td></tr>`).join('')}</table>` : `<p class="hint">No rated games yet. Everyone starts at ${ELO_START}.</p>`;
-  }
-  runTourney() {
-    const ais = [...document.querySelectorAll('#t-ais input:checked')].map(i => i.value);
-    const format = $('#t-format').value;
-    if (ais.length < 2) { alert('Pick at least two AIs.'); return; }
-    const list = schedule({ ais, games: +$('#t-games').value, format, size: +$('#t-size').value, timeLimit: +$('#t-min').value, seed: (Math.random() * 1e9) | 0 });
-    const nW = +$('#t-workers').value;
-    this.running = { list, next: 0, done: 0, workers: [], log: [] };
-    $('#t-run').textContent = '■ Stop';
-    const logBox = $('#t-log'); logBox.innerHTML = '';
-    const line = (i, html) => { let d = document.getElementById('tg-' + i); if (!d) { d = el('div', { class: 'tg', id: 'tg-' + i }); logBox.prepend(d); } d.innerHTML = html; };
-    const names = s => s.players.map(p => escH(p.name)).join(' vs ');
-    const launch = w => {
-      const R = this.running; if (!R || R.next >= R.list.length) return;
-      const i = R.next++, setup = R.list[i];
-      line(i, `<span class="hint">#${i + 1} ${escH(setup.mapName)} ${setup.size}</span> ${names(setup)} <span class="hint">· starting…</span>`);
-      w.onmessage = e => {
-        const m = e.data; if (!this.running) return;
-        if (!m.done) { line(i, `<span class="hint">#${i + 1} ${escH(setup.mapName)} ${setup.size}</span> ${names(setup)} <span class="hint">· ${Math.floor(m.progress / 60)} min</span>`); return; }
-        R.done++;
-        if (m.error) line(i, `#${i + 1} failed: ${escH(m.error.slice(0, 200))}`);
-        else {
-          const r = m.result, t = this.ladder(), delta = applyElo(t, r);
-          addRecords(r.records);
-          try { localStorage.setItem(ELO_LS, JSON.stringify(t)); } catch { /* ignore */ }
-          const order = rankResult(r);
-          line(i, `<span class="hint">#${i + 1} ${escH(setup.mapName)} ${setup.size} · ${fmtMin(r.time)} · ${escH(r.how)}</span><br>${order.map((p, k) => `${k === 0 && r.winners.includes(p.id) ? '🏆 ' : ''}${escH(p.name)} <small class="${delta[p.ai] > 0 ? 'up' : 'down'}">${delta[p.ai] > 0 ? '+' : ''}${Math.round(delta[p.ai] || 0)}</small>`).join(' · ')} <button class="btn ghost small" data-w="${i}">▶ watch</button>`);
-          const b = document.querySelector(`[data-w="${i}"]`); if (b) b.onclick = () => { this.stopTourney(); this.onReplay({ setup, directives: [], summary: {} }); };
-          this.renderLadder(delta);
-        }
-        if (R.done >= R.list.length) { this.stopTourney(); return; }
-        launch(w);
-      };
-      w.postMessage({ id: i, setup });
-    };
-    for (let k = 0; k < Math.min(nW, list.length); k++) { const w = new Worker(new URL('../tourney-worker.js', import.meta.url), { type: 'module' }); this.running.workers.push(w); launch(w); }
-  }
-  stopTourney() { if (!this.running) return; for (const w of this.running.workers) w.terminate(); this.running = null; $('#t-run').textContent = 'Run tournament'; }
-
   start() {
     const mode = $('#opt-mode').value, civKeys = Object.keys(CIVS);
     const seed = (+$('#opt-seed').value || (Math.random() * 1e6) | 0) >>> 0;
@@ -212,13 +171,17 @@ export class Menu {
       const prof = AI[p.ai];
       const civ = p.civ === 'random' ? civKeys[(seed + i * 7) % civKeys.length] : p.civ;
       const dup = this.players.filter((q, j) => j < i && q.ai === p.ai).length;
-      const provider = this.models[p.ai + ':p'] || prof.provider;
+      const saved = this.models[p.ai + ':p'], provider = PROVIDERS[saved] ? saved : prof.provider;
       return { ai: p.ai, name: prof.name + (dup ? ' ' + ['II', 'III', 'IV', 'V'][dup - 1] : ''), civ, color: PLAYER_COLORS[p.color].hex, team: mode === 'teams' ? p.team : null,
-        llm: { enabled: !!p.live, provider, model: this.models[p.ai] || prof.model, baseUrl: this.keys.customUrl, interval: +$('#opt-llm').value || 90, smart: $('#opt-smart').value !== 'fixed', budget: +$('#opt-budget').value } };
+        llm: { enabled: true, provider, model: this.models[p.ai] || prof.model, interval: +$('#opt-llm').value || 90, smart: $('#opt-smart').value !== 'fixed', budget: +$('#opt-budget').value || 1 } };
     });
+    const missing = [...new Set(players.filter(p => !this.keyStatus[p.llm.provider]).map(p => PROVIDERS[p.llm.provider]))];
+    const err = $('#start-error');
+    if (missing.length) { err.textContent = `Every nation is ruled by a real model. Save a key for: ${missing.join(', ')} (AI Keys & Models), or pick other models.`; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
     this.setup = { mapType: this.mapType, budget: $('#opt-budget').value, smart: $('#opt-smart').value, defeat: $('#opt-defeat').value, llmInterval: $('#opt-llm').value, victory: $('#opt-victory').value, size: $('#opt-size').value, mode, resources: $('#opt-res').value, peace: $('#opt-peace').value, speed: $('#opt-speed').value, players: this.players };
     this.persist();
     const vic = $('#opt-victory').value;
-    this.onStart({ seed, defeat: $('#opt-defeat').value, victory: vic === 'conquest' ? 'conquest' : 'wonder', timeLimit: vic === 'wonder180' ? 180 : vic === 'wonder120' ? 120 : 0, size: +$('#opt-size').value, mapType: this.mapType, mapName: MAP_TYPES[this.mapType].name, players, teams: mode === 'teams', resources: $('#opt-res').value, peace: +$('#opt-peace').value, speed: +$('#opt-speed').value }, this.keys);
+    this.onStart({ seed, defeat: $('#opt-defeat').value, victory: vic === 'conquest' ? 'conquest' : 'wonder', timeLimit: vic === 'wonder180' ? 180 : vic === 'wonder120' ? 120 : 0, size: +$('#opt-size').value, mapType: this.mapType, mapName: MAP_TYPES[this.mapType].name, players, teams: mode === 'teams', resources: $('#opt-res').value, peace: +$('#opt-peace').value, speed: +$('#opt-speed').value });
   }
 }

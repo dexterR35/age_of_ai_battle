@@ -1,5 +1,5 @@
 // Authoritative simulation. Everything that happens in the world happens here.
-import { TICK, UNITS, BUILDINGS, TECHS, AGES, LINES, POP_MAX, RES, HERO_LEVELS, HERO_NAMES, HERO_EPITHETS, AI, GOODS, CIVS, GOVERNOR_TRAITS, LAWS } from './config.js';
+import { TICK, UNITS, BUILDINGS, TECHS, AGES, LINES, POP_MAX, RES, HERO_LEVELS, HERO_NAMES, HERO_EPITHETS, AI, GOODS, GOVERNOR_TRAITS } from './config.js';
 import { generateMap, B, T } from './map.js';
 import { PathFinder } from './path.js';
 import { Player } from './player.js';
@@ -124,7 +124,7 @@ export class Game {
     const m = this.map;
     for (let yy = b.y; yy < b.y + b.size; yy++) for (let xx = b.x; xx < b.x + b.size; xx++) { const i = m.idx(xx, yy); m.occ[i] = 0; m.block[i] &= ~B.BUILDING; m.gate[i] = 0; }
     if (b.breach) this.closeBreach(b, true);
-    if (b.type === 'monument' && p) p.recalc();
+    if ((b.type === 'monument' || b.type === 'school' || b.type === 'university') && p) p.recalc();
     m.markDirty(b.x, b.y);
     for (const id of b.garrison) { const u = this.ents.get(id); if (u) { u.inside = 0; this.ejectFrom(u, b); u.hp = Math.max(1, u.hp * 0.6); } }
     b.garrison = [];
@@ -182,7 +182,7 @@ export class Game {
     if (kind === 'big' || (kind === 'age' && text.includes(' enters '))) this.moments.push({ t: this.time, text, pids, x, y });
   }
   sound(k, x, y) { if (this.sfxOn && this.sfx.length < 300) this.sfx.push({ k, x, y }); }
-  // a strategy directive from a live model (or from a replay log); recorded so replays stay exact
+  // a strategy directive from the nation's model (or from a replay log); recorded so replays stay exact
   applyDirective(pid, d) {
     const p = this.players[pid], br = this.brains[pid]; if (!p || !br) return;
     br.directive = { ...(br.directive || {}), ...d, at: this.time };
@@ -766,6 +766,7 @@ export class Game {
     p.stats.built++;
     { const s = p.stats; (s.firsts ||= {})[b.type] ??= this.time; if (BUILDINGS[b.type].wall) s.wallsBuilt = (s.wallsBuilt || 0) + 1; if (BUILDINGS[b.type].trap) s.trapsBuilt = (s.trapsBuilt || 0) + 1; }
     this.recountPop(p);
+    if (b.type === 'school' || b.type === 'university') p.recalc();
     if (b.type === 'monument') { p.recalc(); this.log(`🗿 ${p.name} raises the ${p.civ.monument.name}: ${p.civ.monument.desc}`, 'build', [p.id], b.x + 1.5, b.y + 1.5); }
     if ((b.type === 'town_center' || b.type === 'castle') && p.tc && p.tc !== b) this.appoint(b, p);
     const big = ['castle', 'wonder', 'cathedral', 'town_center', 'star_fort'].includes(b.type);
@@ -1093,7 +1094,7 @@ export class Game {
     if (this.setup.victory !== 'conquest') for (const p of this.players) {
       const w = p.alive && p.blds.find(b => b.type === 'wonder' && b.done);
       if (!w) { if (p.wonderAt) { p.wonderAt = 0; this.log(`🏛 ${p.name}'s Wonder has fallen!`, 'big', [p.id]); } continue; }
-      if (!p.wonderAt) { p.wonderAt = this.time; this.log(`🏛 ${p.name} completes a Wonder! If it stands for 15 minutes, ${p.name} wins.`, 'big', [p.id], w.x + 2.5, w.y + 2.5); for (const br of this.brains) if (br.p !== p && br.p.alive) br.wonderAlarm?.(p, w); }
+      if (!p.wonderAt) { p.wonderAt = this.time; this.log(`🏛 ${p.name} completes a Wonder! If it stands for 15 minutes, ${p.name} wins.`, 'big', [p.id], w.x + 2.5, w.y + 2.5); }
       if (this.time - p.wonderAt >= 900) {
         const team = this.players.filter(q => q.alive && (q === p || (this.setup.teams && q.team === p.team)));
         this.over = { winners: team.map(q => q.id), time: this.time, how: 'Wonder' };
@@ -1407,10 +1408,9 @@ export class Game {
   }
   addRebels(parent, x, y, band) {
     const id = this.players.length;
-    const prof = { ...parent.profile, aggression: 0.9, defense: 0.4, villagers: 60, attackRatio: 0.9, firstAttack: 0, taunts: ['Down with the crown!', 'No more taxes!', 'Freedom or death!'] };
     const names = band ? ['Peasant Revolt', 'Free Folk', 'Red Banner'] : ['Free March', 'Breakaway Duchy', 'Rebel Crown', 'Free Cities'];
     const name = `${names[(this.R() * names.length) | 0]} of ${parent.name}`;
-    const cfg = { ai: parent.aiKey, civ: parent.civKey, color: band ? '#7c6a58' : rebelColor(parent.color), name, team: null, profile: prof };
+    const cfg = { ai: parent.aiKey, civ: parent.civKey, color: band ? '#7c6a58' : rebelColor(parent.color), name, team: null };
     const r = new Player(this, id, cfg);
     r.rebel = true; r.band = band; r.parent = parent.id; r.home = { x, y };
     r.res = { food: 0, wood: 0, stone: 0, gold: 0, iron: 0 };
@@ -1422,6 +1422,8 @@ export class Game {
     this.rel.push(this.players.map((q, j) => j === id ? 'self' : j === parent.id ? 'war' : 'peace'));
     r.attackedBy[parent.id] = this.time; parent.attackedBy[id] = this.time;
     const br = new Brain(this, r); br.band = band;
+    // a rebel town has no model: it holds its standing order to defend itself against the nation it broke from
+    if (!band) { br.directive = { posture: 'turtle', target: parent.id, villagers: 40, army: 20, build: ['house', 'barracks'] }; br.onDirective(br.directive); }
     this.brains.push(br);
     return r;
   }

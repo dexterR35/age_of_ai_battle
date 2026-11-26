@@ -30,8 +30,6 @@ export function ridged(x, y, s, oct = 4) {
 }
 export const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 export const lerp = (a, b, t) => a + (b - a) * t;
-export const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
-export function addCost(a, b, k = 1) { const o = { ...a }; for (const r in b) o[r] = (o[r] || 0) + b[r] * k; return o; }
 export function fmtTime(s) { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); }
 export function hexToRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 export function shade(hex, f) {

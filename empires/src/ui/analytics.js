@@ -2,7 +2,7 @@
 // score trends with regression lines; what wins across all recorded matches; and an analyst.
 import { AI, PROVIDERS, AGES } from '../config.js';
 import { trends, styles, STYLE_AXES, buildOrders, BUILD_KEYS, llmStats, decisionStats, talkStats, insights, ridge, FEATURES, FEATURE_LABELS, analystBrief, ANALYST_SYSTEM, costOf, DEFAULT_PRICES, tokensIn } from '../analytics.js';
-import { loadRecords, syncRecords, clearRecords, loadPrices } from '../records.js';
+import { fetchRecords, loadPrices } from '../records.js';
 import { fmtTime } from '../util.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -15,7 +15,7 @@ const TABS = [['overview', 'Overview'], ['ai', 'AI calls & cost'], ['decisions',
 export class AnalyticsView {
   constructor(el, app) { this.el = el; this.app = app; this.tab = 'overview'; this.analyst = null; }
   get g() { return this.app.inBattle ? this.app.game : null; }
-  open(tab) { if (tab) this.tab = tab; this.el.classList.remove('hidden'); this.records = loadRecords(); syncRecords().then(r => { this.records = r; this.render(); }); this.render(); }
+  open(tab) { if (tab) this.tab = tab; this.el.classList.remove('hidden'); this.records = this.records || []; fetchRecords().then(r => { this.records = r; this.render(); }); this.render(); }
   close() { this.el.classList.add('hidden'); }
   get openNow() { return !this.el.classList.contains('hidden'); }
   render() {
@@ -42,7 +42,7 @@ export class AnalyticsView {
     const g = this.g, tr = trends(g);
     const list = insights(g, this.records || []);
     this.after = () => this.drawTrendChart(tr);
-    return `<div class="an-grid"><div><h4>The analyst's notes (built in, no API needed)</h4><ul class="an-ins">${list.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    return `<div class="an-grid"><div><h4>The analyst's notes (no API call)</h4><ul class="an-ins">${list.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
       <div><h4>Score with regression trend lines</h4><canvas id="an-trend" width="900" height="380"></canvas>
       <table class="an-t"><tr><th>Nation</th><th>Score</th><th>Growth/min</th><th>R²</th><th>Momentum</th><th>Forecast +20 min</th></tr>${[...tr].sort((a, b) => b.forecast - a.forecast).map(t => `<tr><td style="color:${t.p.color}">${esc(t.p.name)}${t.p.alive ? '' : ' ☠'}</td><td>${n0(t.score)}</td><td>${n0(t.slope)}</td><td>${t.r2.toFixed(2)}</td><td class="${t.momentum > t.slope ? 'up' : 'down'}">${n0(t.momentum)}</td><td>${t.p.alive ? n0(t.forecast) : '—'}</td></tr>`).join('')}</table></div></div>`;
   }
@@ -70,7 +70,7 @@ export class AnalyticsView {
   // ------------------------------------------------------------ AI calls & cost
   ai() {
     const g = this.g, pr = this.prices(), ll = llmStats(g, pr);
-    if (!ll.length) return `<p class="hint">No nation is played by a live model in this battle. Tick <b>Live</b> for a nation in the setup screen and add its API key under <b>AI Keys &amp; Models</b>. Every call is then measured here: tokens, seconds, failures, cost and how good its decisions were.</p>`;
+    if (!ll.length) return `<p class="hint">No model has been called yet in this battle. Every call is measured here: tokens, seconds, failures, cost and how good its decisions were.</p>`;
     const tot = ll.reduce((a, l) => ({ calls: a.calls + l.calls, tin: a.tin + l.tin, tout: a.tout + l.tout, cached: a.cached + l.cached, saved: a.saved + l.saved, cost: l.cost == null || a.cost == null ? null : a.cost + l.cost }), { calls: 0, tin: 0, tout: 0, cached: 0, saved: 0, cost: 0 });
     // what the skipped calls would have cost at this battle's average call
     const savedCost = tot.cost != null && tot.calls ? tot.cost / tot.calls * tot.saved : null;
@@ -82,6 +82,7 @@ export class AnalyticsView {
       ${Object.keys(why).length ? `<h4>Why the models were asked</h4><div class="comp">${Object.entries(why).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span>${esc(k)} · ${v}</span>`).join('')}</div>` : ''}
       <table class="an-t"><tr><th>Nation</th><th>Model</th><th>Calls</th><th>Failed</th><th>Avg time</th><th>Tokens in</th><th>Tokens out</th><th>Cost</th><th>Per call</th><th>Per 1k score</th><th>Decision grade</th><th>Budget</th></tr>${rows}</table>
       ${missing.length ? `<p class="hint">No price known for ${missing.map(esc).join(', ')}. Enter its price per million tokens under <b>AI Keys &amp; Models</b> to see its cost.</p>` : ''}
+      <h4>Orders checked by the rules</h4><table class="an-t small"><tr><th>Nation</th><th>Model</th><th>Accepted</th><th>Refused</th><th>Most common reasons</th><th>Army strength now</th></tr>${g.players.filter(p => !p.rebel).map(p => { const why = {}; for (const r of p.stats.rejections || []) { const k = r.reason.replace(/\d+/g, '#'); why[k] = (why[k] || 0) + 1; } const tl = p.stats.timeline || []; return `<tr><td style="color:${p.color}">${esc(p.name)}</td><td>${esc(p.cfg.llm?.model || '—')}</td><td>${p.stats.accepted || 0}</td><td>${p.stats.rejected ? `<span class="down">${p.stats.rejected}</span>` : 0}</td><td>${Object.entries(why).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k, c]) => `${esc(k)} ×${c}`).join('<br>') || '—'}</td><td>${tl.length ? tl[tl.length - 1].power : 0}</td></tr>`; }).join('')}</table>
       <h4>Every call</h4><table class="an-t small"><tr><th>Game time</th><th>Nation</th><th>Asked because</th><th>Model</th><th>Result</th><th>Seconds</th><th>In</th><th>From cache</th><th>Out</th><th>Cost</th><th>Orders given</th></tr>${calls.map(c => `<tr><td>${fmtTime(c.t)}</td><td style="color:${c.p.color}">${esc(c.p.name)}</td><td>${esc(c.why || '')}</td><td>${esc(c.model || '')}</td><td>${c.ok ? '✓' : `<span class="down">✗ ${esc(c.err || '')}</span>`}</td><td>${(c.ms / 1000).toFixed(1)}</td><td>${tok(tokensIn(c))}${c.estimated ? '*' : ''}</td><td>${tok(c.cached || 0)}</td><td>${tok(c.out || 0)}</td><td>${money(costOf(c.model, c, pr))}</td><td>${c.fields ?? ''}</td></tr>`).join('')}</table>
       <p class="hint">* estimated from the text length when the provider did not report tokens. Default Claude prices per million tokens: ${Object.entries(DEFAULT_PRICES).map(([m, [i, o]]) => `${m} $${i}/$${o}`).join(', ')}.</p>`;
   }
@@ -127,15 +128,13 @@ export class AnalyticsView {
   wins() {
     const rows = this.records || [];
     const reg = ridge(rows, FEATURES, 'place'), regW = ridge(rows, FEATURES, 'win');
-    this.after = () => { if (reg) this.bars(this.el.querySelector('#an-coef'), reg.coef); const b = this.el.querySelector('#an-clear'); if (b) b.onclick = () => { if (confirm('Delete all recorded matches from this browser?')) { clearRecords(); this.records = []; this.render(); } }; };
-    const byAI = {}; for (const r of rows) { const k = r.ai; const a = byAI[k] ||= { n: 0, win: 0, place: 0, live: 0, tin: 0, tout: 0 }; a.n++; a.win += r.win; a.place += r.place; if (r.live) a.live++; a.tin += r.tokensIn || 0; a.tout += r.tokensOut || 0; }
-    const byModel = {}; for (const r of rows.filter(x => x.live)) { const a = byModel[r.model] ||= { n: 0, win: 0, place: 0, calls: 0, tin: 0, tout: 0 }; a.n++; a.win += r.win; a.place += r.place; a.calls += r.calls; a.tin += r.tokensIn; a.tout += r.tokensOut; }
+    this.after = () => { if (reg) this.bars(this.el.querySelector('#an-coef'), reg.coef); };
+    const byModel = {}; for (const r of rows.filter(x => x.model)) { const a = byModel[r.model] ||= { n: 0, win: 0, place: 0, calls: 0, tin: 0, tout: 0 }; a.n++; a.win += r.win; a.place += r.place; a.calls += r.calls; a.tin += r.tokensIn; a.tout += r.tokensOut; }
     const pr = this.prices();
-    return `<p class="hint">Every finished battle and tournament game adds one row per nation: what it did (villagers at 20 minutes, army at 30, ages, walls, attacks, trade…) and where it finished. A ridge regression on standardised features shows which habits go with finishing high. <b>${rows.length}</b> nations recorded. ${rows.length ? `<button class="btn ghost small" id="an-clear">Clear records</button>` : ''}</p>
+    return `<p class="hint">Every finished battle adds one row per nation: what it did (villagers at 20 minutes, army at 30, ages, walls, attacks, trade…) and where it finished. A ridge regression on standardised features shows which habits go with finishing high. <b>${rows.length}</b> nations recorded.</p>
       ${reg ? `<div class="an-grid"><div><h4>What predicts a high finish (effect per standard deviation)</h4><canvas id="an-coef" width="640" height="${Math.max(260, reg.coef.length * 26 + 30)}"></canvas><p class="hint">R² ${reg.r2.toFixed(2)} for placement${regW ? ` · ${regW.r2.toFixed(2)} for winning` : ''}. Correlation, not proof: strong nations also do many things at once.</p></div>
-        <div><h4>Biggest factors</h4><table class="an-t small"><tr><th>Feature</th><th>Effect</th><th>Average</th></tr>${reg.coef.map(c => `<tr><td>${FEATURE_LABELS[c.feature]}</td><td class="${c.beta > 0 ? 'up' : 'down'}">${c.beta > 0 ? '+' : ''}${c.beta.toFixed(3)}</td><td>${c.mean.toFixed(1)}</td></tr>`).join('')}</table></div></div>` : `<p class="hint">At least ${FEATURES.length + 3} recorded nations are needed. A tournament of 8-nation games fills this quickly.</p>`}
-      <h4>By AI personality</h4><table class="an-t"><tr><th>AI</th><th>Nations</th><th>Win rate</th><th>Avg placement</th><th>Played live</th></tr>${Object.entries(byAI).sort((a, b) => b[1].place / b[1].n - a[1].place / a[1].n).map(([k, a]) => `<tr><td>${esc(AI[k]?.name || k)}</td><td>${a.n}</td><td>${Math.round(a.win / a.n * 100)}%</td><td>${(a.place / a.n * 100).toFixed(0)}</td><td>${a.live}</td></tr>`).join('')}</table>
-      ${Object.keys(byModel).length ? `<h4>Live models</h4><table class="an-t"><tr><th>Model</th><th>Games</th><th>Win rate</th><th>Avg placement</th><th>Calls</th><th>Tokens</th><th>Cost</th></tr>${Object.entries(byModel).map(([m, a]) => `<tr><td>${esc(m)}</td><td>${a.n}</td><td>${Math.round(a.win / a.n * 100)}%</td><td>${(a.place / a.n * 100).toFixed(0)}</td><td>${a.calls}</td><td>${tok(a.tin + a.tout)}</td><td>${money(costOf(m, { in: a.tin, out: a.tout }, pr))}</td></tr>`).join('')}</table>` : ''}`;
+        <div><h4>Biggest factors</h4><table class="an-t small"><tr><th>Feature</th><th>Effect</th><th>Average</th></tr>${reg.coef.map(c => `<tr><td>${FEATURE_LABELS[c.feature]}</td><td class="${c.beta > 0 ? 'up' : 'down'}">${c.beta > 0 ? '+' : ''}${c.beta.toFixed(3)}</td><td>${c.mean.toFixed(1)}</td></tr>`).join('')}</table></div></div>` : `<p class="hint">At least ${FEATURES.length + 3} recorded nations are needed.</p>`}
+      ${Object.keys(byModel).length ? `<h4>By model</h4><table class="an-t"><tr><th>Model</th><th>Games</th><th>Win rate</th><th>Avg placement</th><th>Calls</th><th>Tokens</th><th>Cost</th></tr>${Object.entries(byModel).map(([m, a]) => `<tr><td>${esc(m)}</td><td>${a.n}</td><td>${Math.round(a.win / a.n * 100)}%</td><td>${(a.place / a.n * 100).toFixed(0)}</td><td>${a.calls}</td><td>${tok(a.tin + a.tout)}</td><td>${money(costOf(m, { in: a.tin, out: a.tout }, pr))}</td></tr>`).join('')}</table>` : ''}`;
   }
   bars(cv, coef) {
     if (!cv) return; const c = cv.getContext('2d'), W = cv.width, mid = 330, max = Math.max(0.01, ...coef.map(x => Math.abs(x.beta)));
@@ -149,8 +148,8 @@ export class AnalyticsView {
 
   // ------------------------------------------------------------ the AI analyst (a real model, through the local server)
   analyst() {
-    const keys = this.app.menu.keys || {}, env = this.app.menu.envKeys || {}, models = this.app.menu.models || {};
-    const provs = Object.keys(PROVIDERS).filter(k => keys[k] || env[k]);
+    const keys = this.app.menu.keyStatus || {}, models = this.app.menu.models || {};
+    const provs = Object.keys(PROVIDERS).filter(k => keys[k]);
     const defModel = pv => { const a = Object.keys(AI).find(k => (models[k + ':p'] || AI[k].provider) === pv); return a ? (models[a] || AI[a].model) : pv === 'anthropic' ? 'claude-opus-5-5' : ''; };
     this.after = () => {
       const sel = this.el.querySelector('#an-prov'), mi = this.el.querySelector('#an-model'), go = this.el.querySelector('#an-go');
@@ -159,16 +158,16 @@ export class AnalyticsView {
       go.onclick = () => this.ask(sel.value, mi.value.trim());
     };
     const a = this.analyst;
-    return `<p class="hint">The built-in analyst (Overview tab) needs no API. Here a real model reads this battle's numbers and writes a full analysis: each AI's logic, mistakes, best and worst decisions and a prediction. It is one call, typically a few thousand tokens.</p>
+    return `<p class="hint">The analyst's notes (Overview tab) need no API call. Here a real model reads this battle's numbers and writes a full analysis: each AI's logic, mistakes, best and worst decisions and a prediction. It is one call, typically a few thousand tokens.</p>
       ${provs.length ? `<div class="an-ask"><label>Provider<select id="an-prov">${provs.map(k => `<option value="${k}">${PROVIDERS[k]}</option>`).join('')}</select></label><label>Model<input id="an-model" type="text" value="${esc(defModel(provs[0]))}" /></label><button class="btn primary" id="an-go" ${a?.busy ? 'disabled' : ''}>${a?.busy ? '🧠 Thinking…' : '🧠 Analyse this battle'}</button></div>` : `<p class="hint">Add an API key under <b>AI Keys &amp; Models</b> (main menu) to use a live analyst.</p>`}
       ${a?.text ? `<div class="an-out">${esc(a.text).replace(/\n/g, '<br>')}</div><p class="hint">${esc(a.model)} · ${(a.ms / 1000).toFixed(1)} s · ${tok(a.in)} in / ${tok(a.out)} out · ${money(costOf(a.model, a, this.prices()))} · at ${fmtTime(a.t)}</p>` : ''}${a?.error ? `<p class="hint down">⚠ ${esc(a.error)}</p>` : ''}`;
   }
   async ask(provider, model) {
-    const g = this.g, t0 = Date.now(), keys = this.app.menu.keys || {};
+    const g = this.g, t0 = Date.now();
     this.analyst = { busy: true }; this.render();
     try {
       const user = JSON.stringify(analystBrief(g, this.prices()));
-      const res = await fetch('/api/llm', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ provider, model, key: keys[provider] || '', baseUrl: keys.customUrl, system: ANALYST_SYSTEM, user }) });
+      const res = await fetch('/api/llm', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ provider, model, system: ANALYST_SYSTEM, user }) });
       const d = await res.json(); if (!res.ok || d.error) throw new Error(d.error || 'HTTP ' + res.status);
       this.analyst = { text: d.text, model: d.model || model, ms: Date.now() - t0, in: d.usage?.in || Math.round((ANALYST_SYSTEM.length + user.length) / 3.4), out: d.usage?.out || Math.round(d.text.length / 3.4), t: g.time };
     } catch (e) { this.analyst = { error: String(e.message || e) }; }

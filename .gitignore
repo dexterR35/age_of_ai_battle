@@ -6,7 +6,6 @@ coverage/
 .sites-local/
 .cloud-build/
 runtime/
-/arena/worker/assets.generated.mjs
 
 # Local credentials; keep templates in version control
 .env
@@ -19,7 +18,7 @@ runtime/
 !.dev.vars.*.example
 
 # Local reports and packaging artifacts
-/empires/data/analytics.json
+/empires/data/
 tournament-results.json
 /outputs/
 *.tar.gz

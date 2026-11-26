@@ -37,7 +37,7 @@ h1 span { display: block; font-size: 22px; letter-spacing: 9px; text-transform: 
 .foot { margin-top: 24px; color: var(--muted); font-size: 12.5px; }
 .menu-panel header { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .menu-panel header h2 { margin: 0; font-family: var(--serif); color: var(--gold); font-size: 24px; }
-.menu-panel.setup, .menu-panel.keys, .menu-panel.codex, .menu-panel.replays, .menu-panel.tourney { width: min(1220px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+.menu-panel.setup, .menu-panel.keys, .menu-panel.codex, .menu-panel.replays, .menu-panel.league { width: min(1220px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
 .setup-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; padding: 18px 20px; overflow: auto; }
 .setup-grid h3, .keys h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
 .map-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-bottom: 14px; }
@@ -145,9 +145,9 @@ h1 span { display: block; font-size: 22px; letter-spacing: 9px; text-transform: 
 .vic .acts { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
 
 
-/* ---------------- replays & tournament */
-.replays, .tourney { overflow: auto; }
-.replays > .hint, .tourney > .hint { margin: 12px 20px 0; }
+/* ---------------- replays & league */
+.replays, .league { overflow: auto; }
+.replays > .hint, .league > .hint { margin: 12px 20px 0; }
 #replays { padding: 12px 20px 20px; display: grid; gap: 8px; }
 .reprow { display: flex; gap: 12px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: rgba(255, 255, 255, .025); }
 .reprow .acts { display: flex; gap: 6px; flex-shrink: 0; }
@@ -249,3 +249,11 @@ small.up { color: var(--green) !important; } small.down { color: var(--red) !imp
   .t-ais { grid-template-columns: 1fr; }
   .reprow { flex-direction: column; align-items: flex-start; }
 }
+
+/* model-ruled nations */
+.prow .live.missing { color: #e8a25a; }
+.hint.err { color: #f08a6a; }
+.thought.rej { color: #f0a58a; }
+.menu-panel.league .ladder { width: 100%; }
+.menu-panel.league .rep-row { padding: 6px 0; border-bottom: 1px solid #ffffff14; font-size: 13px; }
+.krow .btn.small { margin-left: 6px; }

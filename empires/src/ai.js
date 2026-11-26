@@ -1,7 +1,9 @@
-// Built-in strategic AI. One Brain per nation; personality comes from config.AI.
-// A live LLM (llm.js) can override the high-level directive; this brain carries it out.
-import { UNITS, BUILDINGS, TECHS, AGES, GOVERNMENTS, DEPARTMENTS, DOCTRINES, RITES, POP_MAX, RES, PARTIES, LAWS, GOVERNOR_TRAITS } from './config.js';
-import { rectDist, rectOf, pactKey } from './game.js';
+// The executor. One Brain per nation carries out the orders of the AI model that rules it (llm.js): it gathers,
+// builds where ordered, trains to the ordered army size and mix, defends the town, and keeps the last orders
+// running between turns. It makes no strategic choices of its own. Rebel towns get one standing order (defend,
+// fight the nation they broke from); rebel bands only march on their old ruler.
+import { UNITS, BUILDINGS, TECHS, AGES, GOVERNMENTS, DEPARTMENTS, DOCTRINES, RITES, POP_MAX, RES, LAWS, GOVERNOR_TRAITS, EXECUTOR } from './config.js';
+import { rectDist, pactKey } from './game.js';
 import { clamp } from './util.js';
 
 const BASE_SPLIT = [null,
@@ -10,16 +12,12 @@ const BASE_SPLIT = [null,
   { food: 0.37, wood: 0.25, gold: 0.21, stone: 0.09, iron: 0.08 },
   { food: 0.34, wood: 0.22, gold: 0.24, stone: 0.1, iron: 0.1 },
   { food: 0.32, wood: 0.2, gold: 0.26, stone: 0.1, iron: 0.12 }];
-const ECO_TECHS = ['double_axe', 'gold_mining', 'loom', 'horse_collar', 'wheelbarrow', 'bow_saw', 'stone_mining', 'iron_smelting', 'heavy_plow', 'two_man_saw', 'hand_cart', 'shaft_mine', 'crop_rotation'];
-const MIL_TECHS = ['forging', 'scale_mail', 'fletching', 'bloodlines', 'up_swordsman', 'up_pikeman', 'iron_casting', 'chain_mail', 'bodkin', 'up_crossbow', 'up_knight', 'barding', 'husbandry', 'thumb_ring', 'up_champion', 'up_halberdier', 'blast_furnace', 'plate_mail', 'bracer', 'up_arbalest', 'up_paladin', 'plate_barding', 'chemistry', 'conscription'];
-const CIV_TECHS = ['moat', 'boiling_oil', 'fortified_walls', 'spy_network', 'printing', 'ballistic_gunnery', 'herbalism', 'theology', 'bureaucracy', 'caravan', 'masonry', 'murder_holes', 'scholarship', 'crane', 'ballistics', 'guilds', 'field_surgery', 'sanitation', 'zealotry', 'fervor', 'propaganda', 'hoardings', 'architecture', 'banking', 'anatomy'];
-
 // does this building sit on the shore of water region `comp`?
 function m_shore(g, b, comp) { return g.map.shoreWater(b.x, b.y, b.size).some(i => g.pfW.comp[i] === comp); }
 
 export class Brain {
   constructor(g, p) {
-    this.g = g; this.p = p; this.P = p.profile;
+    this.g = g; this.p = p; this.P = EXECUTOR;
     this.armies = new Map(); this.nextArmy = 1;
     this.defense = this.newArmy('defense');
     this.directive = null;
@@ -27,11 +25,18 @@ export class Brain {
     this.t = 0; this.lastAttackEnd = -1e9; this.target = -1; this.bellUntil = 0;
     this.scoutPlan = null; this.nextDiplo = 60 + g.R() * 40; this.wall = null;
     this.needCamp = {}; this.opinion = {};
-    this.jitter = 0.9 + g.R() * 0.2; // personal variation between matches
     this.buildReq = []; this.forceAttackUntil = 0; this.lostSites = []; this.intel = {}; this.castleQ = []; this.lastTribute = {}; this.wantSiege = 0;
+    this.offers = []; // offers from rivals waiting for this nation's answer: {from, kind, t, amount}
+    this.feedback = []; // orders that could not be carried out, reported back to the model
     this.findCoast();
   }
-  // ---------------------------------------------------------------- orders from a live model
+  // tell the model what did not happen (newest first)
+  report(order, reason) {
+    const f = this.feedback, key = order + '|' + reason;
+    if (f.some(x => x.key === key && this.g.time - x.t < 60)) return;
+    f.unshift({ key, t: this.g.time, order, reason }); if (f.length > 12) f.pop();
+  }
+  // ---------------------------------------------------------------- orders from the model
   onDirective(d) {
     const g = this.g;
     if (Array.isArray(d.build) && d.build.length) this.buildReq = d.build.slice(0, 3);
@@ -59,10 +64,10 @@ export class Brain {
   newArmy(kind) { const a = { id: this.nextArmy++, kind, units: new Set(), state: 'idle', target: null, wps: null, wi: 0, center: null, strength: 0, start: 0, born: this.g.time }; this.armies.set(a.id, a); return a; }
   say(text) { this.p.log(text); }
 
-  // directive helpers (LLM or default personality)
-  get posture() { return this.directive?.posture || (this.p.party ? PARTIES[this.p.party].posture : 'balanced'); }
-  aggression() { const a = this.P.aggression * this.jitter; const p = this.posture; return clamp(p === 'rush' || p === 'all_in' ? a + 0.3 : p === 'turtle' ? a - 0.3 : p === 'boom' ? a - 0.15 : a, 0, 1) * (1 + Math.min(0.6, this.g.time / 3600)); }
-  villagerTarget() { let v = this.directive?.villagers || this.P.villagers; const p = this.posture; if (p === 'boom') v += 20; if (p === 'rush') v -= 20; if (this.p.age === 1) v = Math.min(v, 30 + (this.P.eco * 10 | 0)); else if (this.p.age === 2) v = Math.min(v, 65); return clamp(Math.round(v * this.jitter), 18, 150); }
+  // directive helpers
+  get posture() { return this.directive?.posture || 'balanced'; }
+  aggression() { const a = this.P.aggression; const p = this.posture; return clamp(p === 'rush' || p === 'all_in' ? a + 0.3 : p === 'turtle' ? a - 0.3 : p === 'boom' ? a - 0.15 : a, 0, 1) * (1 + Math.min(0.6, this.g.time / 3600)); }
+  villagerTarget() { let v = this.directive?.villagers || this.P.villagers; const p = this.posture; if (p === 'boom') v += 20; if (p === 'rush') v -= 20; if (this.p.age === 1) v = Math.min(v, 30 + (this.P.eco * 10 | 0)); else if (this.p.age === 2) v = Math.min(v, 65); return clamp(Math.round(v), 18, 150); }
   mix() { return this.directive?.mix || this.P.mix; }
 
   // ---------------------------------------------------------------- main loop (1 Hz)
@@ -355,7 +360,7 @@ export class Brain {
     }
     // next age requirements (the pyramid)
     const A = AGES[p.age];
-    if (A) {
+    if (A && this.directive?.age_up === true) {
       const ready = p.ageReady(p.age + 1);
       if (!ready.ok) {
         const pref = this.agePref(A.from).filter(t => !p.has(t) && !sites.some(s => s.type === t) && p.canBuild(t));
@@ -363,34 +368,27 @@ export class Brain {
       }
     }
     // the Wonder comes first: as soon as the workers have the resources, it is started (and saved for when close)
-    if (g.setup.victory !== 'conquest' && this.directive?.wonder !== false && p.canBuild('wonder') && !p.blds.some(b => b.type === 'wonder')) {
+    if (g.setup.victory !== 'conquest' && this.directive?.wonder === true && p.canBuild('wonder') && !p.blds.some(b => b.type === 'wonder')) {
       const c = p.cost('wonder', true);
       if (p.canAfford(c)) { const w = tryB('wonder', () => this.placeFor('wonder')); if (w) { g.decide(p.id, 'wonder', 'starts a Wonder'); g.log(`🏛 ${p.name} begins building a Wonder!`, 'big', [p.id], w.x + 2.5, w.y + 2.5); return; } }
       else if (Object.keys(c).every(r => p.res[r] >= c[r] * 0.6)) this.wonderSaving = true;
     } else this.wonderSaving = false;
     // raise destroyed buildings again where they stood, once the enemy has gone
     if (this.rebuild()) return;
-    // the rest of the town, by personality. Key buildings are saved for instead of skipped.
-    const KEY = { market: 1, council_hall: 1, blacksmith: 1, castle: 1, university: 1, siege_workshop: 1, hospital: 1 };
+    // the buildings the model ordered, in order; the first one it cannot afford yet is saved for
     this.saveFor = null;
     while (this.buildReq.length) {
       const type = this.buildReq[0];
       if (!BUILDINGS[type] || !p.canBuild(type) || type === 'dock' && !this.coast) { this.buildReq.shift(); continue; }
       const b = type === 'dock' ? this.buildDock() : tryB(type, () => this.placeFor(type));
       if (b) { this.buildReq.shift(); this.say(`📜 ${BUILDINGS[type].name} started as ordered.`); return; }
-      if (!afford(type)) { this.saveFor = type; return; }
+      if (!afford(type)) { this.saveFor = type; this.report(`build ${type}`, 'waiting: not enough resources'); return; }
+      this.report(`build ${type}`, 'no free building spot near the town');
       this.buildReq.shift(); break;
     }
-    for (const [type, want] of this.wishList()) {
-      if (count(type) >= want) continue;
-      if (sites.some(s => s.type === type) && type !== 'watch_tower') continue;
-      if (tryB(type, () => this.placeFor(type))) return;
-      if (KEY[type] && p.canBuild(type) && !afford(type)) { this.saveFor = type; break; }
-    }
-    // walls, gates, towers and traps
-    const walls = this.directive?.walls;
-    if (walls !== 'none' && (walls === 'ring' || p.age >= 2 && this.P.aggression < 0.88 || p.age === 1 && this.P.defense > 0.9 && g.time > 400)) this.planWalls();
-    if (this.t % 30 === 8 && this.directive?.traps !== false) this.planTraps();
+    // walls, gates, towers and traps, when ordered
+    if (this.directive?.walls === 'ring') this.planWalls();
+    if (this.t % 30 === 8 && this.directive?.traps === true) this.planTraps();
     if (this.t % 20 === 12) this.upgradeWalls();
     // luxuries: a plantation on every free deposit near our towns
     if (p.age >= 2 && p.has('market') && p.count('plantation', false) < 2 + p.age && this.t % 10 === 6) this.plantLux();
@@ -465,43 +463,6 @@ export class Brain {
       castle: 1.4 - P.defense * 0.5, siege_workshop: 1.1 - (this.mix().siege || 0) * 2, university: 1.3 - P.tech, hospital: 1.2, cathedral: 1.5 - P.faith }[t] ?? 1);
     return [...list].sort((a, b) => w(a) - w(b));
   }
-  wishList() {
-    const p = this.p, P = this.P, mix = this.mix(), age = p.age, v = p.units.filter(u => u.cls === 'villager').length;
-    const bank = p.res.food + p.res.gold + p.res.wood;
-    const prodScale = Math.max(1, Math.round(v / 26 + bank / 4000));
-    const W = [];
-    // military production first: a realm without soldiers does not survive
-    W.push(['barracks', age >= 2 || P.aggression > 0.7 || v >= 18 ? Math.min(5, Math.ceil(prodScale * (mix.infantry + mix.spear) * 1.6)) : 0]);
-    if (age >= 2) {
-      W.push(['archery_range', mix.ranged > 0.12 ? 1 : 0], ['stable', mix.cavalry > 0.1 ? 1 : 0]);
-      W.push(['market', 1], ['council_hall', v > 22 ? 1 : 0], ['blacksmith', 1]);
-      W.push(['archery_range', mix.ranged > 0.12 ? Math.min(5, Math.ceil(prodScale * mix.ranged * 2)) : 0]);
-      W.push(['stable', mix.cavalry > 0.1 ? Math.min(5, Math.ceil(prodScale * mix.cavalry * 2)) : 0]);
-      W.push(['infirmary', v > 30 ? 1 : 0]);
-      const provinces = p.blds.filter(b => b.done && b !== p.tc && (b.type === 'town_center' || b.type === 'castle')).length;
-      if (provinces || p.corruption > 6) W.push(['courthouse', Math.min(3, 1 + Math.floor(provinces / 2))]);
-      if (P.faith > 0.4) W.push(['temple', 1]);
-      W.push(['watch_tower', p.has('council_hall') ? Math.round(P.defense * 4 + (p.lastAttacked > this.g.time - 300 ? 2 : 0)) : 1]);
-      W.push(['mining_camp', 1], ['lumber_camp', Math.min(3, 1 + Math.floor(v / 40))]);
-    }
-    if (v > 14 + (1 - P.faith) * 22) W.push(['shrine', 1]); // every people finds a faith, the devout sooner
-    if (age >= 3) {
-      W.push(['siege_workshop', 1], ['castle', P.defense > 0.6 || P.aggression > 0.5 ? 1 : 0], ['university', P.tech > 0.5 ? 1 : 0], ['hospital', 1]);
-      if (P.faith > 0.55) W.push(['cathedral', 1]);
-      W.push(['watch_tower', Math.round(P.defense * 6 + 2)]);
-      W.push(['monument', 1]);
-    }
-    if (age >= 4) {
-      // a rich realm turns its hoard into more strongholds
-      const rich = p.res.food + p.res.wood + p.res.gold > 12000;
-      W.push(['castle', rich ? 3 : 1], ['university', 1]);
-      if (rich && age >= 5) W.push(['star_fort', 2]);
-      W.push(['printing_press', P.tech > 0.5 || p.townRank >= 2 ? 1 : 0], ['bank', P.trade > 0.45 || P.eco > 0.8 ? 1 : 0], ['foundry', P.aggression > 0.45 || P.tech > 0.7 ? 1 : 0]);
-      if (age >= 5) W.push(['foundry', 1], ['star_fort', P.defense > 0.45 ? 1 : 0]);
-      if (this.g.setup.victory !== 'conquest' && (P.eco > 0.8 || P.defense > 0.85 || this.directive?.wonder) && p.res.stone > 1100 && p.res.gold > 1100 && p.res.wood > 1100) W.push(['wonder', 1]);
-    }
-    return W.filter(w => w[1] > 0);
-  }
   placeFor(type) {
     const h = this.p.home, td = this.p.threatDir, back = { x: -td.x, y: -td.y }, g = this.g;
     switch (type) {
@@ -529,7 +490,7 @@ export class Brain {
   // camps, and towers along it. Castles get their own curtain wall.
   planWalls() {
     const g = this.g, p = this.p, h = p.home;
-    const full = this.P.defense * this.jitter > 0.55 || this.directive?.walls === 'ring' || p.age >= 3 && this.P.defense > 0.4;
+    const full = true; // the model ordered a ring
     const stoneNow = p.has('blacksmith') && p.age >= 2;
     if (!this.wall || g.time - this.wall.t > 900 || (full && !this.wall.full) || (stoneNow && !this.wall.stone)) {
       const R = 24 + Math.round(this.P.defense * 4) + (p.age >= 3 ? 2 : 0), a0 = Math.atan2(p.threatDir.y, p.threatDir.x), tiles = [];
@@ -636,27 +597,15 @@ export class Brain {
   research() {
     const g = this.g, p = this.p;
     const vills = p.units.filter(u => u.cls === 'villager').length;
-    const vt = [0, 18 + (this.posture === 'rush' ? -3 : 0), 34, 55, 75][p.age];
-    if (AGES[p.age] && vills >= vt && this.directive?.age_up !== false && g.queueAge(p)) { this.say(`Advancing to the ${AGES[p.age].name}.`); g.decide(p.id, 'age', `advances to the ${AGES[p.age].name} with ${vills} villagers`); return; }
+    if (AGES[p.age] && this.directive?.age_up === true && g.queueAge(p)) { this.say(`Advancing to the ${AGES[p.age].name}.`); g.decide(p.id, 'age', `advances to the ${AGES[p.age].name} with ${vills} villagers`); return; }
     if (this.t % 3) return;
-    const reserve = this.reserve();
-    const ok = c => { for (const r in c) if (p.res[r] - (reserve[r] || 0) < c[r] + 50) return false; return true; };
     for (const k of this.directive?.research || []) {
       const T = TECHS[k]; if (!T || !p.canResearch(k) || !p.canAfford(T.cost)) continue;
       const b = p.blds.find(x => x.type === T.building && x.done && x.queue.length < 3);
       if (b && g.queueTech(b, k)) { this.say(`📜 Researching ${T.name} as ordered.`); this.directive.research = this.directive.research.filter(x => x !== k); return; }
     }
-    const military = p.units.filter(u => g.military(u)).length;
-    const lists = [ECO_TECHS, military > 10 || p.age >= 3 ? MIL_TECHS : [], CIV_TECHS];
-    const tech = this.P.tech;
-    for (const list of lists) for (const k of list) {
-      const T = TECHS[k];
-      if (!p.canResearch(k) || !ok(T.cost)) continue;
-      if (list === CIV_TECHS && g.R() > tech) continue;
-      if (T.upgrade) { const line = T.upgrade[0]; const used = p.units.some(u => UNITS[u.type].line === line); if (!used && T.upgrade[1] > 1) continue; }
-      const b = p.blds.find(x => x.type === T.building && x.done && x.queue.length < 2);
-      if (b && g.queueTech(b, k)) return;
-    }
+    for (const k of this.directive?.research || []) { const T = TECHS[k]; if (!T) continue; if (!p.canAfford(T.cost)) this.report(`research ${k}`, 'waiting: not enough resources'); else if (!p.blds.some(x => x.type === T.building && x.done)) this.report(`research ${k}`, `needs a finished ${BUILDINGS[T.building]?.name || T.building}`); }
+    if (this.directive?.age_up === true && AGES[p.age]) { const r = p.ageReady(p.age + 1); if (!r.ok) this.report('age_up', `needs ${AGES[p.age].need} of: ${AGES[p.age].from.join(', ')} (have ${r.have.join(', ') || 'none'})`); else if (!p.canAfford(AGES[p.age].cost)) this.report('age_up', 'waiting: not enough resources'); }
   }
 
   // ---------------------------------------------------------------- military production
@@ -675,7 +624,7 @@ export class Brain {
     const agg = this.aggression();
     const siege = this.underSiege();
     if (p.age === 1 && vills < 16 + (1 - agg) * 10 && milPop > 2 && !siege) return;
-    const milCap = POP_MAX - Math.min(this.villagerTarget(), vills + 10);
+    const milCap = this.directive?.army != null ? this.directive.army : POP_MAX - Math.min(this.villagerTarget(), vills + 10);
     if (milPop >= milCap) return;
     // counters to what we have seen
     const mix = { ...this.mix() };
@@ -686,8 +635,8 @@ export class Brain {
     }
     if (p.age < 3) mix.siege = 0; else mix.siege = Math.max(mix.siege, g.time < this.wantSiege ? 0.35 : 0.08);
     const tot = Object.values(mix).reduce((a, b) => a + b, 0);
-    // a standing army that grows with time; aggressive minds care less about saving for the next age
-    const wantArmy = g.time / 60 * (0.25 + agg * 1.1);
+    // the standing army the model ordered (it grows slowly with time until the first order arrives)
+    const wantArmy = this.directive?.army != null ? this.directive.army : g.time / 60 * (0.25 + agg * 1.1);
     const kRes = milPop < wantArmy || siege ? 0 : clamp(1.15 - agg, 0.15, 1);
     const vilShort = vills < this.villagerTarget() * 0.7 && !(g.time - p.lastAttacked < 30) && !siege;
     const ok = c => {
@@ -771,7 +720,7 @@ export class Brain {
   onBuilt(b) {
     const g = this.g, p = this.p;
     if (b.type === 'farm') return;
-    if (b.type === 'castle' && this.P.aggression < 0.88) this.castleWalls(b);
+    if (b.type === 'castle' && this.directive?.walls === 'ring') this.castleWalls(b);
     if (b.type === 'market') for (const u of p.units) if (u.type === 'trade_cart' && u.task.type !== 'trade') u.task = { type: 'trade', home: b.id, dest: this.tradeDest(b), leg: 'out' };
   }
   near(pt, spread) { const g = this.g; for (let k = 0; k < 6; k++) { const x = pt.x + (g.R() - 0.5) * spread, y = pt.y + (g.R() - 0.5) * spread; if (g.map.passable(x | 0, y | 0) && g.map.lineClear(pt.x, pt.y, x, y)) return { x, y }; } return { x: pt.x, y: pt.y }; }
@@ -853,9 +802,8 @@ export class Brain {
     if (this.t % 9 === 4 && !threat) this.holdProvinces();
     if (this.t % 11 === 5 && !threat) this.escortCaravans();
     if (this.t % 10 === 7) this.hunt();
-    if (this.t % 13 === 9) this.offerTribute();
     // raids & sacred sites
-    if (this.t % 7 === 1 && !threat) { if (this.directive?.raids !== false) this.considerRaid(); if (this.directive?.sites !== false) this.considerSites(); }
+    if (this.t % 7 === 1 && !threat) { if (this.directive?.raids === true) this.considerRaid(); if (this.directive?.sites === true) this.considerSites(); }
     // rites in battle
     const a = [...this.armies.values()].find(x => x.kind === 'attack' && x.state === 'assault');
     if (a && p.religion && p.faith > RITES.holy_war.faith + 30 && !(p.rites.holy_war > g.time)) p.performRite('holy_war');
@@ -876,45 +824,19 @@ export class Brain {
   pickTarget() {
     const g = this.g, p = this.p;
     if (this.directive?.target != null && g.players[this.directive.target]?.alive && g.rel[p.id][this.directive.target] === 'war') return this.directive.target;
-    const wonder = g.players.find(q => q !== p && q.alive && q.wonderAt && g.rel[p.id][q.id] !== 'ally');
-    if (wonder) { if (g.rel[p.id][wonder.id] !== 'war') g.setRelation(p.id, wonder.id, 'war', `${wonder.name}'s Wonder must fall`); return wonder.id; }
-    let best = -1, bs = 1e9;
-    const myScore = p.score();
-    for (const q of g.players) {
-      if (q === p || !q.alive || g.rel[p.id][q.id] !== 'war') continue;
-      const d = Math.hypot(q.home.x - p.home.x, q.home.y - p.home.y) / g.N;
-      let s = d * 3 + this.enemyPower(q) / Math.max(1, this.strength(p.units.filter(u => g.military(u)))) * 1.2;
-      if (p.attackedBy[q.id] > g.time - 300) s -= 0.8 * (1 + this.P.defense); // grudge
-      if (q.score() > myScore * 1.3 && g.players.filter(z => z.alive).length > 2) s -= 0.5; // stop the leader
-      if (q.capitalLost || !q.blds.some(b => b.type === 'town_center')) s -= 0.6; // finish the wounded
-      if (q.rebel) s += q.parent === p.id ? -0.8 : 1.5; // crush our own rebels, leave others' alone
-      if (this.P.aggression > 0.85) s = d * 4; // reckless: nearest
-      if (s < bs) { bs = s; best = q.id; }
-    }
-    return best;
+    return -1;
   }
   considerAttack() {
     const g = this.g, p = this.p;
+    // an attack happens only when the model orders it (attack: now), after the opening peace
+    if (!(g.time < this.forceAttackUntil) || g.time < g.peaceUntil) return;
     const agg = this.aggression();
-    const first = (this.directive?.posture === 'all_in' ? 0 : this.P.firstAttack) * (1.4 - agg * 0.6) * this.jitter;
-    const rest = (90 + (1 - agg) * 150) / (g.time > 2400 ? 2 : 1);
-    const wonderRace = g.players.some(q => q !== p && q.alive && q.wonderAt);
-    const forced = g.time < this.forceAttackUntil && g.time >= g.peaceUntil;
-    if (!wonderRace && !forced && (g.time < Math.max(first, g.peaceUntil) || g.time - this.lastAttackEnd < rest)) return;
     const def = [...this.defense.units].map(id => g.ents.get(id)).filter(u => u && !u.dead && !u.wounded);
-    if (def.length < (forced ? 6 : 8)) return;
-    const tid = this.pickTarget(); if (tid < 0) return;
+    if (def.length < 6) { this.report('attack now', `only ${def.length} soldiers at home (need 6)`); return; }
+    const tid = this.pickTarget(); if (tid < 0) { this.report('attack now', 'no target at war with us (set target and declare war)'); return; }
     const q = g.players[tid];
     this.enemyWalls = q.blds.filter(b => BUILDINGS[b.type].wall && Math.abs(b.x - q.home.x) + Math.abs(b.y - q.home.y) < 45).length;
-    const mine = this.strength(def);
-    let ratio = this.P.attackRatio * (this.posture === 'boom' ? 1.3 : this.posture === 'rush' ? 0.85 : this.posture === 'turtle' ? 1.8 : 1);
-    if (this.posture === 'all_in') ratio = 0.5;
-    const milPop = def.reduce((a, u) => a + u.pop, 0);
-    const maxed = p.pop >= Math.min(p.popCap, POP_MAX) - 12 && milPop > 50;
-    if (maxed) ratio = Math.min(ratio, 0.6);
-    ratio /= 1 + Math.min(0.9, g.time / 3200); // wars grow bolder as the ages pass
-    if (mine < this.enemyPower(q) * ratio * 0.85 && !maxed && !wonderRace && !forced) return;
-    if (forced) this.forceAttackUntil = 0;
+    this.forceAttackUntil = 0;
     // form the host, keeping a home guard
     const keep = Math.round(def.length * clamp(0.45 - agg * 0.35 + this.P.defense * 0.15, 0.08, 0.5) * (g.time > 2400 ? 0.5 : 1));
     def.sort((a, b) => Math.hypot(a.x - p.home.x, a.y - p.home.y) - Math.hypot(b.x - p.home.x, b.y - p.home.y));
@@ -934,10 +856,7 @@ export class Brain {
     this.say(`Marching ${go.length} soldiers on ${q.name} (our ${Math.round(army.start)} vs est. ${Math.round(pw)}).`);
     g.log(`⚔ ${p.name} marches ${go.length} soldiers against ${q.name}!`, 'war', [p.id, tid], army.center?.x, army.center?.y);
     if (army.center) g.sound('horn', army.center.x, army.center.y);
-    if (g.R() < 0.5) this.taunt(q);
   }
-  taunt(q) { const t = this.P.taunts; if (t?.length) { const m = t[(this.g.R() * t.length) | 0]; this.g.talk(this.p.id, m, q.id); this.g.log(`💬 ${this.p.name} → ${q.name}: "${m}"`, 'chat', [this.p.id, q.id]); } }
-  tauntOld(q) { const t = this.P.taunts; if (t?.length) this.g.log(`💬 ${this.p.name} → ${q.name}: "${t[(this.g.R() * t.length) | 0]}"`, 'chat', [this.p.id, q.id]); }
   planMarch(army, tx, ty) {
     const g = this.g, units = [...army.units].map(id => g.ents.get(id)).filter(u => u && !u.dead);
     if (!units.length) return false;
@@ -1101,7 +1020,6 @@ export class Brain {
   considerRaid() {
     const g = this.g, p = this.p;
     if ([...this.armies.values()].some(a => a.kind === 'raid')) return;
-    if (this.P.mix.cavalry < 0.25 && this.aggression() < 0.75) return;
     if (g.time < Math.max(500, g.peaceUntil)) return;
     const cav = [...this.defense.units].map(id => g.ents.get(id)).filter(u => u && !u.dead && u.cls === 'cavalry' && u.type !== 'general' && u.hp > u.maxHp * 0.7);
     if (cav.length < 5) return;
@@ -1176,66 +1094,35 @@ export class Brain {
     a.start = this.strength(cav.slice(0, 4));
     this.say('Caravans were lost on the road. Riders will escort them.');
   }
-  // a nation about to be overrun offers gold for peace
-  offerTribute() {
-    const g = this.g, p = this.p;
-    if (p.res.gold < 250 || g.setup.teams) return;
-    for (const br of g.brains) {
-      if (br === this || !br.p.alive) continue;
-      const a = [...br.armies.values()].find(x => x.kind === 'attack' && x.targetPid === p.id && (x.state === 'march' || x.state === 'assault' || x.state === 'camp'));
-      if (!a || g.time - (this.lastTribute[br.p.id] || -1e9) < 480) continue;
-      const mine = this.strength(p.units.filter(u => g.military(u)));
-      if (mine > a.strength * 0.6) continue;
-      this.lastTribute[br.p.id] = g.time;
-      const amt = Math.round(Math.min(600, Math.max(200, p.res.gold * 0.45)));
-      if (g.R() < 1 - br.P.aggression * 0.6) {
-        p.res.gold -= amt; br.p.res.gold += amt; br.lastTribute[p.id] = g.time;
-        g.setRelation(p.id, br.p.id, 'peace', `${p.name} buys peace`); (this.peaceAt ||= {})[br.p.id] = g.time; (br.peaceAt ||= {})[p.id] = g.time;
-        for (const x of br.armies.values()) if (x.kind !== 'defense' && x.targetPid === p.id) x.state = 'retreat';
-        g.log(`💰 ${p.name} pays ${br.p.name} ${amt} gold in tribute, and the armies turn back.`, 'diplo', [p.id, br.p.id]);
-        p.stats.tributes = (p.stats.tributes || 0) + 1; br.p.stats.tributes = (br.p.stats.tributes || 0) + 1; g.decide(p.id, 'diplomacy', `buys peace from ${br.p.name} for ${amt} gold`);
-      } else g.log(`✉ ${br.p.name} spurns ${p.name}'s offer of ${amt} gold. The siege goes on.`, 'diplo', [p.id, br.p.id]);
-      return;
-    }
+  // a nation answers a demand with pay_tribute (ignoring it means war after 4 minutes)
+  payTribute(q) {
+    const g = this.g, p = this.p, o = this.offers.find(x => x.from === q.id && x.kind === 'tribute');
+    if (!o) { this.report(`pay_tribute to ${q.name}`, 'no demand from them is waiting'); return; }
+    o.done = true;
+    if (p.res.gold < o.amount) { this.report(`pay_tribute to ${q.name}`, `needs ${o.amount} gold`); return; }
+    p.res.gold -= o.amount; q.res.gold += o.amount;
+    if (g.rel[p.id][q.id] === 'war') g.setRelation(p.id, q.id, 'peace', 'tribute paid');
+    g.log(`💰 ${p.name} pays ${q.name} ${o.amount} gold in tribute.`, 'diplo', [p.id, q.id]); g.decide(p.id, 'diplomacy', `pays ${o.amount} gold tribute to ${q.name}`);
   }
   demandTribute(q) {
     const g = this.g, p = this.p, other = g.brains[q.id];
-    if (g.time - (this.lastTribute[q.id] || -1e9) < 600) return;
+    if (g.time - (this.lastTribute[q.id] || -1e9) < 600) { this.report(`tribute from ${q.name}`, 'already demanded in the last 10 minutes'); return; }
     this.lastTribute[q.id] = g.time;
     const amt = Math.round(Math.min(600, Math.max(150, q.res.gold * 0.4)));
-    const theirs = other.strength(q.units.filter(u => g.military(u))), mine = this.strength(p.units.filter(u => g.military(u)));
-    if (q.res.gold >= amt && theirs < mine * 0.5 && !other.directive?.refuse?.includes(p.id)) {
-      q.res.gold -= amt; p.res.gold += amt;
-      if (g.rel[p.id][q.id] === 'war') { g.setRelation(p.id, q.id, 'peace', 'tribute paid'); (this.peaceAt ||= {})[q.id] = g.time; (other.peaceAt ||= {})[p.id] = g.time; }
-      g.log(`💰 ${q.name} bows to ${p.name}'s demand and pays ${amt} gold in tribute.`, 'diplo', [p.id, q.id]);
-      p.stats.tributes = (p.stats.tributes || 0) + 1; g.decide(p.id, 'diplomacy', `extorts ${amt} gold from ${q.name}`);
-    } else {
-      if (g.rel[p.id][q.id] !== 'war') g.setRelation(p.id, q.id, 'war', `${q.name} refused tribute`);
-      g.log(`✉ ${q.name} refuses to pay ${p.name} tribute.`, 'diplo', [p.id, q.id]);
-    }
+    // the demand waits for the other model's answer; rebels never pay
+    if (q.rebel) { this.report(`tribute from ${q.name}`, 'rebels do not pay tribute'); return; }
+    other.offers.push({ from: p.id, kind: 'tribute', t: g.time, amount: amt });
+    g.log(`✉ ${p.name} demands ${amt} gold in tribute from ${q.name}.`, 'diplo', [p.id, q.id]);
   }
-  // decrees chosen for the moment: calm the streets, hold the provinces, feed the war machine, enrich the merchants
+  // the laws the model ordered: repeal the others, decree the missing ones (one change at a time)
   chooseLaws() {
-    const g = this.g, p = this.p, P = this.P;
-    let want = [];
-    if (this.directive?.laws) want = this.directive.laws.filter(k => LAWS[k]);
-    else {
-      const restless = p.blds.some(b => b.loyalty != null && b.loyalty < 50 && b !== p.tc);
-      if (p.unrest > 45 || p.happiness < 35) want.push(p.res.food > 900 ? 'public_feasts' : 'curfew');
-      if (restless) want.push('martial_law');
-      if (P.aggression > 0.7 || g.time - p.lastAttacked < 120 && P.aggression > 0.45) want.push('conscription');
-      if (P.trade > 0.65 && p.has('market')) want.push('free_markets');
-      if (p.townRank >= 1 && p.stats.tolls > 30) want.push('road_tax');
-      if (P.faith < 0.45 && p.happiness < 55) want.push('tolerance');
-      if (p.happiness > 70 && p.res.food > 1500) want.push('public_feasts');
-    }
-    want = [...new Set(want)].slice(0, p.maxLaws());
-    // a decree stands at least five minutes before it is reconsidered
-    if (!this.directive?.laws && g.time - p.lawChangedAt < 300) return;
+    const p = this.p;
+    if (!this.directive?.laws) return;
+    const want = [...new Set(this.directive.laws.filter(k => LAWS[k]))].slice(0, p.maxLaws());
     for (const k of p.laws) if (!want.includes(k)) { if (p.setLaw(k, false)) this.say(`Repealing ${LAWS[k].name}.`); return; }
     for (const k of want) if (!p.laws.has(k)) { if (p.setLaw(k, true)) this.say(`Decreeing ${LAWS[k].name}: ${LAWS[k].desc}`); return; }
   }
-  // bad governors are dismissed before their province slips away
+  // governors: replace_bad dismisses greedy, ambitious or disloyal zealot governors
   reviewGovernors() {
     const g = this.g, p = this.p;
     for (const b of p.blds) {
@@ -1247,15 +1134,6 @@ export class Brain {
       g.log(`🏛 ${p.name} dismisses ${old.name} (${GOVERNOR_TRAITS[old.trait].name}) and names ${b.governor.name} (${GOVERNOR_TRAITS[b.governor.trait].name}) governor of ${b.townName || 'the province'}.`, 'civic', [p.id], b.x + 2, b.y + 2);
       return;
     }
-  }
-  // a rival finished a Wonder: every field army turns on it, and the home guard marches too
-  wonderAlarm(q, w) {
-    const g = this.g, p = this.p;
-    if (g.rel[p.id][q.id] === 'ally' || p.rebel) return;
-    if (g.rel[p.id][q.id] !== 'war') g.setRelation(p.id, q.id, 'war', `${q.name}'s Wonder must fall`);
-    for (const a of this.armies.values()) if ((a.kind === 'attack' || a.kind === 'raid') && a.state !== 'retreat') { a.targetPid = q.id; a.kind = 'attack'; this.planMarch(a, w.x + 2.5, w.y + 2.5); }
-    this.forceAttackUntil = g.time + 400; this.lastAttackEnd = -1e9;
-    this.say(`${q.name} has raised a Wonder. All armies march on it!`);
   }
   // a restless far town gets a garrison before it breaks away
   holdProvinces() {
@@ -1281,7 +1159,7 @@ export class Brain {
   considerSites() {
     const g = this.g, p = this.p;
     if ([...this.armies.values()].some(a => a.kind === 'site')) return;
-    if (p.age < 2 || this.P.faith < 0.35 && g.R() > 0.4) return;
+    if (p.age < 2) return;
     const free = g.sacred.filter(s => s.owner !== p.id && (s.owner < 0 || g.rel[p.id][s.owner] === 'war'));
     if (!free.length) return;
     free.sort((a, b) => Math.hypot(a.x - p.home.x, a.y - p.home.y) - Math.hypot(b.x - p.home.x, b.y - p.home.y));
@@ -1372,9 +1250,7 @@ export class Brain {
     if (p.canTrain('trade_cog') && cogs < Math.round(1 + this.P.trade * 3) && dock.queue.length < 2 && ok(p.cost('trade_cog')) && this.t % 8 === 1 && this.tradeDest(dock, true)) g.queueUnit(dock, 'trade_cog');
     for (const u of p.units) if (u.type === 'trade_cog' && u.task.type === 'idle' && this.t % 8 === 5) { const d = this.tradeDest(dock, true); if (d) u.task = { type: 'trade', home: dock.id, dest: d, leg: 'out' }; }
     // warships when rivals share the water
-    let want = 0;
-    if (p.age >= 2 && rivals.length) want = Math.round((3 + p.age * 2) * (0.6 + this.P.aggression * 0.6));
-    if (this.directive?.fleet != null) want = p.age >= 2 ? this.directive.fleet : 0;
+    const want = this.directive?.fleet != null && p.age >= 2 ? this.directive.fleet : 0;
     if (ships.length + p.queued('galley') + p.queued('fire_ship') + p.queued('dromon') < want && dock.queue.length < 2 && p.pop < p.popCap - 3) {
       const type = p.canTrain('dromon') && ships.filter(s => s.type === 'dromon').length < ships.length / 3 ? 'dromon' : ships.filter(s => s.type === 'fire_ship').length < ships.length / 3 ? 'fire_ship' : 'galley';
       if (p.canTrain(type) && ok(p.cost(type))) g.queueUnit(dock, type);
@@ -1425,80 +1301,54 @@ export class Brain {
   // ---------------------------------------------------------------- civics: government, ministries, taxes, religion
   chooseReligion() {
     const g = this.g, p = this.p;
-    let d = this.directive?.doctrine && DOCTRINES[this.directive.doctrine] ? this.directive.doctrine : this.P.doctrine;
+    let d = this.directive?.doctrine;
+    if (!DOCTRINES[d]) { this.report('doctrine', 'the people are ready for a faith: choose a doctrine'); return; }
     const taken = new Set(g.players.filter(q => q.religion).map(q => q.religion.doctrine));
     if (taken.has(d)) { const free = Object.keys(DOCTRINES).filter(k => !taken.has(k)); if (free.length) d = free[(g.R() * free.length) | 0]; }
     p.foundReligion(d);
     this.say(`We found the ${DOCTRINES[d].name}.`); g.decide(p.id, 'religion', `founds the ${DOCTRINES[d].name}`);
   }
   civics() {
-    const g = this.g, p = this.p, P = this.P;
+    const p = this.p;
     // taxes
-    const wantTax = this.directive?.tax ?? (p.happiness < 38 || p.unrest > 45 ? 0 : p.happiness > 68 && p.res.gold < 300 + P.aggression * 300 ? 2 : 1);
+    const wantTax = this.directive?.tax ?? p.tax;
     if (wantTax !== p.tax) { p.tax = wantTax; this.say(`Setting taxes to ${['low', 'normal', 'high'][wantTax]}.`); }
     // government
     if (p.has('council_hall')) {
-      let want = this.directive?.government && GOVERNMENTS[this.directive.government] ? this.directive.government : P.gov;
-      const G = GOVERNMENTS[want];
-      if (G.age > p.age || (G.needs && !p.has(G.needs))) want = p.age >= 2 ? (P.aggression > 0.75 ? 'junta' : P.faith > 0.65 && p.has('temple') ? 'theocracy' : 'monarchy') : 'chiefdom';
-      const G2 = GOVERNMENTS[want];
-      if (want !== p.government && G2.age <= p.age && (!G2.needs || p.has(G2.needs)) && p.res.gold > 140 && p.res.food > 180) {
-        if (p.setGovernment(want)) this.say(`Reforming the state into a ${G2.name}.`);
+      const want = this.directive?.government;
+      if (want && want !== p.government && GOVERNMENTS[want]) {
+        const G = GOVERNMENTS[want];
+        if (G.age > p.age) this.report(`government ${want}`, `needs the ${AGES[G.age - 1].name}`);
+        else if (G.needs && !p.has(G.needs)) this.report(`government ${want}`, `needs a ${BUILDINGS[G.needs]?.name || G.needs}`);
+        else if (p.setGovernment(want)) this.say(`📜 Reforming the state into a ${G.name}, as ordered.`);
+        else this.report(`government ${want}`, 'cannot change yet (cost or cooldown)');
       }
-      // ministries
       const w = this.directive?.departments;
-      const max = p.age >= 3 ? 3 : 2;
-      const income = (p.taxIncome || 0) + (p.stats.trade / Math.max(60, g.time)) + 0.3;
-      let budget = clamp(Math.floor(income / 0.12 * 0.6 + p.res.gold / 900), 0, 14);
-      const pr = w ? Object.entries(w).sort((a, b) => b[1] - a[1]).map(e => e[0]) : this.deptPriority();
-      const lv = Object.fromEntries(Object.keys(DEPARTMENTS).map(k => [k, 0]));
-      for (let round = 0; round < max && budget > 0; round++) for (const k of pr.slice(0, round === 0 ? 6 : 3)) { if (budget <= 0) break; if (w && w[k] != null && lv[k] >= w[k]) continue; lv[k]++; budget--; }
-      let changed = false;
-      for (const k in lv) if (p.departments[k] !== lv[k]) { p.departments[k] = Math.min(max, lv[k]); changed = true; }
-      if (changed) p.recalc();
+      if (w) { const max = p.age >= 3 ? 3 : 2; let changed = false; for (const k in DEPARTMENTS) { const v = Math.min(max, w[k] ?? p.departments[k]); if (p.departments[k] !== v) { p.departments[k] = v; changed = true; } } if (changed) p.recalc(); }
     }
     // rites
     if (p.religion) {
-      const wounded = p.units.filter(u => u.wounded || u.sick).length;
       const rite = this.directive?.rite;
       if (rite && RITES[rite] && p.faith >= RITES[rite].faith) p.performRite(rite) && (this.directive.rite = null);
-      else if (wounded >= 10 && p.faith >= RITES.healing.faith) p.performRite('healing');
-      else if ((p.happiness < 32 || p.unrest > 60) && p.faith >= RITES.rest.faith) p.performRite('rest');
-      else if (p.res.food < 200 && p.faith >= RITES.harvest.faith + 50) p.performRite('harvest');
-      else if (p.unitCount('trade_cart') >= 4 && p.faith >= RITES.pilgrim.faith + 100) p.performRite('pilgrim');
+      else if (rite && RITES[rite]) this.report(`rite ${rite}`, `needs ${RITES[rite].faith} faith`);
     }
-    // market trading to fix shortages
-    if (p.has('market') && this.t % 20 === 3) this.marketTrade();
+    // market orders
+    if (p.has('market') && this.t % 20 === 3) this.orderedTrade();
     if (this.t % 20 === 13) this.chooseLaws();
-    if (this.t % 30 === 23 && this.directive?.governors !== 'keep') this.reviewGovernors();
+    if (this.t % 30 === 23 && this.directive?.governors === 'replace_bad') this.reviewGovernors();
   }
-  deptPriority() {
-    const P = this.P, p = this.p;
-    const sc = { war: P.aggression, treasury: 0.75, agriculture: P.eco * 0.8, health: 0.4 + (p.stats.wounded > 20 ? 0.3 : 0) + (this.g.time < p.diseaseUntil ? 0.4 : 0), faith: P.faith * 0.8, trade: P.trade * 0.85, works: P.eco * 0.5 + P.defense * 0.2, defense: P.defense * 0.85, science: P.tech * 0.8 };
-    return Object.keys(sc).sort((a, b) => sc[b] - sc[a]);
-  }
-  marketTrade() {
-    const p = this.p, g = this.g;
-    const surplus = RES.filter(r => r !== 'gold' && p.res[r] > 1800).sort((a, b) => p.res[b] - p.res[a])[0];
-    const need = this.nextNeeds();
-    const short = RES.filter(r => r !== 'gold' && (need[r] || 0) > p.res[r] + 100).sort((a, b) => (need[b] - p.res[b]) - (need[a] - p.res[a]))[0];
-    // a hoard of stone-less riches buys the stone that castles, walls and the Wonder need
-    const rich = p.res.gold > 3000, stoneWant = p.age >= 3 && p.res.stone < (p.age >= 4 ? 1600 : 700);
-    if (rich && (short || stoneWant)) { const r = short || 'stone', price = 1 / g.market[r] * 1.3, amt = Math.min(800, Math.floor((p.res.gold - 1500) / price)); if (amt > 100) { p.res.gold -= amt * price; p.res[r] += amt; g.market[r] = Math.min(2, g.market[r] + 0.05); this.say(`Buying ${amt} ${r} at the market.`); return; } }
-    if (surplus && (p.res.gold < 2000 || p.res[surplus] > 6000)) { const k = p.res[surplus] > 6000 ? 1000 : 300; p.res[surplus] -= k; p.res.gold += k * g.market[surplus]; g.market[surplus] = Math.max(0.3, g.market[surplus] - 0.04); this.say(`Selling ${k} ${surplus} at the market.`); return; }
-    if (false) { p.res[surplus] -= 300; p.res.gold += 300 * g.market[surplus]; g.market[surplus] = Math.max(0.3, g.market[surplus] - 0.04); this.say(`Selling 300 ${surplus} at the market.`); }
-    else if (short && p.res.gold > 500) { const price = 1 / g.market[short] * 1.3; const amt = Math.min(300, Math.floor((p.res.gold - 300) / price)); if (amt > 50) { p.res.gold -= amt * price; p.res[short] += amt; g.market[short] = Math.min(2, g.market[short] + 0.03); this.say(`Buying ${amt} ${short} at the market.`); } }
+  // the model's market orders: [{sell|buy: resource, amount}]
+  orderedTrade() {
+    const g = this.g, p = this.p, list = this.directive?.market; if (!list?.length) return;
+    const o = list.shift();
+    if (o.sell) { const k = Math.min(o.amount, Math.floor(p.res[o.sell])); if (k < 50) { this.report(`sell ${o.sell}`, 'not enough to sell'); return; } p.res[o.sell] -= k; p.res.gold += k * g.market[o.sell]; g.market[o.sell] = Math.max(0.3, g.market[o.sell] - 0.04 * k / 300); this.say(`📜 Selling ${k} ${o.sell} at the market.`); }
+    else if (o.buy) { const price = 1 / g.market[o.buy] * 1.3, k = Math.min(o.amount, Math.floor(p.res.gold / price)); if (k < 50) { this.report(`buy ${o.buy}`, 'not enough gold'); return; } p.res.gold -= k * price; p.res[o.buy] += k; g.market[o.buy] = Math.min(2, g.market[o.buy] + 0.03 * k / 300); this.say(`📜 Buying ${k} ${o.buy} at the market.`); }
   }
 
   // ---------------------------------------------------------------- diplomacy
   diplomacy() {
-    const g = this.g, p = this.p, P = this.P;
-    if (g.setup.teams) { this.allyTrade(); return; }
-    const alive = g.players.filter(q => q.alive && q !== p);
-    if (alive.length < 2) return;
-    const my = p.score();
-    const leader = alive.reduce((a, b) => (b.score() > a.score() ? b : a));
-    // LLM-requested moves
+    const g = this.g, p = this.p;
+    // the model's diplomacy orders
     if (this.directive?.diplomacy) {
       for (const d of this.directive.diplomacy) {
         const q = g.players[d.to]; if (!q || !q.alive || q === p) continue;
@@ -1508,63 +1358,28 @@ export class Brain {
         else if (d.action === 'embargo' && !g.embargo.has(p.id + '>' + q.id)) { g.embargo.add(p.id + '>' + q.id); g.log(`🚫 ${p.name} places an embargo on ${q.name}.`, 'diplo', [p.id, q.id]); }
         else if (d.action === 'lift_embargo' && g.embargo.delete(p.id + '>' + q.id)) g.log(`✅ ${p.name} lifts its embargo on ${q.name}.`, 'diplo', [p.id, q.id]);
         else if (d.action === 'trade_pact') this.propose(q, 'pact');
+        else if (d.action === 'pay_tribute') this.payTribute(q);
+        else if (d.action === 'reject') { this.offers = this.offers.filter(o => o.from !== q.id); g.log(`✉ ${p.name} rejects ${q.name}'s offer.`, 'diplo', [p.id, q.id]); }
       }
       this.directive.diplomacy = null;
     }
-    for (const q of alive) {
-      const rel = g.rel[p.id][q.id];
-      const grudge = p.attackedBy[q.id] > g.time - 240;
-      // band together against a runaway leader
-      if (rel === 'war' && leader !== q && leader.score() > Math.max(my, q.score()) * 1.35 && !grudge && g.R() < 0.6 - P.aggression * 0.4) this.propose(q, 'peace');
-      else if (rel === 'peace' && !grudge && g.R() < 0.25 * (1 - P.aggression) && g.time - (this.peaceAt?.[q.id] || 0) > 300) this.propose(q, 'ally');
-      // the ambitious break treaties when they smell weakness
-      else if (rel !== 'war' && g.R() < P.aggression * 0.18 && q.score() < my * 0.7 && g.time > 1200 && g.time - (this.peaceAt?.[q.id] || 0) > 420) g.setRelation(p.id, q.id, 'war', `${p.name} sees weakness`);
-      else if (rel !== 'war' && grudge) g.setRelation(p.id, q.id, 'war', 'border clash');
-    }
-    // trade agreements, embargoes on the runaway leader, tribute from the weak
-    for (const q of alive) {
-      const rel = g.rel[p.id][q.id], key = pactKey(p.id, q.id);
-      if (rel !== 'war' && !g.pacts.has(key) && p.has('market') && q.has('market') && g.R() < 0.2 + P.trade * 0.3) this.propose(q, 'pact');
-      if (rel === 'war' && g.pacts.has(key)) { g.pacts.delete(key); g.log(`📉 The trade agreement between ${p.name} and ${q.name} is torn up.`, 'diplo', [p.id, q.id]); }
-      const ek = p.id + '>' + q.id;
-      if (q === leader && rel === 'war' && leader.score() > my * 1.4 && !g.embargo.has(ek) && g.R() < 0.5) { g.embargo.add(ek); g.log(`🚫 ${p.name} places an embargo on ${q.name}.${g.embargoCount(q.id) >= 2 ? ` The Bazaar now pays ${q.name} half price.` : ''}`, 'diplo', [p.id, q.id]); }
-      else if (g.embargo.has(ek) && (q !== leader || rel !== 'war')) { g.embargo.delete(ek); g.log(`✅ ${p.name} lifts its embargo on ${q.name}.`, 'diplo', [p.id, q.id]); }
-      if (p.knows[q.id] && P.aggression > 0.45 && !q.rebel && g.R() < 0.12 && this.strength(p.units.filter(u => g.military(u))) > this.enemyPower(q) * 2.2) this.demandTribute(q);
-    }
-    this.allyTrade();
+    // unanswered demands for tribute end in war
+    for (const o of this.offers) if (o.kind === 'tribute' && g.time - o.t > 240 && g.players[o.from]?.alive) { o.done = true; if (g.rel[p.id][o.from] !== 'war') g.setRelation(p.id, o.from, 'war', `${p.name} ignored a demand for tribute`); }
+    this.offers = this.offers.filter(o => !o.done && g.time - o.t < 300);
   }
   propose(q, kind) {
     const g = this.g, p = this.p, other = g.brains[q.id];
-    if (kind === 'pact') {
-      if (g.R() < 0.5 + q.profile.trade * 0.4 && !other.directive?.refuse?.includes(p.id)) { g.pacts.add(pactKey(p.id, q.id)); p.stats.pacts = (p.stats.pacts || 0) + 1; q.stats.pacts = (q.stats.pacts || 0) + 1; g.decide(p.id, 'diplomacy', `signs a trade agreement with ${q.name}`); g.log(`📜 ${p.name} and ${q.name} sign a trade agreement: caravans welcome in each other's markets.`, 'diplo', [p.id, q.id]); }
+    // an offer waits for the other model's answer; proposing the same back accepts it. Rebels do not negotiate.
+    if (q.rebel) { this.report(`${kind} with ${q.name}`, 'rebels do not negotiate'); return; }
+    const theirs = this.offers.find(o => o.from === q.id && (o.kind === kind || kind === 'peace' && o.kind === 'ally'));
+    if (!theirs) {
+      if (!other.offers.some(o => o.from === p.id && o.kind === kind)) { other.offers.push({ from: p.id, kind, t: g.time }); g.log(`✉ ${p.name} offers ${q.name} ${kind === 'pact' ? 'a trade agreement' : kind === 'ally' ? 'an alliance' : 'peace'}.`, 'diplo', [p.id, q.id]); }
       return;
     }
-    if (other.accepts(p, kind)) {
-      g.setRelation(p.id, q.id, kind);
-      (this.peaceAt ||= {})[q.id] = g.time; (other.peaceAt ||= {})[p.id] = g.time;
-      // cancel field armies aimed at the new friend
-      for (const br of [this, other]) for (const a of br.armies.values()) if (a.kind !== 'defense' && (a.targetPid === q.id || a.targetPid === p.id)) a.state = 'retreat';
-    } else if (g.R() < 0.4) g.log(`✉ ${q.name} rejects ${p.name}'s offer of ${kind === 'ally' ? 'alliance' : 'peace'}.`, 'diplo', [p.id, q.id]);
-  }
-  accepts(from, kind) {
-    const g = this.g, p = this.p, P = this.P;
-    if (this.directive?.refuse?.includes(from.id)) return false;
-    if ([...this.armies.values()].some(a => a.kind === 'attack' && a.targetPid === from.id && a.state !== 'retreat') && P.aggression > 0.5) return false;
-    const grudge = p.attackedBy[from.id] > g.time - 300;
-    let chance = (1 - P.aggression) * 0.8 + (from.score() > p.score() * 1.3 ? 0.25 : 0) - (grudge ? 0.4 : 0) - (kind === 'ally' ? 0.15 : 0);
-    if (from.religion && p.religion && from.religion.doctrine === p.religion.doctrine) chance += 0.15;
-    return g.R() < chance;
-  }
-  allyTrade() {
-    const g = this.g, p = this.p;
-    for (const q of g.players) {
-      if (q === p || !q.alive || g.rel[p.id][q.id] === 'war') continue;
-      const give = RES.filter(r => p.res[r] > 1500).sort((a, b) => p.res[b] - p.res[a])[0];
-      const get = RES.filter(r => q.res[r] > 1500 && p.res[r] < 400 && r !== give)[0];
-      if (give && get && g.R() < 0.5) {
-        const a = 250, b = 200;
-        if (p.res[give] >= a && q.res[get] >= b) { p.res[give] -= a; q.res[give] += a; q.res[get] -= b; p.res[get] += b; g.log(`⚖ Trade deal: ${p.name} sends ${a} ${give} to ${q.name} for ${b} ${get}.`, 'trade', [p.id, q.id]); }
-      }
-    }
+    this.offers = this.offers.filter(o => o !== theirs);
+    if (kind === 'pact') { g.pacts.add(pactKey(p.id, q.id)); p.stats.pacts = (p.stats.pacts || 0) + 1; q.stats.pacts = (q.stats.pacts || 0) + 1; g.decide(p.id, 'diplomacy', `signs a trade agreement with ${q.name}`); g.log(`📜 ${p.name} and ${q.name} sign a trade agreement.`, 'diplo', [p.id, q.id]); return; }
+    g.setRelation(p.id, q.id, kind === 'ally' ? 'ally' : 'peace');
+    (this.peaceAt ||= {})[q.id] = g.time; (other.peaceAt ||= {})[p.id] = g.time;
+    for (const br of [this, other]) for (const a of br.armies.values()) if (a.kind !== 'defense' && (a.targetPid === q.id || a.targetPid === p.id)) a.state = 'retreat';
   }
 }

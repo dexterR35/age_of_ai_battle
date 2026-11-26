@@ -1,4 +1,4 @@
-// Replays: a battle is fully determined by its seed and setup, plus the orders live models gave
+// Replays: a battle is fully determined by its seed and setup, plus the orders the models gave
 // (recorded with the tick they arrived). Saving those few kilobytes is enough to watch it again.
 const LS = 'aoai-replays', MAX = 12;
 
@@ -10,7 +10,7 @@ export function replayOf(g) {
     summary: {
       time: Math.round(g.time), how: g.over?.how || 'unfinished',
       winners: (g.over?.winners || []).map(i => g.players[i].name),
-      players: g.players.filter(p => !p.rebel).map(p => ({ name: p.name, ai: p.aiKey, civ: p.civ.name, color: p.color, alive: p.alive, score: p.score(), live: !!p.cfg.llm?.enabled })),
+      players: g.players.filter(p => !p.rebel).map(p => ({ name: p.name, ai: p.aiKey, civ: p.civ.name, color: p.color, alive: p.alive, score: p.score(), model: p.cfg.llm?.model })),
       map: setup.mapName || setup.mapType, size: setup.size,
     },
   };

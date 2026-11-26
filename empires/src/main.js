@@ -8,9 +8,10 @@ import { matchRecords } from './analytics.js';
 import { Menu } from './ui/menu.js';
 import { Hud } from './ui/hud.js';
 import { LLMDirector } from './llm.js';
+import { briefing, finishMatch } from './learning.js';
 import { SoundEngine } from './audio.js';
 import { saveReplay } from './replay.js';
-import { HW, HH } from './render/sprites.js';
+import { HW, HH } from './render/iso.js';
 
 const canvas = document.getElementById('world');
 const TIPS = [
@@ -18,8 +19,8 @@ const TIPS = [
   'Hidden traps wait outside the walls: stakes stop cavalry charges, pitch trenches burst into flames.',
   'Every important decision is graded three minutes later. Open 📈 Analytics to see who decides best.',
   'A far-away conquered town loses loyalty. Without a garrison or a courthouse it may break away.',
-  'Live models are measured call by call: tokens, seconds and cost, in Analytics → AI calls & cost.',
-  'Play a tournament: after 25 recorded nations, Analytics shows which habits win games.',
+  'Models are measured call by call: tokens, seconds and cost, in Analytics → AI calls & cost.',
+  'Every finished match teaches each model a lesson; open 🏅 League & Matches to see Elo, spend and lessons.',
   'A capital grows from Village to Great City; a City unlocks the Bank, the Printing Press and the Wonder.',
   'Luxury goods from plantations sell at the Bazaar, and people with silk, spice and wine are happier.',
 ];
@@ -38,7 +39,7 @@ class App {
     this.loading = new Loading();
     try { this.qMode = localStorage.getItem(QLS) || 'auto'; } catch { this.qMode = 'auto'; }
     this.qAuto = 'high'; this.fps = 60;
-    this.menu = new Menu((setup, keys) => this.start(setup, keys), rep => this.startReplay(rep));
+    this.menu = new Menu(setup => this.start(setup), rep => this.startReplay(rep));
     this.analytics = new AnalyticsView(document.getElementById('analytics'), this);
     document.getElementById('home-analytics').onclick = () => this.analytics.open('wins');
     this.speed = 4; this.effSpeed = 0; this.director = true;
@@ -77,11 +78,19 @@ class App {
     const h = this.backdrop.players[1].home; this.renderer.focus(h.x, h.y, 0.85); this.renderer.cam = { ...this.renderer.target };
     this.speed = 1; this.loop();
   }
-  async start(setup, keys) {
+  async start(setup) {
     cancelAnimationFrame(this.raf);
     this.menu.hide();
-    this.replay = null; this.recorded = false;
-    await this.loading.show(`Generating a ${setup.size}×${setup.size} world: ${setup.mapName || setup.mapType}…`);
+    this.replay = null; this.recorded = false; this.finished = false;
+    await this.loading.show('Briefing the rulers: lessons from their past matches…');
+    // every model starts with its own record and lessons from earlier matches
+    const brief = await briefing(setup.players);
+    for (const p of setup.players) {
+      const b = p.llm && brief[`${p.llm.provider}/${p.llm.model}`]; if (!b) continue;
+      const vs = Object.entries(b.recordVs || {}).map(([m, r]) => `${m} ${r.wins}-${r.losses}`).join(', ');
+      p.llm.lessons = [`Your record: Elo ${b.elo}, ${b.games} matches, ${b.wins} wins${vs ? `; head to head: ${vs}` : ''}.`, ...b.lessons];
+    }
+    await this.loading.set(`Generating a ${setup.size}×${setup.size} world: ${setup.mapName || setup.mapType}…`, 0.05);
     this.game = new Game(setup);
     await this.loading.set(`Founding ${setup.players.length} nations…`, 0.3);
     this.game.sfxOn = true;
@@ -89,7 +98,7 @@ class App {
     await this.renderer.warmup(f => this.loading.set('Painting the land…', 0.35 + f * 0.6));
     this.loading.hide();
     this.hud = new Hud(this);
-    this.llm = new LLMDirector(this.game, keys, loadPrices());
+    this.llm = new LLMDirector(this.game, loadPrices());
     this.speed = setup.speed || 4; this.hud.markSpeed();
     this.director = true;
     this.inBattle = true; this.saved = false;
@@ -97,7 +106,7 @@ class App {
     this.directorAt = 0;
     this.loop();
   }
-  // watch a recorded battle: same seed and setup, the live models' orders replayed at the same ticks
+  // watch a recorded battle: same seed and setup, the models' orders replayed at the same ticks
   async startReplay(rep) {
     cancelAnimationFrame(this.raf);
     this.menu.hide();
@@ -135,9 +144,15 @@ class App {
     this.saved = true;
     saveReplay(this.game);
   }
+  // lessons, reflections, Elo and the match report go to the league (also for long unfinished matches)
+  finishLeague() {
+    const g = this.game; if (this.finished || this.replay || !g || g === this.backdrop || (!g.over && g.time < 600)) return;
+    this.finished = true;
+    finishMatch(g, this.llm).then(r => { if (r?.players) for (const x of r.players) g.log(`🏅 ${x.profile}: Elo ${x.elo} (${x.change >= 0 ? '+' : ''}${x.change})`, 'big'); });
+  }
   exit() {
     cancelAnimationFrame(this.raf);
-    if (this.inBattle) { this.storeReplay(); this.storeRecords(); }
+    if (this.inBattle) { this.storeReplay(); this.storeRecords(); this.finishLeague(); }
     this.analytics.close();
     this.inBattle = false; this.hud?.destroy(); this.hud = null; this.llm = null; this.replay = null;
     document.getElementById('hud').classList.add('hidden');
@@ -169,6 +184,7 @@ class App {
         this.directorTick(ts); this.llm?.update(Date.now());
         if (g.over && !this.saved) this.storeReplay();
         if (g.over && !this.recorded) this.storeRecords();
+        if (g.over && !this.finished) this.finishLeague();
         if (ts - heatT > 400) { heatT = ts; this.audio.setIntensity(this.viewHeat()); }
       }
       r.draw(Math.min(1, acc / TICK), ts);

@@ -8,7 +8,7 @@ node server.mjs
 ```
 Open **http://localhost:8080**. Requires Node 18+ (no npm install, no dependencies).
 
-For a first match, choose **New Battle**, leave **Live** unchecked, and select **Start Battle**. Click a nation card to inspect its realm or press **I** for analytics. See the [example match gallery](../arena/docs/dominion-gallery.md) for battlefield, inspection, and analytics views.
+Every nation is ruled by a real AI model, so a match needs at least one API key. Open **AI Keys & Models**, save a key for each provider you want to use (one key per provider, shared by every nation on it), and pick the model for each seat. Then choose **New Battle** and **Start Battle**. Click a nation card to inspect its realm or press **I** for analytics. See the [example match gallery](docs/gallery.md) for battlefield, inspection, and analytics views.
 
 ## What happens in a match
 
@@ -18,7 +18,7 @@ For a first match, choose **New Battle**, leave **Live** unchecked, and select *
 - **Town planning.** The AI places houses and farms behind the town, military buildings and the castle toward the enemy, and camps at the forest edge or next to mines. Busy footpaths turn into dirt roads, which are paved around advanced towns; roads make workers faster.
 - **Growing towns.** The capital grows from Village to Town, City and Great City with its population, age and buildings, and each rank gives bonuses. A City unlocks the Bank, the Printing Press and the Wonder. Buildings change look with the ages: timber and thatch, then plaster and tile, then stone, then banners and gilding.
 - **The Renaissance (5th age).** It needs two of Printing Press, Cannon Foundry, Bank and Wonder. It brings Musketeers, Bombard Cannons, Gunnery and the Star Fort (a huge cannon fortress). Every nation also has its own **Monument** with its own bonus, e.g. the Arena of Valor, the Golden Exchange or the Hanging Gardens.
-- **Walls, gates and traps.** Defensive AIs ring the whole town with walls; others wall only the side facing the enemy. The rings have gates toward the enemy and toward every camp, plus round wall towers. Gates open for their owner and allies only, so enemies must break them (rams do it best), and *Boiling Oil* burns whoever batters them. Castles get their own curtain wall with corner towers, and a *Moat* tech floods a ring of shallow water around them. Palisades are rebuilt in stone later, and *Fortified Walls* strengthen them. Archers climb onto the walls when the bell rings and gain range and armor there. Attackers bring **Siege Towers** that drop a ramp over a wall so troops can cross. Outside the walls wait hidden **traps** that only reveal themselves when sprung: sharpened stakes (stop cavalry charges), spike pits, caltrops (slow and wound) and pitch trenches (burst into flames).
+- **Walls, gates and traps.** A ruler that orders `walls: ring` gets its whole town walled. The rings have gates toward the enemy and toward every camp, plus round wall towers. Gates open for their owner and allies only, so enemies must break them (rams do it best), and *Boiling Oil* burns whoever batters them. Castles get their own curtain wall with corner towers, and a *Moat* tech floods a ring of shallow water around them. Palisades are rebuilt in stone later, and *Fortified Walls* strengthen them. Archers climb onto the walls when the bell rings and gain range and armor there. Attackers bring **Siege Towers** that drop a ramp over a wall so troops can cross. Outside the walls wait hidden **traps** that only reveal themselves when sprung: sharpened stakes (stop cavalry charges), spike pits, caltrops (slow and wound) and pitch trenches (burst into flames).
 - **Fog of war.** Each AI estimates its rivals only from what its soldiers and towers have actually seen, plus a guess at how they have grown since. The *Spy Network* tech reveals the truth.
 - **Battle tactics.** Cavalry wings sweep around the enemy line to hit archers from behind. Before walled towns, armies set up a **siege camp** with tents and wait for siege engines. Defenders **sally out** with cavalry to burn siege engines.
 - **Combat.** Melee/pierce/siege damage vs armor, counters (spear > cavalry > archers > infantry), flanking and rear attacks, cavalry charges, high-ground bonus, veterancy, splash for mangonels, siege for walls and towers. Towers, Town Centers and Castles shoot arrows (more with villagers garrisoned).
@@ -38,52 +38,36 @@ For a first match, choose **New Battle**, leave **Live** unchecked, and select *
 - **Repairs and rebuilding.** Villagers repair every damaged building once the fighting around it stops (stone works with stone, the rest with wood), most important first: town centers, castles and the Wonder, then gates and towers, walls, military buildings. A destroyed building is rebuilt on its ruins once no enemy soldiers are near.
 - **Victory.** Under **total conquest** (the default) a nation falls only when every building (walls and traps aside) and every person on land is destroyed. When it loses its last Town Center and Castle, its remnants are revealed and rival AIs send hunting parties after every last house and villager. The faster rule ("its town centers and castles fall", used by tournaments) eliminates a nation once both are gone (a short grace lets villagers rebuild). Last nation or team standing wins (rebels don't count), or a Wonder that stands 15 minutes, or the best score at an optional time limit. 8-nation games on 512 maps usually end between 70 and 130 minutes; walled towns make conquest slower.
 
-## AI players
+## AI rulers
 
-| AI | Style | Favourite nation |
-| --- | --- | --- |
-| ChatGPT | Balanced strategist | Aurelian Republic (trade) |
-| Claude | Patient architect | Sunspire Theocracy (faith) |
-| Grok | Reckless rusher | Valorian Legion (offense) |
-| Gemini | Tech boomer | Meridian Commonwealth (growth) |
-| DeepSeek | Efficient optimizer | Ironhold Clans (industry/siege) |
-| Llama | Steppe raider | Steppe Khanate (horse) |
-| Mistral | Merchant prince | Aurelian Republic (trade) |
-| Qwen | Iron turtle | Bastion Concord (defense) |
+Every nation is ruled by a real model. There is no built-in strategy: the model decides the economy, research, ages, buildings, army size and mix, wars, attacks, diplomacy, government, laws, faith and trade. An **executor** only carries out its orders between turns: it gathers, builds where ordered, trains to the ordered army size and mix, defends the town when attacked, and keeps the last orders running. Rebels are the only nations without a model: a rebel town holds a standing order to defend itself against the nation it broke from, and a peasant band marches on its old ruler until it fades.
 
-Without API keys each nation is played by a built-in general with that personality. Tick **Live** on a nation in the setup screen and add a key under **AI Keys & Models** (or set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`, `GROQ_API_KEY` before starting the server).
+**Same rules for everyone.** Every model gets the same system prompt (rules, counters, costs, the order schema) and a report of *its own* nation only: resources, army, field armies, buildings, the techs and buildings available now, provinces, laws, offers waiting for its answer, and what its scouts found. Rival details (strength, age, distance) appear only once the rival has been scouted.
 
-Every 45–180 game seconds (set in the setup screen) the real model receives a report of *its own* nation: resources, army, field armies, what it has scouted, the techs it can research, the buildings it can build, its hero, unrest, coast and what its general did since the last report. It answers with orders, and the built-in general carries them out:
+**Orders are checked.** Each order is validated against the rules and the result goes back to the model on its next turn: `lastOrderResults` lists refused orders with the reason (unknown tech, locked building, not at war, target not scouted, opening peace, not enough laws slots …), and `ordersNotCarriedOut` lists accepted orders that could not be done yet (not enough resources, missing building). Attacks need war and a scouted target. Diplomacy is by offer: peace, alliance and trade agreements happen only when the other model sends the same back; a demand for tribute is answered with `pay_tribute` or means war after four minutes.
 
 | Order | Effect |
 | --- | --- |
-| `posture`, `target`, `mix`, `villagers` | overall style, main enemy, army composition, economy size |
-| `attack: now / auto / hold` | launch an assault at once, let the general pick the moment, or recall field armies |
-| `focus: capital / military / economy` | what an assault burns first |
-| `research`, `build` | up to 4 techs and 3 buildings to do next |
-| `age_up`, `wonder`, `fleet`, `raids`, `sites` | when to advance, whether to build a Wonder, warships wanted, cavalry raids, sacred-site warbands |
+| `posture`, `target`, `mix`, `villagers`, `army` | style, main enemy, army composition, economy size, soldiers to keep |
+| `attack: now / hold` | send the home army against the target, or recall field armies; there is no automatic attack |
+| `research`, `build`, `age_up`, `wonder` | up to 4 techs and 6 buildings; advance through the age pyramid; build a Wonder |
+| `fleet`, `raids`, `sites`, `walls`, `traps` | warships, cavalry raids, sacred-site warbands, fortifications |
 | `tax`, `government`, `departments`, `doctrine`, `rite`, `laws`, `governors` | the state and the faith |
-| `walls: ring / auto / none`, `traps` | how to fortify |
-| `diplomacy`, `message` | war, peace, alliance, tribute demands, embargoes, trade agreements; a message shown to everyone |
-| `armies` | per field army: attack a nation, hold, retreat, reinforce |
+| `market` | sell or buy resources for gold |
+| `diplomacy`, `message` | war, peace, alliance, trade pact, tribute, pay tribute, reject, embargo |
+| `armies` | per field army: attack, hold, retreat, reinforce |
+| `reason`, `plan`, `council` | shown live in **AI Mind**: why, the plan for the next minutes, and the economist / general / diplomat / scholar notes |
 | `next_check` | when to be asked again if nothing urgent happens (30–600 game s) |
-| `reason`, `plan` | shown live in the nation's **AI Mind** panel with each past order |
 
-**Smart calls (default).** Instead of asking the model on a fixed timer, the game checks each live nation every few seconds and calls only when something important changed: it came under attack, lost a town or several buildings, reached a new age, war or peace changed, a campaign ended, a rival fell or finished a Wonder, famine or unrest began, a province may rebel, its hero fell, or the treasury overflows. A routine check still happens after 2.5 intervals of quiet, and calls are never closer than 40% of the interval. The model is told why it was asked. In a 60-minute test this made 25 calls instead of 40. Choose "Fixed" in the setup screen for the old timer.
+**When a model is asked.** Smart turns (default): the game asks a model only when something important changes (attacked, lost a town, an offer arrived, a new age, war or peace changed, a rival found or destroyed, famine, unrest …) or when the check-in time it chose arrives. Choose "Fixed" in the setup screen for a timer.
 
-**Budget.** Each live nation gets a budget per game ($0.50, $1, $2, $5 or no limit; default $1). The model sees how much is left in every report. Below half, calls come half as often; below a fifth, only emergencies reach it. When it is spent, the built-in general rules alone. In a test with a $0.15 budget the nation made 11 calls and then stopped.
+**Keys and budgets.** Keys live only on the local server, encrypted with AES-256-GCM in `data/vault.json` (the secret comes from `KEY_ENCRYPTION_SECRET` or a random one generated into `data/.secret`). They are never sent back to the browser, never stored in it and never written to reports or replays; `data/` is never served. Environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY` and `GROQ_API_KEY`) also work. Each nation has a budget per game ($0.25 to $10). The server reserves the worst-case cost of a turn before calling and refuses the turn if the budget cannot cover it; it charges the provider's reported usage, or the full reservation when a call fails or the provider does not report usage. When the budget is spent the executor keeps the last orders.
 
-**The model picks its next check-in.** With `next_check` (30–600 game seconds) it says when it wants to hear from the game again if nothing urgent happens: short in a crisis, long in quiet times. Attacks, lost towns, changes of war or peace and enemy Wonders always wake it.
+**Learning across matches.** At the end of a match (or when you leave a match longer than 10 minutes) every model gets a lesson built from what happened: result and placement, the age reached, kills and losses, its attacks, famine, the orders the rules refused and why, its best and worst graded decisions, who beat it, and whether it ever scouted. Each model also writes its own short reflection (one extra call, charged to its budget). The next time that model plays, its briefing contains its Elo, its record against the other models in the match and its last four lessons.
 
-**Orders per army.** Each field army in the report has an id; the model can order it to `attack` a nation, `hold` its ground for 90 seconds, `retreat` home, or be reinforced from the home guard (`reinforce`). Single soldiers, formations, paths and targets stay with the general.
+## League
 
-**Prompt caching (Claude).** The game's instructions are the same in every call, so they are cached for 5 minutes; cached input costs about 5% of the normal price on Opus 5.5. Together with smart calls, a live Opus nation cost about half as much in that test. Analytics → AI calls & cost shows calls saved, money saved, the share of input read from cache, and why each call was made.
-
-**Free.** Run a model on your own computer with Ollama or LM Studio and choose "Custom" with its address (Ollama: `http://localhost:11434/v1`).
-
-A custom OpenAI-compatible endpoint (e.g. a local model server) is supported. Model names are editable; Claude defaults to `claude-opus-5-5`.
-
-Keys are sent only to the local server, never stored unless you tick *Remember keys*.
+**🏅 League & Matches** shows every model's Elo (multiplayer Elo by placement), games, wins, tokens, money spent and lessons, and every finished match with placements, Elo changes, cost and accepted/refused orders. **Report JSON** downloads a match report: setup, placements, stats, timelines, every decision with its grade, every model turn with its plan, council and order results, and the refused orders. Data is kept in `data/profiles.json` and `data/matches.json` (`GET /api/league`, `GET /api/matches`, `GET /api/matches/:id`).
 
 ## Watching
 
@@ -111,15 +95,15 @@ The simulation runs on a time budget per frame: at high speeds with thousands of
 
 | Tab | What it shows |
 | --- | --- |
-| Overview | The built-in analyst's notes (no API needed): forecast leader, momentum, each AI's style, best and worst decisions, what past winners did. Score lines with dashed regression trends projected 20 minutes ahead, growth per minute, R². |
-| AI calls & cost | Every live-model call: tokens in and out (as reported by the provider), seconds, failures, cost, cost per call, per game hour and per 1,000 score, and the grade of its decisions. Claude prices are built in; enter other models' prices per million tokens under AI Keys & Models. |
-| Decisions | Every important decision (attacks, raids, sieges, age-ups, laws, governments, religion, diplomacy, live-model orders) graded A–F three minutes later. The grade compares the nation's score growth with its rivals', kills with losses, and how the campaign ended. Shown per nation and per kind of decision. |
+| Overview | The analyst's notes (no API needed): forecast leader, momentum, each AI's style, best and worst decisions, what past winners did. Score lines with dashed regression trends projected 20 minutes ahead, growth per minute, R². |
+| AI calls & cost | Orders accepted and refused per nation with the most common reasons, army strength, and every model call: tokens in and out (as reported by the provider), seconds, failures, cost, cost per call, per game hour and per 1,000 score, and the grade of its decisions. Claude prices are built in; enter other models' prices per million tokens under AI Keys & Models. |
+| Decisions | Every important decision (attacks, raids, sieges, age-ups, laws, governments, religion, diplomacy, model orders) graded A–F three minutes later. The grade compares the nation's score growth with its rivals', kills with losses, and how the campaign ended. Shown per nation and per kind of decision. |
 | Style & build | A radar of eight play-style axes per nation (aggression, economy, technology, defense, expansion, diplomacy, faith, trade) with a style label, and the build order: the minute each age and key building first appeared. |
 | Talk | Messages and taunts per nation, threat or friendly tone, latest words. |
-| What wins | A ridge regression over all recorded nations from finished battles and tournaments. It shows which habits (villagers at 20 min, army at 30, walls, captures, ages, trade…) go with finishing high, plus win rate and average placement per AI and per live model. |
+| What wins | A ridge regression over all recorded nations from finished battles. It shows which habits (villagers at 20 min, army at 30, walls, captures, ages, trade…) go with finishing high, plus win rate and average placement per AI and per live model. |
 | AI Analyst | Sends this battle's numbers to a real model of your choice, which writes a full analysis: who wins and why, each AI's logic and mistakes, and a prediction. One call. |
 
-**Analytics API.** The local server keeps finished-match analytics in `data/analytics.json`. Read them with `GET http://localhost:8080/api/analytics`; the game posts to the same address. The command-line tournament adds its records there too. **⬇ Export JSON** downloads the current battle's analytics.
+**Analytics API.** The local server keeps finished-match analytics in `data/analytics.json`. Read them with `GET http://localhost:8080/api/analytics`; the game posts to the same address. **⬇ Export JSON** downloads the current battle's analytics.
 
 ## Graphics
 
@@ -127,37 +111,31 @@ A loading screen shows progress while the world is generated and painted. The **
 
 ## Replays
 
-Every battle is saved when it ends or when you go back to the menu (the last 12, under **🎞 Replays**). A replay is only the seed, the setup and the orders the live models gave with the moment they arrived, so it plays out exactly the same battle again (checked with checksums). Replays can be downloaded as a small `.json` file and opened again later; the **+5 min** button jumps ahead.
-
-## Tournaments
-
-**🏆 Tournament** plays many battles in the background between the built-in personalities (duels, 4- or 8-nation free-for-alls, random maps) in Web Workers, and keeps an **Elo ladder** in the browser. Each finished battle can be watched as a replay. Live API models are not used in tournaments, so they cost nothing.
-
-From the command line, in parallel threads:
-
-```
-node tournament.mjs --games 16 --format duel --size 256 --minutes 60 --threads 4
-```
-It prints each result and the final ladder and writes `tournament-results.json`.
+Every battle is saved when it ends or when you go back to the menu (the last 12, under **🎞 Replays**). A replay is only the seed, the setup and the orders the models gave with the moment they arrived, so it plays out exactly the same battle again (checked with checksums). Replays can be downloaded as a small `.json` file and opened again later; the **+5 min** button jumps ahead.
 
 ## Source
 
 ```
-server.mjs            static server + LLM proxy (no dependencies)
-src/config.js         all balance data: units, buildings, techs, ages, nations, governments, ministries, religions, AI personalities, maps
+server.mjs            static server and API (no dependencies)
+server/vault.mjs      encrypted API keys, one per provider
+server/runner.mjs     model turns with per-nation budget reservation and metering
+server/providers.mjs  OpenAI, Anthropic, Google, xAI, DeepSeek, Mistral, OpenRouter and Groq (hosted APIs only)
+server/league.mjs     Elo, records, lessons per model; finished matches
+src/config.js         all balance data: units, buildings, techs, ages, nations, governments, ministries, religions, seats, maps
 src/map.js            512×512 world generation: elevation, rivers with fords, lakes, mountains, forests, resources, sacred sites
 src/path.js           A* on land and water with region labels, no corner cutting, path smoothing; shared routes for groups
 src/game.js           simulation: gathering, building, production, combat, morale, wounded, trade, sacred sites, heroes, capture, rebellion, ships, victory
 src/player.js         a nation: modifiers, population, society, government, religion
-src/ai.js             the built-in general: economy, town planner, research, armies, raids, diplomacy
-src/llm.js            live LLM strategists (summary → JSON orders)
+src/ai.js             the executor: carries out a model's orders (economy, town planner, armies, defence); rebels
+src/llm.js            model turns: the nation's own report, order validation with reasons, smart turn timing
+src/learning.js       lessons, end-of-match reflection, match report and league submission
 src/audio.js          synthesized sound effects and music (Web Audio)
 src/replay.js         saving, loading and downloading replays
-src/analytics.js      decision grades, styles, build orders, trends, regression, the built-in analyst
+src/analytics.js      decision grades, styles, build orders, trends, regression, the analyst
 src/records.js        cross-match records and model prices (browser + /api/analytics)
-src/ui/analytics.js   the analytics screen and the live AI analyst
-src/tourney.js        tournament schedule, match runner, Elo; tourney-worker.js runs it in a Web Worker
-tournament.mjs        command-line tournament
+src/ui/analytics.js   the analytics screen and the AI Analyst
+tests/                node --test tests (keys, metering, rules, executor, learning, league, private files)
+scripts/              fetch-polyfork-assets.mjs downloads the 3D models and writes docs/ASSETS.md
 src/render/*          procedural isometric sprites, cached LOD terrain, depth-sorted renderer
 src/ui/*              menu and spectator HUD
 ```

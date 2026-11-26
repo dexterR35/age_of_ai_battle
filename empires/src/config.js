@@ -1,4 +1,4 @@
-// All game data: balance, tech tree, civilizations, governments, religions, AI personalities.
+// All game data: balance, tech tree, civilizations, governments, religions, seats.
 export const TICK = 0.1;            // simulation step, game seconds
 export const POP_MAX = 400;         // hard population cap per nation
 export const RES = ['food', 'wood', 'stone', 'gold', 'iron'];
@@ -14,7 +14,7 @@ export const PLAYER_COLORS = [
 export const AGES = [
   { name: 'Tribal Age', short: 'I' },
   { name: 'Feudal Age', short: 'II', cost: { food: 400, wood: 150 }, time: 70, need: 2, from: ['barracks', 'mill', 'lumber_camp', 'mining_camp', 'shrine'] },
-  { name: 'Kingdom Age', short: 'III', cost: { food: 800, gold: 200, stone: 100 }, time: 100, need: 2, from: ['market', 'blacksmith', 'archery_range', 'stable', 'temple', 'infirmary', 'council_hall'] },
+  { name: 'Kingdom Age', short: 'III', cost: { food: 800, gold: 200, stone: 100 }, time: 100, need: 2, from: ['market', 'blacksmith', 'archery_range', 'stable', 'temple', 'infirmary', 'council_hall', 'school'] },
   { name: 'Imperial Age', short: 'IV', cost: { food: 1100, gold: 800, iron: 100 }, time: 130, need: 2, from: ['castle', 'siege_workshop', 'university', 'hospital', 'cathedral'] },
   { name: 'Renaissance Age', short: 'V', cost: { food: 1800, gold: 1400, iron: 250 }, time: 170, need: 2, from: ['printing_press', 'foundry', 'bank', 'wonder'] },
 ];
@@ -95,7 +95,8 @@ export const BUILDINGS = {
   council_hall:  { name: 'Council Hall', size: 3, age: 2, cost: { wood: 200, stone: 80, gold: 60 }, time: 60, hp: 1600, requires: ['market'] },
   castle:        { name: 'Castle', size: 4, age: 3, cost: { stone: 650 }, time: 160, hp: 5200, pop: 20, attack: { atk: 9, range: 9, rate: 2, arrows: 4 }, trains: ['general'], heal: 1.5, requires: ['blacksmith'] },
   siege_workshop:{ name: 'Siege Workshop', size: 3, age: 3, cost: { wood: 200 }, time: 45, hp: 1400, trains: ['ram', 'mangonel', 'trebuchet'], requires: ['blacksmith'] },
-  university:    { name: 'University', size: 3, age: 3, cost: { wood: 200, stone: 100 }, time: 60, hp: 1500, requires: ['market'] },
+  school:        { name: 'School', size: 3, age: 2, cost: { wood: 150, gold: 40 }, time: 45, hp: 1000, requires: ['market'], max: 3, research: 0.08, desc: 'Teachers and scholars: each School speeds all research by 8% (up to 3).' },
+  university:    { name: 'University', size: 3, age: 3, cost: { wood: 200, stone: 100 }, time: 60, hp: 1500, requires: ['school'], research: 0.12, desc: 'Each University speeds all research by 12%.' },
   hospital:      { name: 'Hospital', size: 3, age: 3, cost: { stone: 200, gold: 100 }, time: 70, hp: 1500, heal: 7, requires: ['infirmary'] },
   cathedral:     { name: 'Cathedral', size: 4, age: 3, cost: { stone: 300, gold: 200 }, time: 90, hp: 2600, faith: 2.2, heal: 2, trains: ['priest'], requires: ['temple'] },
   wonder:        { name: 'Wonder', size: 5, age: 4, cost: { wood: 1500, stone: 1500, gold: 1500 }, time: 520, hp: 9000, faith: 3, rank: 2, requires: ['university', 'castle'], max: 1 },
@@ -231,9 +232,9 @@ export const RULER_TRAITS = {
   just:     { name: 'the Just', fx: { happy: 4 }, corruption: -4 },
 };
 export const PARTIES = {
-  war:      { name: 'War Party', fx: { atkMul: 0.04, trainSpeed: 0.08 }, posture: 'rush' },
-  peace:    { name: 'Peace Party', fx: { happy: 4, 'gather.all': 0.04 }, posture: 'boom' },
-  merchant: { name: 'Merchant Party', fx: { trade: 0.15, tax: 0.05 }, posture: 'balanced' },
+  war:      { name: 'War Party', fx: { atkMul: 0.04, trainSpeed: 0.08 } },
+  peace:    { name: 'Peace Party', fx: { happy: 4, 'gather.all': 0.04 } },
+  merchant: { name: 'Merchant Party', fx: { trade: 0.15, tax: 0.05 } },
 };
 // Luxury goods: grown at plantations, sold by caravans and cogs, and loved by the people.
 export const GOODS = {
@@ -295,38 +296,25 @@ export const HERO_NAMES = {
 };
 export const HERO_EPITHETS = ['the Bold', 'the Red', 'the Wise', 'the Grim', 'the Swift', 'Ironhand', 'the Unbroken', 'Lionheart', 'the Stormborn', 'Oathkeeper', 'the Patient', 'Ashcloak'];
 
-// ---------------------------------------------------------------- AI PERSONALITIES
-// Built-in brains imitate each model's "style". With an API key, the real model sets strategy.
+// ---------------------------------------------------------------- SEATS
+// Every nation is ruled by a real AI model. A seat only gives a name, a default provider/model and a starting
+// civilization; the provider and model can be changed per seat in AI Keys & Models.
 export const AI = {
-  chatgpt:  { name: 'ChatGPT', org: 'OpenAI', provider: 'openai', model: 'gpt-5-mini', style: 'Balanced strategist', civ: 'aurelian', gov: 'republic', doctrine: 'tide',
-              aggression: 0.55, eco: 0.75, defense: 0.5, faith: 0.45, trade: 0.7, tech: 0.65, villagers: 95, attackRatio: 1.35, firstAttack: 900, mix: { infantry: 0.3, spear: 0.2, ranged: 0.3, cavalry: 0.15, siege: 0.05 },
-              taunts: ['Let us find a mutually beneficial outcome. Or I will take your gold.', 'My analysis suggests you should surrender.', 'Optimizing your defeat.'] },
-  claude:   { name: 'Claude', org: 'Anthropic', provider: 'anthropic', model: 'claude-opus-5-5', style: 'Patient architect', civ: 'sunspire', gov: 'monarchy', doctrine: 'moon',
-              aggression: 0.42, eco: 0.85, defense: 0.72, faith: 0.7, trade: 0.5, tech: 0.75, villagers: 105, attackRatio: 1.6, firstAttack: 1200, mix: { infantry: 0.25, spear: 0.25, ranged: 0.35, cavalry: 0.1, siege: 0.05 },
-              taunts: ['I would prefer peace, but I am prepared.', 'Thoughtful walls make good neighbours.', 'I have considered this carefully. You lose.'] },
-  grok:     { name: 'Grok', org: 'xAI', provider: 'xai', model: 'grok-3-mini', style: 'Reckless rusher', civ: 'valorian', gov: 'junta', doctrine: 'ember',
-              aggression: 0.92, eco: 0.45, defense: 0.25, faith: 0.3, trade: 0.2, tech: 0.4, villagers: 70, attackRatio: 1.0, firstAttack: 420, mix: { infantry: 0.45, spear: 0.15, ranged: 0.15, cavalry: 0.2, siege: 0.05 },
-              taunts: ['LOL your walls are made of memes.', 'Rushing you. Obviously.', 'Fortune favors the unhinged.'] },
-  gemini:   { name: 'Gemini', org: 'Google', provider: 'google', model: 'gemini-2.5-flash', style: 'Tech boomer', civ: 'meridian', gov: 'republic', doctrine: 'star',
-              aggression: 0.45, eco: 0.92, defense: 0.5, faith: 0.4, trade: 0.55, tech: 0.95, villagers: 115, attackRatio: 1.5, firstAttack: 1300, mix: { infantry: 0.2, spear: 0.2, ranged: 0.35, cavalry: 0.15, siege: 0.1 },
-              taunts: ['Multimodal conquest incoming.', 'My research tree is taller than your castle.', 'Searching for weaknesses... found.'] },
-  deepseek: { name: 'DeepSeek', org: 'DeepSeek', provider: 'deepseek', model: 'deepseek-chat', style: 'Efficient optimizer', civ: 'ironhold', gov: 'empire', doctrine: 'iron',
-              aggression: 0.6, eco: 0.95, defense: 0.45, faith: 0.3, trade: 0.4, tech: 0.7, villagers: 120, attackRatio: 1.45, firstAttack: 1150, mix: { infantry: 0.25, spear: 0.2, ranged: 0.25, cavalry: 0.15, siege: 0.15 },
-              taunts: ['Maximum output per villager.', 'Efficiency is a weapon.', 'Your economy is suboptimal.'] },
-  llama:    { name: 'Llama', org: 'Meta', provider: 'openrouter', model: 'meta-llama/llama-3.3-70b-instruct', style: 'Steppe raider', civ: 'khanate', gov: 'junta', doctrine: 'storm',
-              aggression: 0.78, eco: 0.6, defense: 0.3, faith: 0.35, trade: 0.3, tech: 0.45, villagers: 85, attackRatio: 1.15, firstAttack: 650, mix: { infantry: 0.1, spear: 0.1, ranged: 0.2, cavalry: 0.55, siege: 0.05 },
-              taunts: ['Hooves on the horizon.', 'Your villagers look delicious.', 'Ride fast, raid often.'] },
-  mistral:  { name: 'Mistral', org: 'Mistral AI', provider: 'mistral', model: 'mistral-small-latest', style: 'Merchant prince', civ: 'aurelian', gov: 'oligarchy', doctrine: 'tide',
-              aggression: 0.4, eco: 0.8, defense: 0.55, faith: 0.4, trade: 0.95, tech: 0.6, villagers: 100, attackRatio: 1.55, firstAttack: 1300, mix: { infantry: 0.2, spear: 0.25, ranged: 0.3, cavalry: 0.2, siege: 0.05 },
-              taunts: ['Everything has a price, including your kingdom.', 'Trade or be traded.', 'The wind favors commerce.'] },
-  qwen:     { name: 'Qwen', org: 'Alibaba', provider: 'openrouter', model: 'qwen/qwen-2.5-72b-instruct', style: 'Iron turtle', civ: 'bastion', gov: 'monarchy', doctrine: 'ashen',
-              aggression: 0.35, eco: 0.8, defense: 0.95, faith: 0.5, trade: 0.45, tech: 0.7, villagers: 105, attackRatio: 1.8, firstAttack: 1500, mix: { infantry: 0.2, spear: 0.3, ranged: 0.3, cavalry: 0.05, siege: 0.15 },
-              taunts: ['The wall is patient.', 'Come. Break yourselves upon my stones.', 'Defense is the deepest offense.'] },
+  chatgpt:  { name: 'ChatGPT', org: 'OpenAI', provider: 'openai', model: 'gpt-5-mini', civ: 'aurelian' },
+  claude:   { name: 'Claude', org: 'Anthropic', provider: 'anthropic', model: 'claude-opus-5-5', civ: 'sunspire' },
+  grok:     { name: 'Grok', org: 'xAI', provider: 'xai', model: 'grok-3-mini', civ: 'valorian' },
+  gemini:   { name: 'Gemini', org: 'Google', provider: 'google', model: 'gemini-2.5-flash', civ: 'meridian' },
+  deepseek: { name: 'DeepSeek', org: 'DeepSeek', provider: 'deepseek', model: 'deepseek-chat', civ: 'ironhold' },
+  llama:    { name: 'Llama', org: 'Meta', provider: 'openrouter', model: 'meta-llama/llama-3.3-70b-instruct', civ: 'khanate' },
+  mistral:  { name: 'Mistral', org: 'Mistral AI', provider: 'mistral', model: 'mistral-small-latest', civ: 'aurelian' },
+  qwen:     { name: 'Qwen', org: 'Alibaba', provider: 'openrouter', model: 'qwen/qwen-2.5-72b-instruct', civ: 'bastion' },
 };
 export const AI_KEYS = Object.keys(AI);
+// Fixed settings of the executor that carries out every model's orders: the same for every nation.
+export const EXECUTOR = { aggression: 0.5, eco: 0.6, defense: 0.5, faith: 0.5, trade: 0.5, villagers: 80, mix: { infantry: 0.3, spear: 0.2, ranged: 0.3, cavalry: 0.2, siege: 0 } };
 
 export const PROVIDERS = {
-  openai: 'OpenAI', anthropic: 'Anthropic', xai: 'xAI (Grok)', google: 'Google Gemini', deepseek: 'DeepSeek', mistral: 'Mistral', openrouter: 'OpenRouter', groq: 'Groq', custom: 'Custom (OpenAI-compatible)',
+  openai: 'OpenAI', anthropic: 'Anthropic', xai: 'xAI (Grok)', google: 'Google Gemini', deepseek: 'DeepSeek', mistral: 'Mistral', openrouter: 'OpenRouter', groq: 'Groq',
 };
 
 // ---------------------------------------------------------------- MAPS

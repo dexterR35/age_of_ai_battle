@@ -1,100 +1,87 @@
-// Age of AI: Dominion — local server.
-// Serves the game and proxies optional live-LLM strategy calls so API keys never hit a third-party page.
-// Zero dependencies: `node server.mjs`, then open http://localhost:8080
+// Age of AI: Dominion — local server. Zero dependencies: `node server.mjs`, then open http://localhost:8080
+// Serves the game, holds the API keys (encrypted, one per provider), runs every model turn with per-nation budget
+// metering, and keeps the league: Elo, records and lessons per model, finished matches and analytics.
 import http from 'node:http';
-import { readFile, stat, writeFile, mkdir } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { store } from './server/store.mjs';
+import { Vault, loadSecret } from './server/vault.mjs';
+import { Runner, MAX_OUTPUT } from './server/runner.mjs';
+import { League, profileId } from './server/league.mjs';
+import { callModel, estimateTokens, PROVIDER_IDS } from './server/providers.mjs';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const DATA = join(ROOT, 'data');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.md': 'text/markdown; charset=utf-8' };
+// never served: keys, league data, server code, tests, tooling
+const PRIVATE = /^\/(data|server|tests|scripts|node_modules)(\/|$)|\/\.|\.mjs$/;
 
-// OpenAI-compatible chat endpoints. Anthropic uses its own Messages API below.
-const CHAT = {
-  openai: 'https://api.openai.com/v1/chat/completions',
-  xai: 'https://api.x.ai/v1/chat/completions',
-  google: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-  deepseek: 'https://api.deepseek.com/chat/completions',
-  mistral: 'https://api.mistral.ai/v1/chat/completions',
-  openrouter: 'https://openrouter.ai/api/v1/chat/completions',
-  groq: 'https://api.groq.com/openai/v1/chat/completions',
-};
-const ENV_KEYS = { openai: 'OPENAI_API_KEY', anthropic: 'ANTHROPIC_API_KEY', xai: 'XAI_API_KEY', google: 'GEMINI_API_KEY', deepseek: 'DEEPSEEK_API_KEY', mistral: 'MISTRAL_API_KEY', openrouter: 'OPENROUTER_API_KEY', groq: 'GROQ_API_KEY' };
+const db = store(DATA);
+const vault = new Vault(db, await loadSecret(DATA));
+const runner = new Runner(vault, db);
+const league = new League(db);
 
-async function callLLM({ provider, model, key, system, user, baseUrl }) {
-  key = key || process.env[ENV_KEYS[provider]] || '';
-  if (!key) throw new Error(`No API key for ${provider}`);
-  const signal = AbortSignal.timeout(90000);
-  if (provider === 'anthropic') {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST', signal,
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-beta': 'server-side-fallback-2026-07-01' },
-      // the system prompt never changes between calls, so it is cached (5 minutes, renewed by every call)
-      body: JSON.stringify({ model: model || 'claude-opus-5-5', max_tokens: 16000, system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }], output_config: { effort: 'low' }, fallbacks: 'default', messages: [{ role: 'user', content: user }] }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`Anthropic HTTP ${res.status}: ${data?.error?.message || ''}`.slice(0, 300));
-    if (data.stop_reason === 'refusal') throw new Error('Anthropic declined the request');
-    const u = data.usage || {};
-    return { text: (data.content || []).filter(b => b.type === 'text').map(b => b.text).join(''), model: data.model || model, usage: { in: u.input_tokens || 0, out: u.output_tokens || 0, cached: u.cache_read_input_tokens || 0, cacheWrite: u.cache_creation_input_tokens || 0 } };
-  }
-  const url = provider === 'custom' ? (baseUrl || '').replace(/\/$/, '') + '/chat/completions' : CHAT[provider];
-  if (!url) throw new Error(`Unknown provider ${provider}`);
-  const res = await fetch(url, {
-    method: 'POST', signal,
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
-    // OpenAI reasoning models take max_completion_tokens; the others accept max_tokens.
-    body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], ...(provider === 'openai' ? { max_completion_tokens: 6000 } : { max_tokens: 1500 }) }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`${provider} HTTP ${res.status}: ${data?.error?.message || ''}`.slice(0, 300));
-  const u = data.usage || {};
-  const cached = u.prompt_tokens_details?.cached_tokens || 0;
-  return { text: data.choices?.[0]?.message?.content || '', model: data.model || model, usage: { in: (u.prompt_tokens || u.input_tokens || 0) - cached, out: u.completion_tokens || u.output_tokens || 0, reasoning: u.completion_tokens_details?.reasoning_tokens || 0, cached } };
-}
+async function body(req, limit) { let s = ''; for await (const c of req) { s += c; if (s.length > limit) throw Object.assign(new Error('Request too large'), { status: 413 }); } return s ? JSON.parse(s) : {}; }
+// only this page may call the API (blocks other sites from spending your keys through your browser)
+function sameOrigin(req) { const o = req.headers.origin; return !o || o === `http://localhost:${PORT}` || o === `http://127.0.0.1:${PORT}`; }
+const send = (res, code, data) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(data)); };
 
 const server = http.createServer(async (req, res) => {
   try {
-    if (req.method === 'POST' && req.url === '/api/llm') {
-      let body = '';
-      for await (const chunk of req) { body += chunk; if (body.length > 400000) throw new Error('Request too large'); }
-      const out = await callLLM(JSON.parse(body));
-      res.writeHead(200, { 'content-type': 'application/json' });
-      return res.end(JSON.stringify(out));
-    }
-    // Analytics API: the browser posts finished-match analytics; any tool can read them back.
-    //   GET  /api/analytics        -> { matches: [...], records: [...] }
-    //   POST /api/analytics        <- { match, records }
-    if (req.url === '/api/analytics') {
-      const file = join(ROOT, 'data', 'analytics.json');
-      const cur = JSON.parse(await readFile(file, 'utf8').catch(() => '{"matches":[],"records":[]}'));
-      if (req.method === 'POST') {
-        let body = ''; for await (const chunk of req) { body += chunk; if (body.length > 4e6) throw new Error('Request too large'); }
-        const add = JSON.parse(body);
-        if (add.match) cur.matches = [add.match, ...cur.matches].slice(0, 200);
-        if (Array.isArray(add.records)) cur.records = [...add.records, ...cur.records].slice(0, 5000);
-        await mkdir(join(ROOT, 'data'), { recursive: true });
-        await writeFile(file, JSON.stringify(cur));
+    const url = new URL(req.url, 'http://x'), path = decodeURIComponent(url.pathname);
+    if (path.startsWith('/api/')) {
+      if (!sameOrigin(req)) return send(res, 403, { error: 'Cross-origin requests are not allowed' });
+      // ---- keys: save / remove / which providers are ready (never returns a key)
+      if (path === '/api/keys' && req.method === 'GET') return send(res, 200, await vault.status());
+      if (path === '/api/keys' && req.method === 'POST') { const b = await body(req, 4000); if (b.key) await vault.set(b.provider, b.key); else await vault.remove(b.provider); return send(res, 200, await vault.status()); }
+      // ---- one model turn for one nation
+      if (path === '/api/turn' && req.method === 'POST') return send(res, 200, await runner.turn(await body(req, 600000)));
+      // ---- end-of-match reflection: the model writes its own lesson (charged to the same nation budget)
+      if (path === '/api/reflect' && req.method === 'POST') {
+        const b = await body(req, 200000);
+        const out = await runner.turn({ ...b, system: 'You just finished a match of an AI-only medieval strategy game. Write the lesson you want to remember for your next match: what worked, what failed, which mistakes to avoid, what to do differently. Plain text, at most 600 characters, no preamble.', user: b.user });
+        return send(res, 200, out.text ? { text: String(out.text).slice(0, 900), costUSD: out.costUSD } : out);
       }
-      res.writeHead(200, { 'content-type': 'application/json' });
-      return res.end(JSON.stringify(req.method === 'POST' ? { ok: true, matches: cur.matches.length, records: cur.records.length } : cur));
+      // ---- league, lessons and match records
+      if (path === '/api/briefing' && req.method === 'POST') { const b = await body(req, 20000); return send(res, 200, await league.briefing((b.models || []).map(m => profileId(m.provider, m.model)))); }
+      if (path === '/api/league' && req.method === 'GET') return send(res, 200, await league.table());
+      if (path === '/api/matches' && req.method === 'GET') return send(res, 200, await league.list());
+      if (path === '/api/matches' && req.method === 'POST') { const m = await body(req, 8e6); m.players?.forEach(p => { p.profile = p.provider && p.model ? profileId(p.provider, p.model) : null; }); return send(res, 200, await league.finish(m)); }
+      if (path.startsWith('/api/matches/') && req.method === 'GET') { const m = await league.get(path.slice(13)); return m ? send(res, 200, m) : send(res, 404, { error: 'No such match' }); }
+      // ---- AI Analyst on the analytics screen (one call, provider key from the vault)
+      if (path === '/api/llm' && req.method === 'POST') {
+        const b = await body(req, 400000);
+        if (!PROVIDER_IDS.includes(b.provider)) return send(res, 400, { error: 'Unsupported provider' });
+        const out = await callModel({ provider: b.provider, model: b.model, key: await vault.key(b.provider), system: b.system, user: b.user, maxOutput: MAX_OUTPUT });
+        return send(res, 200, { text: out.text, model: out.model, usage: out.usage || { in: estimateTokens(b.system) + estimateTokens(b.user), out: estimateTokens(out.text), estimated: true } });
+      }
+      // ---- cross-match analytics records (unchanged format)
+      if (path === '/api/analytics') {
+        const cur = await db.read('analytics.json', { matches: [], records: [] });
+        if (req.method === 'POST') {
+          const add = await body(req, 4e6);
+          if (add.match) cur.matches = [add.match, ...cur.matches].slice(0, 200);
+          if (Array.isArray(add.records)) cur.records = [...add.records, ...cur.records].slice(0, 5000);
+          await db.write('analytics.json', cur);
+          return send(res, 200, { ok: true, matches: cur.matches.length, records: cur.records.length });
+        }
+        return send(res, 200, cur);
+      }
+      return send(res, 404, { error: 'Unknown API route' });
     }
-    if (req.method === 'GET' && req.url === '/api/env-keys') {
-      res.writeHead(200, { 'content-type': 'application/json' });
-      return res.end(JSON.stringify(Object.fromEntries(Object.entries(ENV_KEYS).map(([p, k]) => [p, !!process.env[k]]))));
-    }
-    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (path === '/') path = '/index.html';
-    const file = normalize(join(ROOT, path));
-    if (!file.startsWith(normalize(ROOT))) { res.writeHead(403); return res.end(); }
+    // ---- static files
+    let p = path === '/' ? '/index.html' : path;
+    if (PRIVATE.test(p)) { res.writeHead(404); return res.end('Not found'); }
+    const file = normalize(join(ROOT, p));
+    if (!file.startsWith(normalize(ROOT + sep))) { res.writeHead(403); return res.end(); }
     const info = await stat(file).catch(() => null);
     if (!info || !info.isFile()) { res.writeHead(404); return res.end('Not found'); }
     res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' });
     res.end(await readFile(file));
   } catch (err) {
-    res.writeHead(500, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ error: String(err.message || err) }));
+    send(res, err.status || 500, { error: String(err.message || err).slice(0, 300) });
   }
 });
 server.listen(PORT, () => console.log(`Age of AI: Dominion → http://localhost:${PORT}`));

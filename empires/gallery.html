@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dominion · 3D asset gallery</title>
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="labels"></div>
+<div id="hud"><b id="title"></b><br>Built from <code>src/render/assets.js</code> exactly as the game draws it. Drag to orbit, scroll to zoom, right-drag to pan. <span id="status"></span><div id="rows"></div></div>
+<script type="module" src="src/render/gallery.js"></script>
+</body>
+</html>

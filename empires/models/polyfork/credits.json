@@ -1,0 +1,5381 @@
+{
+ "source": "https://polyfork.dev",
+ "license": "CC BY 4.0",
+ "generated": "2026-11-26",
+ "assets": [
+  {
+   "id": "alpine-hay-barn-3965e5",
+   "title": "Alpine Hay Barn",
+   "class": "building",
+   "kit": "alpine-and-snow-092f66",
+   "triangles": 2074,
+   "size_m": {
+    "x": 6,
+    "y": 4.28,
+    "z": 8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/alpine-hay-barn-3965e5",
+   "thumbnail": "https://polyfork.dev/files/alpine-hay-barn-3965e5/renders/hero.png",
+   "credit": "Alpine Hay Barn by Polyfork (https://polyfork.dev/asset/alpine-hay-barn-3965e5), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/alpine-hay-barn-3965e5.glb",
+   "bytes": 238592,
+   "usedFor": [
+    "Dominion building: stable (Kingdom+)"
+   ]
+  },
+  {
+   "id": "ancestral-shrine-de7ed2",
+   "title": "Ancestral Shrine",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 2706,
+   "size_m": {
+    "x": 4,
+    "y": 5.49,
+    "z": 4
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/ancestral-shrine-de7ed2",
+   "thumbnail": "https://polyfork.dev/files/ancestral-shrine-de7ed2/renders/hero.png",
+   "credit": "Ancestral Shrine by Polyfork (https://polyfork.dev/asset/ancestral-shrine-de7ed2), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/ancestral-shrine-de7ed2.glb",
+   "bytes": 311988,
+   "usedFor": [
+    "Dominion building: shrine (Tribal+)"
+   ]
+  },
+  {
+   "id": "anvil-1286cb",
+   "title": "Anvil",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 686,
+   "size_m": {
+    "x": 0.81,
+    "y": 0.82,
+    "z": 0.76
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/anvil-1286cb",
+   "thumbnail": "https://polyfork.dev/files/anvil-1286cb/renders/hero.png",
+   "credit": "Anvil by Polyfork (https://polyfork.dev/asset/anvil-1286cb), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/anvil-1286cb.glb",
+   "bytes": 79404,
+   "usedFor": [
+    "Dominion building: blacksmith (Kingdom+)",
+    "Dominion building: blacksmith (Tribal+)"
+   ]
+  },
+  {
+   "id": "archery-target-762034",
+   "title": "Archery Target",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 680,
+   "size_m": {
+    "x": 0.96,
+    "y": 1.43,
+    "z": 0.89
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/archery-target-762034",
+   "thumbnail": "https://polyfork.dev/files/archery-target-762034/renders/hero.png",
+   "credit": "Archery Target by Polyfork (https://polyfork.dev/asset/archery-target-762034), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/archery-target-762034.glb",
+   "bytes": 79936,
+   "usedFor": [
+    "Dominion building: archery_range (Imperial+)",
+    "Dominion building: archery_range (Tribal+)"
+   ]
+  },
+  {
+   "id": "arming-sword-ab8738",
+   "title": "Arming Sword",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 662,
+   "size_m": {
+    "x": 0.22,
+    "y": 1.01,
+    "z": 0.05
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/arming-sword-ab8738",
+   "thumbnail": "https://polyfork.dev/files/arming-sword-ab8738/renders/hero.png",
+   "credit": "Arming Sword by Polyfork (https://polyfork.dev/asset/arming-sword-ab8738), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/arming-sword-ab8738.glb",
+   "bytes": 76816,
+   "usedFor": [
+    "Dominion held gear: sword"
+   ]
+  },
+  {
+   "id": "armour-stand-3d77c4",
+   "title": "Armour Stand",
+   "class": "prop",
+   "kit": "dungeon-crypt-c27d93",
+   "triangles": 938,
+   "size_m": {
+    "x": 1.5,
+    "y": 1.87,
+    "z": 1
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/armour-stand-3d77c4",
+   "thumbnail": "https://polyfork.dev/files/armour-stand-3d77c4/renders/hero.png",
+   "credit": "Armour Stand by Polyfork (https://polyfork.dev/asset/armour-stand-3d77c4), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/armour-stand-3d77c4.glb",
+   "bytes": 108800,
+   "usedFor": [
+    "Dominion building: barracks (Renaissance+)",
+    "Dominion building: blacksmith (Renaissance+)"
+   ]
+  },
+  {
+   "id": "armoured-knight-hero-07121f",
+   "title": "Armoured Knight Hero",
+   "class": "character",
+   "kit": "dungeon-crypt-c27d93",
+   "triangles": 4237,
+   "size_m": {
+    "x": 1.84,
+    "y": 1.86,
+    "z": 0.45
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/armoured-knight-hero-07121f",
+   "thumbnail": "https://polyfork.dev/files/armoured-knight-hero-07121f/renders/hero.png",
+   "credit": "Armoured Knight Hero by Polyfork (https://polyfork.dev/asset/armoured-knight-hero-07121f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/armoured-knight-hero-07121f.glb",
+   "bytes": 912848,
+   "usedFor": [
+    "Dominion unit: champion"
+   ]
+  },
+  {
+   "id": "ashigaru-foot-soldier-806707",
+   "title": "Ashigaru Foot Soldier",
+   "class": "character",
+   "kit": "medieval-japan-cb01ad",
+   "triangles": 4323,
+   "size_m": {
+    "x": 1.69,
+    "y": 1.81,
+    "z": 0.55
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/ashigaru-foot-soldier-806707",
+   "thumbnail": "https://polyfork.dev/files/ashigaru-foot-soldier-806707/renders/hero.png",
+   "credit": "Ashigaru Foot Soldier by Polyfork (https://polyfork.dev/asset/ashigaru-foot-soldier-806707), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/ashigaru-foot-soldier-806707.glb",
+   "bytes": 928972,
+   "usedFor": [
+    "Dominion unit: spearman"
+   ]
+  },
+  {
+   "id": "bank-414f6b",
+   "title": "Bank",
+   "class": "building",
+   "kit": "frontier-town-a0085b",
+   "triangles": 1769,
+   "size_m": {
+    "x": 6,
+    "y": 6,
+    "z": 8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/bank-414f6b",
+   "thumbnail": "https://polyfork.dev/files/bank-414f6b/renders/hero.png",
+   "credit": "Bank by Polyfork (https://polyfork.dev/asset/bank-414f6b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/bank-414f6b.glb",
+   "bytes": 206532,
+   "usedFor": [
+    "Dominion building: bank"
+   ]
+  },
+  {
+   "id": "barded-war-horse-6e921e",
+   "title": "Barded War Horse",
+   "class": "animal",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 3990,
+   "size_m": {
+    "x": 0.63,
+    "y": 1.94,
+    "z": 2.21
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/barded-war-horse-6e921e",
+   "thumbnail": "https://polyfork.dev/files/barded-war-horse-6e921e/renders/hero.png",
+   "credit": "Barded War Horse by Polyfork (https://polyfork.dev/asset/barded-war-horse-6e921e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/barded-war-horse-6e921e.glb",
+   "bytes": 2548336,
+   "usedFor": [
+    "Dominion building: stable (Kingdom+)",
+    "Dominion building: stable (Renaissance+)",
+    "Dominion unit: general (mount)",
+    "Dominion unit: knight (mount)",
+    "Dominion unit: paladin (mount)"
+   ]
+  },
+  {
+   "id": "barrel-aadc94",
+   "title": "Barrel",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 564,
+   "size_m": {
+    "x": 0.89,
+    "y": 0.92,
+    "z": 0.89
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/barrel-aadc94",
+   "thumbnail": "https://polyfork.dev/files/barrel-aadc94/renders/hero.png",
+   "credit": "Barrel by Polyfork (https://polyfork.dev/asset/barrel-aadc94), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/barrel-aadc94.glb",
+   "bytes": 66560,
+   "usedFor": [
+    "Dominion upgrade dressing (tier 1)"
+   ]
+  },
+  {
+   "id": "basalt-column-outcrop-f1339d",
+   "title": "Basalt Column Outcrop",
+   "class": "prop",
+   "kit": "prehistoric-valley-8638dc",
+   "triangles": 408,
+   "size_m": {
+    "x": 1.5,
+    "y": 3.01,
+    "z": 2
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/basalt-column-outcrop-f1339d",
+   "thumbnail": "https://polyfork.dev/files/basalt-column-outcrop-f1339d/renders/hero.png",
+   "credit": "Basalt Column Outcrop by Polyfork (https://polyfork.dev/asset/basalt-column-outcrop-f1339d), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/basalt-column-outcrop-f1339d.glb",
+   "bytes": 48240,
+   "usedFor": [
+    "Dominion scenery: mountain"
+   ]
+  },
+  {
+   "id": "basket-of-produce-7420cf",
+   "title": "Basket of Produce",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 766,
+   "size_m": {
+    "x": 0.5,
+    "y": 0.53,
+    "z": 0.5
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/basket-of-produce-7420cf",
+   "thumbnail": "https://polyfork.dev/files/basket-of-produce-7420cf/renders/hero.png",
+   "credit": "Basket of Produce by Polyfork (https://polyfork.dev/asset/basket-of-produce-7420cf), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/basket-of-produce-7420cf.glb",
+   "bytes": 106248,
+   "usedFor": [
+    "Dominion building: market (Tribal+)",
+    "Dominion carried load: berries",
+    "Dominion carried load: food"
+   ]
+  },
+  {
+   "id": "berry-bush-ee4812",
+   "title": "Berry Bush",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 720,
+   "size_m": {
+    "x": 0.73,
+    "y": 0.97,
+    "z": 0.65
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/berry-bush-ee4812",
+   "thumbnail": "https://polyfork.dev/files/berry-bush-ee4812/renders/hero.png",
+   "credit": "Berry Bush by Polyfork (https://polyfork.dev/asset/berry-bush-ee4812), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/berry-bush-ee4812.glb",
+   "bytes": 92124,
+   "usedFor": [
+    "Dominion resource: food"
+   ]
+  },
+  {
+   "id": "birch-tree-181b33",
+   "title": "Birch Tree",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 619,
+   "size_m": {
+    "x": 3.01,
+    "y": 6.49,
+    "z": 2.1
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/birch-tree-181b33",
+   "thumbnail": "https://polyfork.dev/files/birch-tree-181b33/renders/hero.png",
+   "credit": "Birch Tree by Polyfork (https://polyfork.dev/asset/birch-tree-181b33), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/birch-tree-181b33.glb",
+   "bytes": 72308,
+   "usedFor": [
+    "Dominion tree"
+   ]
+  },
+  {
+   "id": "blacksmith-forge-09fa85",
+   "title": "Blacksmith Forge",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1668,
+   "size_m": {
+    "x": 5.08,
+    "y": 3.96,
+    "z": 4.03
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/blacksmith-forge-09fa85",
+   "thumbnail": "https://polyfork.dev/files/blacksmith-forge-09fa85/renders/hero.png",
+   "credit": "Blacksmith Forge by Polyfork (https://polyfork.dev/asset/blacksmith-forge-09fa85), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/blacksmith-forge-09fa85.glb",
+   "bytes": 192964,
+   "usedFor": [
+    "Dominion building: blacksmith (Kingdom+)",
+    "Dominion building: blacksmith (Renaissance+)",
+    "Dominion building: blacksmith (Tribal+)"
+   ]
+  },
+  {
+   "id": "blue-domed-chapel-297391",
+   "title": "Blue-Domed Chapel",
+   "class": "building",
+   "kit": "mediterranean-island-village-4ac936",
+   "triangles": 1251,
+   "size_m": {
+    "x": 4,
+    "y": 6.57,
+    "z": 8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/blue-domed-chapel-297391",
+   "thumbnail": "https://polyfork.dev/files/blue-domed-chapel-297391/renders/hero.png",
+   "credit": "Blue-Domed Chapel by Polyfork (https://polyfork.dev/asset/blue-domed-chapel-297391), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/blue-domed-chapel-297391.glb",
+   "bytes": 144800,
+   "usedFor": [
+    "Dominion building: temple (Imperial+)"
+   ]
+  },
+  {
+   "id": "book-trolley-18b1e1",
+   "title": "Book Trolley",
+   "class": "prop",
+   "kit": "university-959b66",
+   "triangles": 678,
+   "size_m": {
+    "x": 1,
+    "y": 1.08,
+    "z": 0.5
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/book-trolley-18b1e1",
+   "thumbnail": "https://polyfork.dev/files/book-trolley-18b1e1/renders/hero.png",
+   "credit": "Book Trolley by Polyfork (https://polyfork.dev/asset/book-trolley-18b1e1), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/book-trolley-18b1e1.glb",
+   "bytes": 86324,
+   "usedFor": [
+    "Dominion building: printing_press"
+   ]
+  },
+  {
+   "id": "boulder-field-cluster-08e364",
+   "title": "Boulder Field Cluster",
+   "class": "prop",
+   "kit": "alpine-and-snow-092f66",
+   "triangles": 734,
+   "size_m": {
+    "x": 2.5,
+    "y": 1.45,
+    "z": 2
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/boulder-field-cluster-08e364",
+   "thumbnail": "https://polyfork.dev/files/boulder-field-cluster-08e364/renders/hero.png",
+   "credit": "Boulder Field Cluster by Polyfork (https://polyfork.dev/asset/boulder-field-cluster-08e364), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/boulder-field-cluster-08e364.glb",
+   "bytes": 115828,
+   "usedFor": [
+    "Dominion scenery: hill"
+   ]
+  },
+  {
+   "id": "broad-knight-base",
+   "title": "Bucket-Helmed Broad Knight",
+   "class": "animal",
+   "kit": null,
+   "triangles": 4810,
+   "size_m": {
+    "x": 2.19,
+    "y": 1.98,
+    "z": 0.51
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/broad-knight-base",
+   "thumbnail": "https://polyfork.dev/files/broad-knight-base/renders/hero.png",
+   "credit": "Bucket-Helmed Broad Knight by Polyfork (https://polyfork.dev/asset/broad-knight-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/broad-knight-base.glb",
+   "bytes": 1419068,
+   "usedFor": [
+    "Dominion unit: arbalest"
+   ]
+  },
+  {
+   "id": "broadleaf-oak-997c22",
+   "title": "Broadleaf Oak",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 457,
+   "size_m": {
+    "x": 4.5,
+    "y": 6.98,
+    "z": 3.57
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/broadleaf-oak-997c22",
+   "thumbnail": "https://polyfork.dev/files/broadleaf-oak-997c22/renders/hero.png",
+   "credit": "Broadleaf Oak by Polyfork (https://polyfork.dev/asset/broadleaf-oak-997c22), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/broadleaf-oak-997c22.glb",
+   "bytes": 53860,
+   "usedFor": [
+    "Dominion tree"
+   ]
+  },
+  {
+   "id": "broken-stone-column-c91287",
+   "title": "Broken Stone Column",
+   "class": "prop",
+   "kit": "dragons-lair-dark-dragon-782570",
+   "triangles": 700,
+   "size_m": {
+    "x": 2.17,
+    "y": 2.51,
+    "z": 1.65
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/broken-stone-column-c91287",
+   "thumbnail": "https://polyfork.dev/files/broken-stone-column-c91287/renders/hero.png",
+   "credit": "Broken Stone Column by Polyfork (https://polyfork.dev/asset/broken-stone-column-c91287), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/broken-stone-column-c91287.glb",
+   "bytes": 81508,
+   "usedFor": [
+    "Dominion ruins and rubble"
+   ]
+  },
+  {
+   "id": "bronze-tripod-cauldron-7ee4ba",
+   "title": "Bronze Tripod Cauldron",
+   "class": "prop",
+   "kit": "myths-of-olympus-d03622",
+   "triangles": 970,
+   "size_m": {
+    "x": 1.13,
+    "y": 1.62,
+    "z": 1
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/bronze-tripod-cauldron-7ee4ba",
+   "thumbnail": "https://polyfork.dev/files/bronze-tripod-cauldron-7ee4ba/renders/hero.png",
+   "credit": "Bronze Tripod Cauldron by Polyfork (https://polyfork.dev/asset/bronze-tripod-cauldron-7ee4ba), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/bronze-tripod-cauldron-7ee4ba.glb",
+   "bytes": 139876,
+   "usedFor": [
+    "Dominion sacred site"
+   ]
+  },
+  {
+   "id": "bush-8bb596",
+   "title": "Bush",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 260,
+   "size_m": {
+    "x": 0.95,
+    "y": 0.62,
+    "z": 0.82
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/bush-8bb596",
+   "thumbnail": "https://polyfork.dev/files/bush-8bb596/renders/hero.png",
+   "credit": "Bush by Polyfork (https://polyfork.dev/asset/bush-8bb596), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/bush-8bb596.glb",
+   "bytes": 31348,
+   "usedFor": [
+    "Dominion scenery: grass"
+   ]
+  },
+  {
+   "id": "caique-fishing-boat-262c24",
+   "title": "Caique Fishing Boat",
+   "class": "vehicle",
+   "kit": "mediterranean-island-village-4ac936",
+   "triangles": 2636,
+   "size_m": {
+    "x": 2.69,
+    "y": 4.91,
+    "z": 7.32
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/caique-fishing-boat-262c24",
+   "thumbnail": "https://polyfork.dev/files/caique-fishing-boat-262c24/renders/hero.png",
+   "credit": "Caique Fishing Boat by Polyfork (https://polyfork.dev/asset/caique-fishing-boat-262c24), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/caique-fishing-boat-262c24.glb",
+   "bytes": 310208,
+   "usedFor": [
+    "Dominion unit: fishing_boat"
+   ]
+  },
+  {
+   "id": "camel-base",
+   "title": "Camel",
+   "class": "animal",
+   "kit": null,
+   "triangles": 3364,
+   "size_m": {
+    "x": 0.82,
+    "y": 2.33,
+    "z": 3.08
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/camel-base",
+   "thumbnail": "https://polyfork.dev/files/camel-base/renders/hero.png",
+   "credit": "Camel by Polyfork (https://polyfork.dev/asset/camel-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/camel-base.glb",
+   "bytes": 1715096,
+   "usedFor": [
+    "Dominion building: bazaar"
+   ]
+  },
+  {
+   "id": "campus-plaza-fountain-a0cab1",
+   "title": "Campus Plaza Fountain",
+   "class": "prop",
+   "kit": "university-959b66",
+   "triangles": 689,
+   "size_m": {
+    "x": 3,
+    "y": 2.43,
+    "z": 3
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/campus-plaza-fountain-a0cab1",
+   "thumbnail": "https://polyfork.dev/files/campus-plaza-fountain-a0cab1/renders/hero.png",
+   "credit": "Campus Plaza Fountain by Polyfork (https://polyfork.dev/asset/campus-plaza-fountain-a0cab1), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/campus-plaza-fountain-a0cab1.glb",
+   "bytes": 235012,
+   "usedFor": [
+    "Dominion building: town_center (Kingdom+)",
+    "Dominion building: university (Renaissance+)"
+   ]
+  },
+  {
+   "id": "cannonball-f87cdc",
+   "title": "Cannonball",
+   "class": "prop",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 338,
+   "size_m": {
+    "x": 0.15,
+    "y": 0.16,
+    "z": 0.16
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/cannonball-f87cdc",
+   "thumbnail": "https://polyfork.dev/files/cannonball-f87cdc/renders/hero.png",
+   "credit": "Cannonball by Polyfork (https://polyfork.dev/asset/cannonball-f87cdc), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/cannonball-f87cdc.glb",
+   "bytes": 40280,
+   "usedFor": [
+    "Dominion building: foundry",
+    "Dominion unit: cannon"
+   ]
+  },
+  {
+   "id": "cattail-reed-6abbb3",
+   "title": "Cattail Reed",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 388,
+   "size_m": {
+    "x": 0.39,
+    "y": 1.2,
+    "z": 0.29
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/cattail-reed-6abbb3",
+   "thumbnail": "https://polyfork.dev/files/cattail-reed-6abbb3/renders/hero.png",
+   "credit": "Cattail Reed by Polyfork (https://polyfork.dev/asset/cattail-reed-6abbb3), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/cattail-reed-6abbb3.glb",
+   "bytes": 45936,
+   "usedFor": [
+    "Dominion scenery: shore"
+   ]
+  },
+  {
+   "id": "chopping-block-073b5e",
+   "title": "Chopping Block",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 484,
+   "size_m": {
+    "x": 0.6,
+    "y": 0.85,
+    "z": 0.52
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/chopping-block-073b5e",
+   "thumbnail": "https://polyfork.dev/files/chopping-block-073b5e/renders/hero.png",
+   "credit": "Chopping Block by Polyfork (https://polyfork.dev/asset/chopping-block-073b5e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/chopping-block-073b5e.glb",
+   "bytes": 57432,
+   "usedFor": [
+    "Dominion building: lumber_camp (Tribal+)"
+   ]
+  },
+  {
+   "id": "city-gate-77d012",
+   "title": "City Gate",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 3936,
+   "size_m": {
+    "x": 12,
+    "y": 13.9,
+    "z": 8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/city-gate-77d012",
+   "thumbnail": "https://polyfork.dev/files/city-gate-77d012/renders/hero.png",
+   "credit": "City Gate by Polyfork (https://polyfork.dev/asset/city-gate-77d012), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/city-gate-77d012.glb",
+   "bytes": 450756,
+   "usedFor": [
+    "Dominion building: star_fort",
+    "Dominion building: town_center (Imperial+)",
+    "Dominion building: town_center (Renaissance+)"
+   ]
+  },
+  {
+   "id": "clay-wine-jar-8eea26",
+   "title": "Clay Wine Jar",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 774,
+   "size_m": {
+    "x": 0.54,
+    "y": 0.7,
+    "z": 0.58
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/clay-wine-jar-8eea26",
+   "thumbnail": "https://polyfork.dev/files/clay-wine-jar-8eea26/renders/hero.png",
+   "credit": "Clay Wine Jar by Polyfork (https://polyfork.dev/asset/clay-wine-jar-8eea26), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/clay-wine-jar-8eea26.glb",
+   "bytes": 95844,
+   "usedFor": [
+    "Dominion building: bazaar",
+    "Dominion building: market (Kingdom+)",
+    "Dominion building: plantation",
+    "Dominion luxury good: wine",
+    "Dominion unit: trade_cart"
+   ]
+  },
+  {
+   "id": "climbable-stone-wall-0052e0",
+   "title": "Climbable Stone Wall",
+   "class": "building",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 896,
+   "size_m": {
+    "x": 2,
+    "y": 3,
+    "z": 0.5
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/climbable-stone-wall-0052e0",
+   "thumbnail": "https://polyfork.dev/files/climbable-stone-wall-0052e0/renders/hero.png",
+   "credit": "Climbable Stone Wall by Polyfork (https://polyfork.dev/asset/climbable-stone-wall-0052e0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/climbable-stone-wall-0052e0.glb",
+   "bytes": 103424,
+   "usedFor": [
+    "Dominion building: stone_wall (Imperial+)"
+   ]
+  },
+  {
+   "id": "coal-lump-8a35e7",
+   "title": "Coal Lump",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 300,
+   "size_m": {
+    "x": 0.18,
+    "y": 0.15,
+    "z": 0.11
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/coal-lump-8a35e7",
+   "thumbnail": "https://polyfork.dev/files/coal-lump-8a35e7/renders/hero.png",
+   "credit": "Coal Lump by Polyfork (https://polyfork.dev/asset/coal-lump-8a35e7), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/coal-lump-8a35e7.glb",
+   "bytes": 36080,
+   "usedFor": [
+    "Dominion building: caltrops"
+   ]
+  },
+  {
+   "id": "coin-hoard-heap-07b6e4",
+   "title": "Coin Hoard Heap",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 970,
+   "size_m": {
+    "x": 0.54,
+    "y": 0.22,
+    "z": 0.53
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/coin-hoard-heap-07b6e4",
+   "thumbnail": "https://polyfork.dev/files/coin-hoard-heap-07b6e4/renders/hero.png",
+   "credit": "Coin Hoard Heap by Polyfork (https://polyfork.dev/asset/coin-hoard-heap-07b6e4), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/coin-hoard-heap-07b6e4.glb",
+   "bytes": 112380,
+   "usedFor": [
+    "Dominion building: bank"
+   ]
+  },
+  {
+   "id": "colonial-house-d6f8fd",
+   "title": "Colonial House",
+   "class": "building",
+   "kit": "dia-de-muertos-f2f8f8",
+   "triangles": 1193,
+   "size_m": {
+    "x": 6,
+    "y": 8.49,
+    "z": 8
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/colonial-house-d6f8fd",
+   "thumbnail": "https://polyfork.dev/files/colonial-house-d6f8fd/renders/hero.png",
+   "credit": "Colonial House by Polyfork (https://polyfork.dev/asset/colonial-house-d6f8fd), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/colonial-house-d6f8fd.glb",
+   "bytes": 163452,
+   "usedFor": [
+    "Dominion building: house (Renaissance+)",
+    "Dominion building: infirmary (Imperial+)"
+   ]
+  },
+  {
+   "id": "column-run-018da3",
+   "title": "Column Run",
+   "class": "building",
+   "kit": "myths-of-olympus-d03622",
+   "triangles": 1260,
+   "size_m": {
+    "x": 1.4,
+    "y": 6,
+    "z": 1.4
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/column-run-018da3",
+   "thumbnail": "https://polyfork.dev/files/column-run-018da3/renders/hero.png",
+   "credit": "Column Run by Polyfork (https://polyfork.dev/asset/column-run-018da3), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/column-run-018da3.glb",
+   "bytes": 144952,
+   "usedFor": [
+    "Dominion building: council_hall (Imperial+)",
+    "Dominion sacred site"
+   ]
+  },
+  {
+   "id": "commander-s-tent-c8b8b5",
+   "title": "Commander's Tent",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 3096,
+   "size_m": {
+    "x": 7.98,
+    "y": 4.63,
+    "z": 7.98
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/commander-s-tent-c8b8b5",
+   "thumbnail": "https://polyfork.dev/files/commander-s-tent-c8b8b5/renders/hero.png",
+   "credit": "Commander's Tent by Polyfork (https://polyfork.dev/asset/commander-s-tent-c8b8b5), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/commander-s-tent-c8b8b5.glb",
+   "bytes": 361708,
+   "usedFor": [
+    "Dominion building: barracks (Tribal+)"
+   ]
+  },
+  {
+   "id": "copper-ore-deposit-d5e58b",
+   "title": "Copper Ore Deposit",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 685,
+   "size_m": {
+    "x": 1.65,
+    "y": 0.9,
+    "z": 0.97
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/copper-ore-deposit-d5e58b",
+   "thumbnail": "https://polyfork.dev/files/copper-ore-deposit-d5e58b/renders/hero.png",
+   "credit": "Copper Ore Deposit by Polyfork (https://polyfork.dev/asset/copper-ore-deposit-d5e58b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/copper-ore-deposit-d5e58b.glb",
+   "bytes": 78984,
+   "usedFor": [
+    "Dominion resource: iron"
+   ]
+  },
+  {
+   "id": "courtyard-residence-342ac2",
+   "title": "Courtyard Residence",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 3563,
+   "size_m": {
+    "x": 16,
+    "y": 5.79,
+    "z": 16
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/courtyard-residence-342ac2",
+   "thumbnail": "https://polyfork.dev/files/courtyard-residence-342ac2/renders/hero.png",
+   "credit": "Courtyard Residence by Polyfork (https://polyfork.dev/asset/courtyard-residence-342ac2), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/courtyard-residence-342ac2.glb",
+   "bytes": 409192,
+   "usedFor": [
+    "Dominion building: courthouse"
+   ]
+  },
+  {
+   "id": "crossbow-59750a",
+   "title": "Crossbow",
+   "class": "prop",
+   "kit": "primal-future-armory-kit-d7c368",
+   "triangles": 958,
+   "size_m": {
+    "x": 0.76,
+    "y": 0.29,
+    "z": 0.92
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/crossbow-59750a",
+   "thumbnail": "https://polyfork.dev/files/crossbow-59750a/renders/hero.png",
+   "credit": "Crossbow by Polyfork (https://polyfork.dev/asset/crossbow-59750a), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/crossbow-59750a.glb",
+   "bytes": 113860,
+   "usedFor": [
+    "Dominion held gear: crossbow"
+   ]
+  },
+  {
+   "id": "crossbowman-base",
+   "title": "Crossbowman",
+   "class": "animal",
+   "kit": null,
+   "triangles": 4992,
+   "size_m": {
+    "x": 2.14,
+    "y": 1.7,
+    "z": 0.39
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/crossbowman-base",
+   "thumbnail": "https://polyfork.dev/files/crossbowman-base/renders/hero.png",
+   "credit": "Crossbowman by Polyfork (https://polyfork.dev/asset/crossbowman-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/crossbowman-base.glb",
+   "bytes": 1466792,
+   "usedFor": [
+    "Dominion unit: crossbowman"
+   ]
+  },
+  {
+   "id": "dead-tree-6795fa",
+   "title": "Dead Tree",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 536,
+   "size_m": {
+    "x": 3.19,
+    "y": 5,
+    "z": 1.87
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/dead-tree-6795fa",
+   "thumbnail": "https://polyfork.dev/files/dead-tree-6795fa/renders/hero.png",
+   "credit": "Dead Tree by Polyfork (https://polyfork.dev/asset/dead-tree-6795fa), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/dead-tree-6795fa.glb",
+   "bytes": 62804,
+   "usedFor": [
+    "Dominion tree"
+   ]
+  },
+  {
+   "id": "deck-cannon-17849e",
+   "title": "Deck Cannon",
+   "class": "prop",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 692,
+   "size_m": {
+    "x": 0.85,
+    "y": 0.66,
+    "z": 1.8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/deck-cannon-17849e",
+   "thumbnail": "https://polyfork.dev/files/deck-cannon-17849e/renders/hero.png",
+   "credit": "Deck Cannon by Polyfork (https://polyfork.dev/asset/deck-cannon-17849e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/deck-cannon-17849e.glb",
+   "bytes": 83752,
+   "usedFor": [
+    "Dominion building: foundry",
+    "Dominion building: star_fort",
+    "Dominion unit: cannon"
+   ]
+  },
+  {
+   "id": "dirt-ground-tile-da4a60",
+   "title": "Dirt Ground Tile",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 414,
+   "size_m": {
+    "x": 2,
+    "y": 0.22,
+    "z": 2
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/dirt-ground-tile-da4a60",
+   "thumbnail": "https://polyfork.dev/files/dirt-ground-tile-da4a60/renders/hero.png",
+   "credit": "Dirt Ground Tile by Polyfork (https://polyfork.dev/asset/dirt-ground-tile-da4a60), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/dirt-ground-tile-da4a60.glb",
+   "bytes": 48816,
+   "usedFor": [
+    "Dominion building: fire_trench"
+   ]
+  },
+  {
+   "id": "dock-cargo-crane-ccd97f",
+   "title": "Dock Cargo Crane",
+   "class": "building",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 1412,
+   "size_m": {
+    "x": 3.83,
+    "y": 6.62,
+    "z": 4.25
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/dock-cargo-crane-ccd97f",
+   "thumbnail": "https://polyfork.dev/files/dock-cargo-crane-ccd97f/renders/hero.png",
+   "credit": "Dock Cargo Crane by Polyfork (https://polyfork.dev/asset/dock-cargo-crane-ccd97f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/dock-cargo-crane-ccd97f.glb",
+   "bytes": 166944,
+   "usedFor": [
+    "Dominion building: dock (Imperial+)",
+    "Dominion building: dock (Tribal+)"
+   ]
+  },
+  {
+   "id": "double-bit-greataxe-d4f81b",
+   "title": "Double-Bit Greataxe",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 666,
+   "size_m": {
+    "x": 0.48,
+    "y": 1.25,
+    "z": 0.08
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/double-bit-greataxe-d4f81b",
+   "thumbnail": "https://polyfork.dev/files/double-bit-greataxe-d4f81b/renders/hero.png",
+   "credit": "Double-Bit Greataxe by Polyfork (https://polyfork.dev/asset/double-bit-greataxe-d4f81b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/double-bit-greataxe-d4f81b.glb",
+   "bytes": 77264,
+   "usedFor": [
+    "Dominion held gear: axe"
+   ]
+  },
+  {
+   "id": "draft-horse-519160",
+   "title": "Draft Horse",
+   "class": "animal",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 3939,
+   "size_m": {
+    "x": 0.93,
+    "y": 2.57,
+    "z": 2.8
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/draft-horse-519160",
+   "thumbnail": "https://polyfork.dev/files/draft-horse-519160/renders/hero.png",
+   "credit": "Draft Horse by Polyfork (https://polyfork.dev/asset/draft-horse-519160), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/draft-horse-519160.glb",
+   "bytes": 1654064,
+   "usedFor": [
+    "Dominion unit: trade_cart"
+   ]
+  },
+  {
+   "id": "dragon-boat-1c79b1",
+   "title": "Dragon Boat",
+   "class": "vehicle",
+   "kit": "this-is-a-whimsical-dd1bde",
+   "triangles": 3770,
+   "size_m": {
+    "x": 2.04,
+    "y": 2.71,
+    "z": 10.8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/dragon-boat-1c79b1",
+   "thumbnail": "https://polyfork.dev/files/dragon-boat-1c79b1/renders/hero.png",
+   "credit": "Dragon Boat by Polyfork (https://polyfork.dev/asset/dragon-boat-1c79b1), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/dragon-boat-1c79b1.glb",
+   "bytes": 431324,
+   "usedFor": [
+    "Dominion unit: galley"
+   ]
+  },
+  {
+   "id": "dwarf-pine-mat-faee77",
+   "title": "Dwarf Pine Mat",
+   "class": "prop",
+   "kit": "alpine-and-snow-092f66",
+   "triangles": 798,
+   "size_m": {
+    "x": 2.5,
+    "y": 1.29,
+    "z": 2.5
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/dwarf-pine-mat-faee77",
+   "thumbnail": "https://polyfork.dev/files/dwarf-pine-mat-faee77/renders/hero.png",
+   "credit": "Dwarf Pine Mat by Polyfork (https://polyfork.dev/asset/dwarf-pine-mat-faee77), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/dwarf-pine-mat-faee77.glb",
+   "bytes": 92640,
+   "usedFor": [
+    "Dominion scenery: snow"
+   ]
+  },
+  {
+   "id": "elf-hunter-511e25",
+   "title": "Elf Hunter",
+   "class": "animal",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 5544,
+   "size_m": {
+    "x": 1.91,
+    "y": 1.77,
+    "z": 1.46
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/elf-hunter-511e25",
+   "thumbnail": "https://polyfork.dev/files/elf-hunter-511e25/renders/hero.png",
+   "credit": "Elf Hunter by Polyfork (https://polyfork.dev/asset/elf-hunter-511e25), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/elf-hunter-511e25.glb",
+   "bytes": 1523880,
+   "usedFor": [
+    "Dominion unit: archer",
+    "Dominion unit: horse_archer"
+   ]
+  },
+  {
+   "id": "faction-banner-pole-39835b",
+   "title": "Faction Banner Pole",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 766,
+   "size_m": {
+    "x": 2.12,
+    "y": 6.05,
+    "z": 1.57
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/faction-banner-pole-39835b",
+   "thumbnail": "https://polyfork.dev/files/faction-banner-pole-39835b/renders/hero.png",
+   "credit": "Faction Banner Pole by Polyfork (https://polyfork.dev/asset/faction-banner-pole-39835b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/faction-banner-pole-39835b.glb",
+   "bytes": 105852,
+   "usedFor": [
+    "Dominion building: archery_range (Imperial+)",
+    "Dominion building: archery_range (Tribal+)",
+    "Dominion building: bank",
+    "Dominion building: barracks (Kingdom+)",
+    "Dominion building: barracks (Renaissance+)",
+    "Dominion building: barracks (Tribal+)",
+    "Dominion building: blacksmith (Kingdom+)",
+    "Dominion building: blacksmith (Renaissance+)",
+    "Dominion building: blacksmith (Tribal+)",
+    "Dominion building: castle",
+    "Dominion building: cathedral",
+    "Dominion building: council_hall (Imperial+)",
+    "Dominion building: council_hall (Tribal+)",
+    "Dominion building: courthouse",
+    "Dominion building: default",
+    "Dominion building: dock (Imperial+)",
+    "Dominion building: dock (Tribal+)",
+    "Dominion building: foundry",
+    "Dominion building: hospital",
+    "Dominion building: house (Tribal+)",
+    "Dominion building: infirmary (Imperial+)",
+    "Dominion building: infirmary (Tribal+)",
+    "Dominion building: lumber_camp (Kingdom+)",
+    "Dominion building: lumber_camp (Renaissance+)",
+    "Dominion building: lumber_camp (Tribal+)",
+    "Dominion building: market (Kingdom+)",
+    "Dominion building: market (Renaissance+)",
+    "Dominion building: market (Tribal+)",
+    "Dominion building: mill (Imperial+)",
+    "Dominion building: mill (Tribal+)",
+    "Dominion building: mining_camp (Imperial+)",
+    "Dominion building: mining_camp (Tribal+)",
+    "Dominion building: monument",
+    "Dominion building: plantation",
+    "Dominion building: printing_press",
+    "Dominion building: shrine (Imperial+)",
+    "Dominion building: shrine (Tribal+)",
+    "Dominion building: siege_workshop",
+    "Dominion building: stable (Kingdom+)",
+    "Dominion building: stable (Renaissance+)",
+    "Dominion building: stable (Tribal+)",
+    "Dominion building: star_fort",
+    "Dominion building: temple (Imperial+)",
+    "Dominion building: temple (Tribal+)",
+    "Dominion building: town_center (Feudal+)",
+    "Dominion building: town_center (Imperial+)",
+    "Dominion building: town_center (Kingdom+)",
+    "Dominion building: town_center (Renaissance+)",
+    "Dominion building: town_center (Tribal+)",
+    "Dominion building: university (Renaissance+)",
+    "Dominion building: university (Tribal+)",
+    "Dominion building: wall_tower",
+    "Dominion building: watch_tower (Imperial+)",
+    "Dominion building: watch_tower (Tribal+)",
+    "Dominion building: wonder",
+    "Dominion construction site",
+    "Dominion upgrade dressing (tier 4)"
+   ]
+  },
+  {
+   "id": "falchion-cf01a7",
+   "title": "Falchion",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 431,
+   "size_m": {
+    "x": 0.22,
+    "y": 0.91,
+    "z": 0.08
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/falchion-cf01a7",
+   "thumbnail": "https://polyfork.dev/files/falchion-cf01a7/renders/hero.png",
+   "credit": "Falchion by Polyfork (https://polyfork.dev/asset/falchion-cf01a7), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/falchion-cf01a7.glb",
+   "bytes": 50496,
+   "usedFor": [
+    "Dominion held gear: falchion"
+   ]
+  },
+  {
+   "id": "fallen-log-1685fb",
+   "title": "Fallen Log",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 484,
+   "size_m": {
+    "x": 3.09,
+    "y": 0.9,
+    "z": 0.7
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/fallen-log-1685fb",
+   "thumbnail": "https://polyfork.dev/files/fallen-log-1685fb/renders/hero.png",
+   "credit": "Fallen Log by Polyfork (https://polyfork.dev/asset/fallen-log-1685fb), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/fallen-log-1685fb.glb",
+   "bytes": 56908,
+   "usedFor": [
+    "Dominion building: siege_workshop",
+    "Dominion unit: ram"
+   ]
+  },
+  {
+   "id": "farmer-304a43",
+   "title": "Farmer",
+   "class": "character",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 4875,
+   "size_m": {
+    "x": 1.69,
+    "y": 1.74,
+    "z": 0.48
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/farmer-304a43",
+   "thumbnail": "https://polyfork.dev/files/farmer-304a43/renders/hero.png",
+   "credit": "Farmer by Polyfork (https://polyfork.dev/asset/farmer-304a43), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/farmer-304a43.glb",
+   "bytes": 1028844,
+   "usedFor": [
+    "Dominion unit: villager (job variant)"
+   ]
+  },
+  {
+   "id": "feed-sack-c84641",
+   "title": "Feed Sack",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 604,
+   "size_m": {
+    "x": 0.52,
+    "y": 0.7,
+    "z": 0.39
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/feed-sack-c84641",
+   "thumbnail": "https://polyfork.dev/files/feed-sack-c84641/renders/hero.png",
+   "credit": "Feed Sack by Polyfork (https://polyfork.dev/asset/feed-sack-c84641), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/feed-sack-c84641.glb",
+   "bytes": 70504,
+   "usedFor": [
+    "Dominion luxury good: salt"
+   ]
+  },
+  {
+   "id": "fern-plant-1559b8",
+   "title": "Fern Plant",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 802,
+   "size_m": {
+    "x": 1.02,
+    "y": 0.72,
+    "z": 0.97
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/fern-plant-1559b8",
+   "thumbnail": "https://polyfork.dev/files/fern-plant-1559b8/renders/hero.png",
+   "credit": "Fern Plant by Polyfork (https://polyfork.dev/asset/fern-plant-1559b8), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/fern-plant-1559b8.glb",
+   "bytes": 93172,
+   "usedFor": [
+    "Dominion resource: food",
+    "Dominion scenery: grass"
+   ]
+  },
+  {
+   "id": "field-hospital-marquee-8cf79b",
+   "title": "Field Hospital Marquee",
+   "class": "building",
+   "kit": "world-war-ii-ba2289",
+   "triangles": 1408,
+   "size_m": {
+    "x": 7.98,
+    "y": 3.2,
+    "z": 8
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/field-hospital-marquee-8cf79b",
+   "thumbnail": "https://polyfork.dev/files/field-hospital-marquee-8cf79b/renders/hero.png",
+   "credit": "Field Hospital Marquee by Polyfork (https://polyfork.dev/asset/field-hospital-marquee-8cf79b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/field-hospital-marquee-8cf79b.glb",
+   "bytes": 186608,
+   "usedFor": [
+    "Dominion building: hospital",
+    "Dominion building: infirmary (Imperial+)",
+    "Dominion building: infirmary (Tribal+)"
+   ]
+  },
+  {
+   "id": "fire-lookout-tower-75a129",
+   "title": "Fire Lookout Tower",
+   "class": "building",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 1436,
+   "size_m": {
+    "x": 4,
+    "y": 8.6,
+    "z": 4
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/fire-lookout-tower-75a129",
+   "thumbnail": "https://polyfork.dev/files/fire-lookout-tower-75a129/renders/hero.png",
+   "credit": "Fire Lookout Tower by Polyfork (https://polyfork.dev/asset/fire-lookout-tower-75a129), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/fire-lookout-tower-75a129.glb",
+   "bytes": 165876,
+   "usedFor": [
+    "Dominion unit: siege_tower"
+   ]
+  },
+  {
+   "id": "firewood-stack-810f49",
+   "title": "Firewood Stack",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 580,
+   "size_m": {
+    "x": 2,
+    "y": 1.1,
+    "z": 0.98
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/firewood-stack-810f49",
+   "thumbnail": "https://polyfork.dev/files/firewood-stack-810f49/renders/hero.png",
+   "credit": "Firewood Stack by Polyfork (https://polyfork.dev/asset/firewood-stack-810f49), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/firewood-stack-810f49.glb",
+   "bytes": 67804,
+   "usedFor": [
+    "Dominion building: lumber_camp (Renaissance+)",
+    "Dominion construction site"
+   ]
+  },
+  {
+   "id": "firewood-stack-8a2899",
+   "title": "Firewood Stack",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 752,
+   "size_m": {
+    "x": 1.18,
+    "y": 0.76,
+    "z": 0.66
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/firewood-stack-8a2899",
+   "thumbnail": "https://polyfork.dev/files/firewood-stack-8a2899/renders/hero.png",
+   "credit": "Firewood Stack by Polyfork (https://polyfork.dev/asset/firewood-stack-8a2899), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/firewood-stack-8a2899.glb",
+   "bytes": 87460,
+   "usedFor": [
+    "Dominion building: lumber_camp (Kingdom+)",
+    "Dominion building: lumber_camp (Tribal+)",
+    "Dominion carried load: wood"
+   ]
+  },
+  {
+   "id": "fish-crate-3c3f7b",
+   "title": "Fish Crate",
+   "class": "prop",
+   "kit": "mediterranean-island-village-4ac936",
+   "triangles": 717,
+   "size_m": {
+    "x": 0.4,
+    "y": 0.26,
+    "z": 0.64
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/fish-crate-3c3f7b",
+   "thumbnail": "https://polyfork.dev/files/fish-crate-3c3f7b/renders/hero.png",
+   "credit": "Fish Crate by Polyfork (https://polyfork.dev/asset/fish-crate-3c3f7b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/fish-crate-3c3f7b.glb",
+   "bytes": 82388,
+   "usedFor": [
+    "Dominion building: dock (Imperial+)",
+    "Dominion building: dock (Tribal+)"
+   ]
+  },
+  {
+   "id": "fishing-net-heap-d0ce10",
+   "title": "Fishing Net Heap",
+   "class": "prop",
+   "kit": "mediterranean-island-village-4ac936",
+   "triangles": 923,
+   "size_m": {
+    "x": 1.99,
+    "y": 0.61,
+    "z": 1.49
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/fishing-net-heap-d0ce10",
+   "thumbnail": "https://polyfork.dev/files/fishing-net-heap-d0ce10/renders/hero.png",
+   "credit": "Fishing Net Heap by Polyfork (https://polyfork.dev/asset/fishing-net-heap-d0ce10), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/fishing-net-heap-d0ce10.glb",
+   "bytes": 106652,
+   "usedFor": [
+    "Dominion building: dock (Imperial+)",
+    "Dominion building: dock (Tribal+)"
+   ]
+  },
+  {
+   "id": "flower-planter-500ed2",
+   "title": "Flower Planter",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 606,
+   "size_m": {
+    "x": 0.82,
+    "y": 0.35,
+    "z": 0.32
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/flower-planter-500ed2",
+   "thumbnail": "https://polyfork.dev/files/flower-planter-500ed2/renders/hero.png",
+   "credit": "Flower Planter by Polyfork (https://polyfork.dev/asset/flower-planter-500ed2), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/flower-planter-500ed2.glb",
+   "bytes": 70756,
+   "usedFor": [
+    "Dominion building: house (Kingdom+)"
+   ]
+  },
+  {
+   "id": "forest-deer-fe648d",
+   "title": "Forest Deer",
+   "class": "animal",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 2230,
+   "size_m": {
+    "x": 0.84,
+    "y": 2.12,
+    "z": 1.44
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/forest-deer-fe648d",
+   "thumbnail": "https://polyfork.dev/files/forest-deer-fe648d/renders/hero.png",
+   "credit": "Forest Deer by Polyfork (https://polyfork.dev/asset/forest-deer-fe648d), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/forest-deer-fe648d.glb",
+   "bytes": 1424448,
+   "usedFor": [
+    "Dominion resource: food",
+    "Dominion scenery: wildlife"
+   ]
+  },
+  {
+   "id": "forest-rabbit-ea2da0",
+   "title": "Forest Rabbit",
+   "class": "animal",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 2074,
+   "size_m": {
+    "x": 0.2,
+    "y": 0.37,
+    "z": 0.4
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/forest-rabbit-ea2da0",
+   "thumbnail": "https://polyfork.dev/files/forest-rabbit-ea2da0/renders/hero.png",
+   "credit": "Forest Rabbit by Polyfork (https://polyfork.dev/asset/forest-rabbit-ea2da0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/forest-rabbit-ea2da0.glb",
+   "bytes": 1218056,
+   "usedFor": [
+    "Dominion scenery: wildlife"
+   ]
+  },
+  {
+   "id": "forest-ranger-6906b0",
+   "title": "Forest Ranger",
+   "class": "character",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 3829,
+   "size_m": {
+    "x": 1.67,
+    "y": 1.78,
+    "z": 0.56
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/forest-ranger-6906b0",
+   "thumbnail": "https://polyfork.dev/files/forest-ranger-6906b0/renders/hero.png",
+   "credit": "Forest Ranger by Polyfork (https://polyfork.dev/asset/forest-ranger-6906b0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/forest-ranger-6906b0.glb",
+   "bytes": 836656,
+   "usedFor": [
+    "Dominion unit: scout"
+   ]
+  },
+  {
+   "id": "founder-s-statue-71c269",
+   "title": "Founder's Statue",
+   "class": "prop",
+   "kit": "university-959b66",
+   "triangles": 725,
+   "size_m": {
+    "x": 1.5,
+    "y": 4.01,
+    "z": 1.5
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/founder-s-statue-71c269",
+   "thumbnail": "https://polyfork.dev/files/founder-s-statue-71c269/renders/hero.png",
+   "credit": "Founder's Statue by Polyfork (https://polyfork.dev/asset/founder-s-statue-71c269), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/founder-s-statue-71c269.glb",
+   "bytes": 85264,
+   "usedFor": [
+    "Dominion building: monument",
+    "Dominion building: university (Tribal+)"
+   ]
+  },
+  {
+   "id": "four-wheel-wagon-adb946",
+   "title": "Four-Wheel Wagon",
+   "class": "vehicle",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 2070,
+   "size_m": {
+    "x": 2.01,
+    "y": 1.83,
+    "z": 5.88
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/four-wheel-wagon-adb946",
+   "thumbnail": "https://polyfork.dev/files/four-wheel-wagon-adb946/renders/hero.png",
+   "credit": "Four-Wheel Wagon by Polyfork (https://polyfork.dev/asset/four-wheel-wagon-adb946), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/four-wheel-wagon-adb946.glb",
+   "bytes": 233096,
+   "usedFor": [
+    "Dominion unit: trade_cart"
+   ]
+  },
+  {
+   "id": "french-quarter-townhouse-fd109f",
+   "title": "French Quarter Townhouse",
+   "class": "building",
+   "kit": null,
+   "triangles": 4204,
+   "size_m": {
+    "x": 9.78,
+    "y": 10.69,
+    "z": 7.34
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/french-quarter-townhouse-fd109f",
+   "thumbnail": "https://polyfork.dev/files/french-quarter-townhouse-fd109f/renders/hero.png",
+   "credit": "French Quarter Townhouse by Polyfork (https://polyfork.dev/asset/french-quarter-townhouse-fd109f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/french-quarter-townhouse-fd109f.glb",
+   "bytes": 483328,
+   "usedFor": [
+    "Dominion building: printing_press"
+   ]
+  },
+  {
+   "id": "garden-hoe-3974ad",
+   "title": "Garden Hoe",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 358,
+   "size_m": {
+    "x": 0.4,
+    "y": 1.5,
+    "z": 0.26
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/garden-hoe-3974ad",
+   "thumbnail": "https://polyfork.dev/files/garden-hoe-3974ad/renders/hero.png",
+   "credit": "Garden Hoe by Polyfork (https://polyfork.dev/asset/garden-hoe-3974ad), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/garden-hoe-3974ad.glb",
+   "bytes": 42496,
+   "usedFor": [
+    "Dominion held gear: hoe"
+   ]
+  },
+  {
+   "id": "gem-chip-heap-573355",
+   "title": "Gem Chip Heap",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 662,
+   "size_m": {
+    "x": 0.39,
+    "y": 0.13,
+    "z": 0.4
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/gem-chip-heap-573355",
+   "thumbnail": "https://polyfork.dev/files/gem-chip-heap-573355/renders/hero.png",
+   "credit": "Gem Chip Heap by Polyfork (https://polyfork.dev/asset/gem-chip-heap-573355), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/gem-chip-heap-573355.glb",
+   "bytes": 77236,
+   "usedFor": [
+    "Dominion building: caltrops"
+   ]
+  },
+  {
+   "id": "general-base",
+   "title": "General",
+   "class": "animal",
+   "kit": null,
+   "triangles": 5000,
+   "size_m": {
+    "x": 2.01,
+    "y": 2.22,
+    "z": 0.96
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/general-base",
+   "thumbnail": "https://polyfork.dev/files/general-base/renders/hero.png",
+   "credit": "General by Polyfork (https://polyfork.dev/asset/general-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/general-base.glb",
+   "bytes": 1468800,
+   "usedFor": [
+    "Dominion unit: general"
+   ]
+  },
+  {
+   "id": "gold-balance-scale-66497b",
+   "title": "Gold Balance Scale",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 932,
+   "size_m": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.22
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/gold-balance-scale-66497b",
+   "thumbnail": "https://polyfork.dev/files/gold-balance-scale-66497b/renders/hero.png",
+   "credit": "Gold Balance Scale by Polyfork (https://polyfork.dev/asset/gold-balance-scale-66497b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/gold-balance-scale-66497b.glb",
+   "bytes": 111428,
+   "usedFor": [
+    "Dominion building: courthouse",
+    "Dominion building: market (Kingdom+)",
+    "Dominion building: market (Renaissance+)"
+   ]
+  },
+  {
+   "id": "gold-nugget-ccd143",
+   "title": "Gold Nugget",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 587,
+   "size_m": {
+    "x": 0.1,
+    "y": 0.08,
+    "z": 0.07
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/gold-nugget-ccd143",
+   "thumbnail": "https://polyfork.dev/files/gold-nugget-ccd143/renders/hero.png",
+   "credit": "Gold Nugget by Polyfork (https://polyfork.dev/asset/gold-nugget-ccd143), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/gold-nugget-ccd143.glb",
+   "bytes": 68704,
+   "usedFor": [
+    "Dominion resource: gold"
+   ]
+  },
+  {
+   "id": "gold-ore-chunk-6f1d9e",
+   "title": "Gold Ore Chunk",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 337,
+   "size_m": {
+    "x": 0.21,
+    "y": 0.15,
+    "z": 0.17
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/gold-ore-chunk-6f1d9e",
+   "thumbnail": "https://polyfork.dev/files/gold-ore-chunk-6f1d9e/renders/hero.png",
+   "credit": "Gold Ore Chunk by Polyfork (https://polyfork.dev/asset/gold-ore-chunk-6f1d9e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/gold-ore-chunk-6f1d9e.glb",
+   "bytes": 40448,
+   "usedFor": [
+    "Dominion carried load: gold"
+   ]
+  },
+  {
+   "id": "gold-ore-deposit-9965a4",
+   "title": "Gold Ore Deposit",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 775,
+   "size_m": {
+    "x": 1.63,
+    "y": 0.98,
+    "z": 1.15
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/gold-ore-deposit-9965a4",
+   "thumbnail": "https://polyfork.dev/files/gold-ore-deposit-9965a4/renders/hero.png",
+   "credit": "Gold Ore Deposit by Polyfork (https://polyfork.dev/asset/gold-ore-deposit-9965a4), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/gold-ore-deposit-9965a4.glb",
+   "bytes": 91640,
+   "usedFor": [
+    "Dominion resource: gold"
+   ]
+  },
+  {
+   "id": "governor-s-audience-hall-a4d777",
+   "title": "Governor's Audience Hall",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 4250,
+   "size_m": {
+    "x": 20,
+    "y": 15.82,
+    "z": 16
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/governor-s-audience-hall-a4d777",
+   "thumbnail": "https://polyfork.dev/files/governor-s-audience-hall-a4d777/renders/hero.png",
+   "credit": "Governor's Audience Hall by Polyfork (https://polyfork.dev/asset/governor-s-audience-hall-a4d777), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/governor-s-audience-hall-a4d777.glb",
+   "bytes": 495672,
+   "usedFor": [
+    "Dominion building: star_fort",
+    "Dominion building: town_center (Imperial+)",
+    "Dominion building: town_center (Kingdom+)",
+    "Dominion building: town_center (Renaissance+)"
+   ]
+  },
+  {
+   "id": "grain-sack-401d96",
+   "title": "Grain Sack",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 448,
+   "size_m": {
+    "x": 0.58,
+    "y": 0.73,
+    "z": 0.55
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/grain-sack-401d96",
+   "thumbnail": "https://polyfork.dev/files/grain-sack-401d96/renders/hero.png",
+   "credit": "Grain Sack by Polyfork (https://polyfork.dev/asset/grain-sack-401d96), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/grain-sack-401d96.glb",
+   "bytes": 52800,
+   "usedFor": [
+    "Dominion building: mill (Tribal+)"
+   ]
+  },
+  {
+   "id": "grain-silo-58ca67",
+   "title": "Grain Silo",
+   "class": "building",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 1290,
+   "size_m": {
+    "x": 3,
+    "y": 7.31,
+    "z": 3
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/grain-silo-58ca67",
+   "thumbnail": "https://polyfork.dev/files/grain-silo-58ca67/renders/hero.png",
+   "credit": "Grain Silo by Polyfork (https://polyfork.dev/asset/grain-silo-58ca67), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/grain-silo-58ca67.glb",
+   "bytes": 149744,
+   "usedFor": [
+    "Dominion building: mill (Imperial+)"
+   ]
+  },
+  {
+   "id": "grass-tuft-5ccff0",
+   "title": "Grass Tuft",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 544,
+   "size_m": {
+    "x": 0.67,
+    "y": 0.45,
+    "z": 0.57
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/grass-tuft-5ccff0",
+   "thumbnail": "https://polyfork.dev/files/grass-tuft-5ccff0/renders/hero.png",
+   "credit": "Grass Tuft by Polyfork (https://polyfork.dev/asset/grass-tuft-5ccff0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/grass-tuft-5ccff0.glb",
+   "bytes": 63760,
+   "usedFor": [
+    "Dominion scenery: grass"
+   ]
+  },
+  {
+   "id": "grass-tuft-a40a08",
+   "title": "Grass Tuft",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 368,
+   "size_m": {
+    "x": 0.34,
+    "y": 0.35,
+    "z": 0.31
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/grass-tuft-a40a08",
+   "thumbnail": "https://polyfork.dev/files/grass-tuft-a40a08/renders/hero.png",
+   "credit": "Grass Tuft by Polyfork (https://polyfork.dev/asset/grass-tuft-a40a08), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/grass-tuft-a40a08.glb",
+   "bytes": 43704,
+   "usedFor": [
+    "Dominion resource: food",
+    "Dominion scenery: grass",
+    "Dominion scenery: hill"
+   ]
+  },
+  {
+   "id": "greatsword-a956f3",
+   "title": "Greatsword",
+   "class": "prop",
+   "kit": "primal-future-armory-kit-d7c368",
+   "triangles": 480,
+   "size_m": {
+    "x": 0.4,
+    "y": 1.5,
+    "z": 0.09
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/greatsword-a956f3",
+   "thumbnail": "https://polyfork.dev/files/greatsword-a956f3/renders/hero.png",
+   "credit": "Greatsword by Polyfork (https://polyfork.dev/asset/greatsword-a956f3), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/greatsword-a956f3.glb",
+   "bytes": 55988,
+   "usedFor": [
+    "Dominion held gear: greatsword"
+   ]
+  },
+  {
+   "id": "hall-of-the-gods-165e08",
+   "title": "Hall of the Gods",
+   "class": "building",
+   "kit": "myths-of-olympus-d03622",
+   "triangles": 3224,
+   "size_m": {
+    "x": 16,
+    "y": 12.77,
+    "z": 24
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/hall-of-the-gods-165e08",
+   "thumbnail": "https://polyfork.dev/files/hall-of-the-gods-165e08/renders/hero.png",
+   "credit": "Hall of the Gods by Polyfork (https://polyfork.dev/asset/hall-of-the-gods-165e08), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/hall-of-the-gods-165e08.glb",
+   "bytes": 363324,
+   "usedFor": [
+    "Dominion building: council_hall (Imperial+)",
+    "Dominion building: council_hall (Tribal+)"
+   ]
+  },
+  {
+   "id": "han-weapon-rack-b51a33",
+   "title": "Han Weapon Rack",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 720,
+   "size_m": {
+    "x": 2.45,
+    "y": 2.02,
+    "z": 0.62
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/han-weapon-rack-b51a33",
+   "thumbnail": "https://polyfork.dev/files/han-weapon-rack-b51a33/renders/hero.png",
+   "credit": "Han Weapon Rack by Polyfork (https://polyfork.dev/asset/han-weapon-rack-b51a33), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/han-weapon-rack-b51a33.glb",
+   "bytes": 83576,
+   "usedFor": [
+    "Dominion building: barracks (Tribal+)"
+   ]
+  },
+  {
+   "id": "hand-axe-cee9e7",
+   "title": "Hand Axe",
+   "class": "prop",
+   "kit": "dungeon-crypt-c27d93",
+   "triangles": 532,
+   "size_m": {
+    "x": 0.3,
+    "y": 0.6,
+    "z": 0.08
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/hand-axe-cee9e7",
+   "thumbnail": "https://polyfork.dev/files/hand-axe-cee9e7/renders/hero.png",
+   "credit": "Hand Axe by Polyfork (https://polyfork.dev/asset/hand-axe-cee9e7), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/hand-axe-cee9e7.glb",
+   "bytes": 62304,
+   "usedFor": [
+    "Dominion held gear: handAxe"
+   ]
+  },
+  {
+   "id": "harbour-master-s-hut-226f34",
+   "title": "Harbour Master's Hut",
+   "class": "building",
+   "kit": "coast-and-boardwalk-d883fd",
+   "triangles": 1468,
+   "size_m": {
+    "x": 4,
+    "y": 3.79,
+    "z": 4
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/harbour-master-s-hut-226f34",
+   "thumbnail": "https://polyfork.dev/files/harbour-master-s-hut-226f34/renders/hero.png",
+   "credit": "Harbour Master's Hut by Polyfork (https://polyfork.dev/asset/harbour-master-s-hut-226f34), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/harbour-master-s-hut-226f34.glb",
+   "bytes": 172008,
+   "usedFor": [
+    "Dominion building: dock (Imperial+)",
+    "Dominion building: dock (Tribal+)"
+   ]
+  },
+  {
+   "id": "hay-bale-079e8c",
+   "title": "Hay Bale",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 582,
+   "size_m": {
+    "x": 0.94,
+    "y": 0.52,
+    "z": 0.46
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/hay-bale-079e8c",
+   "thumbnail": "https://polyfork.dev/files/hay-bale-079e8c/renders/hero.png",
+   "credit": "Hay Bale by Polyfork (https://polyfork.dev/asset/hay-bale-079e8c), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/hay-bale-079e8c.glb",
+   "bytes": 68052,
+   "usedFor": [
+    "Dominion building: farm"
+   ]
+  },
+  {
+   "id": "haystack-77b0dd",
+   "title": "Haystack",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 711,
+   "size_m": {
+    "x": 2.02,
+    "y": 1.85,
+    "z": 2.04
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/haystack-77b0dd",
+   "thumbnail": "https://polyfork.dev/files/haystack-77b0dd/renders/hero.png",
+   "credit": "Haystack by Polyfork (https://polyfork.dev/asset/haystack-77b0dd), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/haystack-77b0dd.glb",
+   "bytes": 82784,
+   "usedFor": [
+    "Dominion building: stable (Tribal+)"
+   ]
+  },
+  {
+   "id": "healing-herb-bundle-4d9724",
+   "title": "Healing Herb Bundle",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 770,
+   "size_m": {
+    "x": 0.18,
+    "y": 0.31,
+    "z": 0.15
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/healing-herb-bundle-4d9724",
+   "thumbnail": "https://polyfork.dev/files/healing-herb-bundle-4d9724/renders/hero.png",
+   "credit": "Healing Herb Bundle by Polyfork (https://polyfork.dev/asset/healing-herb-bundle-4d9724), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/healing-herb-bundle-4d9724.glb",
+   "bytes": 89212,
+   "usedFor": [
+    "Dominion building: infirmary (Tribal+)",
+    "Dominion held gear: herbs"
+   ]
+  },
+  {
+   "id": "hemp-grain-sack-f91edc",
+   "title": "Hemp Grain Sack",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 687,
+   "size_m": {
+    "x": 0.7,
+    "y": 0.91,
+    "z": 0.52
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/hemp-grain-sack-f91edc",
+   "thumbnail": "https://polyfork.dev/files/hemp-grain-sack-f91edc/renders/hero.png",
+   "credit": "Hemp Grain Sack by Polyfork (https://polyfork.dev/asset/hemp-grain-sack-f91edc), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/hemp-grain-sack-f91edc.glb",
+   "bytes": 91756,
+   "usedFor": [
+    "Dominion luxury good: spice"
+   ]
+  },
+  {
+   "id": "horse-base",
+   "title": "Horse",
+   "class": "animal",
+   "kit": null,
+   "triangles": 2096,
+   "size_m": {
+    "x": 0.62,
+    "y": 1.87,
+    "z": 2.12
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/horse-base",
+   "thumbnail": "https://polyfork.dev/files/horse-base/renders/hero.png",
+   "credit": "Horse by Polyfork (https://polyfork.dev/asset/horse-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/horse-base.glb",
+   "bytes": 1319840,
+   "usedFor": [
+    "Dominion unit: horseman (mount)"
+   ]
+  },
+  {
+   "id": "hospital-nurse-base",
+   "title": "Masked Plague Nurse",
+   "class": "animal",
+   "kit": null,
+   "triangles": 4956,
+   "size_m": {
+    "x": 1.58,
+    "y": 1.7,
+    "z": 0.48
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/hospital-nurse-base",
+   "thumbnail": "https://polyfork.dev/files/hospital-nurse-base/renders/hero.png",
+   "credit": "Masked Plague Nurse by Polyfork (https://polyfork.dev/asset/hospital-nurse-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/hospital-nurse-base.glb",
+   "bytes": 2111428,
+   "usedFor": [
+    "Dominion unit: medic"
+   ]
+  },
+  {
+   "id": "human-knight-f544dd",
+   "title": "Human Knight",
+   "class": "animal",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 6374,
+   "size_m": {
+    "x": 1.99,
+    "y": 1.8,
+    "z": 1.36
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/human-knight-f544dd",
+   "thumbnail": "https://polyfork.dev/files/human-knight-f544dd/renders/hero.png",
+   "credit": "Human Knight by Polyfork (https://polyfork.dev/asset/human-knight-f544dd), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/human-knight-f544dd.glb",
+   "bytes": 1606212,
+   "usedFor": [
+    "Dominion unit: knight"
+   ]
+  },
+  {
+   "id": "human-priest-base",
+   "title": "Human priest",
+   "class": "animal",
+   "kit": null,
+   "triangles": 6455,
+   "size_m": {
+    "x": 1.94,
+    "y": 1.8,
+    "z": 0.44
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/human-priest-base",
+   "thumbnail": "https://polyfork.dev/files/human-priest-base/renders/hero.png",
+   "credit": "Human priest by Polyfork (https://polyfork.dev/asset/human-priest-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/human-priest-base.glb",
+   "bytes": 1611348,
+   "usedFor": [
+    "Dominion unit: priest"
+   ]
+  },
+  {
+   "id": "human-warrior-62c9a5",
+   "title": "Human Warrior",
+   "class": "animal",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 6331,
+   "size_m": {
+    "x": 2.31,
+    "y": 1.81,
+    "z": 1.29
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/human-warrior-62c9a5",
+   "thumbnail": "https://polyfork.dev/files/human-warrior-62c9a5/renders/hero.png",
+   "credit": "Human Warrior by Polyfork (https://polyfork.dev/asset/human-warrior-62c9a5), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/human-warrior-62c9a5.glb",
+   "bytes": 1600128,
+   "usedFor": [
+    "Dominion unit: swordsman"
+   ]
+  },
+  {
+   "id": "ingot-stack-73e1e8",
+   "title": "Ingot Stack",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 376,
+   "size_m": {
+    "x": 0.49,
+    "y": 0.28,
+    "z": 0.59
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/ingot-stack-73e1e8",
+   "thumbnail": "https://polyfork.dev/files/ingot-stack-73e1e8/renders/hero.png",
+   "credit": "Ingot Stack by Polyfork (https://polyfork.dev/asset/ingot-stack-73e1e8), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/ingot-stack-73e1e8.glb",
+   "bytes": 44600,
+   "usedFor": [
+    "Dominion building: foundry"
+   ]
+  },
+  {
+   "id": "iron-ore-chunk-1df386",
+   "title": "Iron Ore Chunk",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 666,
+   "size_m": {
+    "x": 0.21,
+    "y": 0.15,
+    "z": 0.18
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/iron-ore-chunk-1df386",
+   "thumbnail": "https://polyfork.dev/files/iron-ore-chunk-1df386/renders/hero.png",
+   "credit": "Iron Ore Chunk by Polyfork (https://polyfork.dev/asset/iron-ore-chunk-1df386), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/iron-ore-chunk-1df386.glb",
+   "bytes": 77744,
+   "usedFor": [
+    "Dominion carried load: iron"
+   ]
+  },
+  {
+   "id": "iron-ore-deposit-577b67",
+   "title": "Iron Ore Deposit",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 802,
+   "size_m": {
+    "x": 1.64,
+    "y": 0.99,
+    "z": 1.14
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/iron-ore-deposit-577b67",
+   "thumbnail": "https://polyfork.dev/files/iron-ore-deposit-577b67/renders/hero.png",
+   "credit": "Iron Ore Deposit by Polyfork (https://polyfork.dev/asset/iron-ore-deposit-577b67), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/iron-ore-deposit-577b67.glb",
+   "bytes": 93552,
+   "usedFor": [
+    "Dominion resource: iron"
+   ]
+  },
+  {
+   "id": "iron-standing-brazier-89d117",
+   "title": "Iron Standing Brazier",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 802,
+   "size_m": {
+    "x": 0.67,
+    "y": 1.59,
+    "z": 0.67
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/iron-standing-brazier-89d117",
+   "thumbnail": "https://polyfork.dev/files/iron-standing-brazier-89d117/renders/hero.png",
+   "credit": "Iron Standing Brazier by Polyfork (https://polyfork.dev/asset/iron-standing-brazier-89d117), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/iron-standing-brazier-89d117.glb",
+   "bytes": 132376,
+   "usedFor": [
+    "Dominion building: temple (Tribal+)",
+    "Dominion upgrade dressing (tier 3)"
+   ]
+  },
+  {
+   "id": "ji-halberd-1257ef",
+   "title": "Ji Halberd",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 710,
+   "size_m": {
+    "x": 0.49,
+    "y": 2.8,
+    "z": 0.22
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/ji-halberd-1257ef",
+   "thumbnail": "https://polyfork.dev/files/ji-halberd-1257ef/renders/hero.png",
+   "credit": "Ji Halberd by Polyfork (https://polyfork.dev/asset/ji-halberd-1257ef), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/ji-halberd-1257ef.glb",
+   "bytes": 84900,
+   "usedFor": [
+    "Dominion held gear: halberd"
+   ]
+  },
+  {
+   "id": "kagaribi-fire-basket-d28c11",
+   "title": "Kagaribi Fire Basket",
+   "class": "prop",
+   "kit": "medieval-japan-cb01ad",
+   "triangles": 604,
+   "size_m": {
+    "x": 0.62,
+    "y": 1.24,
+    "z": 0.62
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/kagaribi-fire-basket-d28c11",
+   "thumbnail": "https://polyfork.dev/files/kagaribi-fire-basket-d28c11/renders/hero.png",
+   "credit": "Kagaribi Fire Basket by Polyfork (https://polyfork.dev/asset/kagaribi-fire-basket-d28c11), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/kagaribi-fire-basket-d28c11.glb",
+   "bytes": 71180,
+   "usedFor": [
+    "Dominion building: shrine (Imperial+)",
+    "Dominion building: shrine (Tribal+)"
+   ]
+  },
+  {
+   "id": "kite-shield-343e62",
+   "title": "Kite Shield",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 764,
+   "size_m": {
+    "x": 0.56,
+    "y": 0.92,
+    "z": 0.17
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/kite-shield-343e62",
+   "thumbnail": "https://polyfork.dev/files/kite-shield-343e62/renders/hero.png",
+   "credit": "Kite Shield by Polyfork (https://polyfork.dev/asset/kite-shield-343e62), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/kite-shield-343e62.glb",
+   "bytes": 88432,
+   "usedFor": [
+    "Dominion held gear: kiteShield"
+   ]
+  },
+  {
+   "id": "kyudo-longbow-a7f88f",
+   "title": "Kyudo Longbow",
+   "class": "prop",
+   "kit": null,
+   "triangles": 704,
+   "size_m": {
+    "x": 0.26,
+    "y": 2.26,
+    "z": 0.05
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/kyudo-longbow-a7f88f",
+   "thumbnail": "https://polyfork.dev/files/kyudo-longbow-a7f88f/renders/hero.png",
+   "credit": "Kyudo Longbow by Polyfork (https://polyfork.dev/asset/kyudo-longbow-a7f88f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/kyudo-longbow-a7f88f.glb",
+   "bytes": 81988,
+   "usedFor": [
+    "Dominion held gear: longbow"
+   ]
+  },
+  {
+   "id": "lamp-post-c9e409",
+   "title": "Lamp Post",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 478,
+   "size_m": {
+    "x": 0.26,
+    "y": 2.2,
+    "z": 0.58
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/lamp-post-c9e409",
+   "thumbnail": "https://polyfork.dev/files/lamp-post-c9e409/renders/hero.png",
+   "credit": "Lamp Post by Polyfork (https://polyfork.dev/asset/lamp-post-c9e409), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/lamp-post-c9e409.glb",
+   "bytes": 57008,
+   "usedFor": [
+    "Dominion building: house (Renaissance+)",
+    "Dominion upgrade dressing (tier 2)"
+   ]
+  },
+  {
+   "id": "large-boulder-a29b99",
+   "title": "Large Boulder",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 566,
+   "size_m": {
+    "x": 2.2,
+    "y": 0.66,
+    "z": 1.39
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/large-boulder-a29b99",
+   "thumbnail": "https://polyfork.dev/files/large-boulder-a29b99/renders/hero.png",
+   "credit": "Large Boulder by Polyfork (https://polyfork.dev/asset/large-boulder-a29b99), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/large-boulder-a29b99.glb",
+   "bytes": 66288,
+   "usedFor": [
+    "Dominion resource: stone"
+   ]
+  },
+  {
+   "id": "lean-to-shelter-f0709f",
+   "title": "Lean-To Shelter",
+   "class": "building",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 848,
+   "size_m": {
+    "x": 3.02,
+    "y": 2.01,
+    "z": 2.39
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/lean-to-shelter-f0709f",
+   "thumbnail": "https://polyfork.dev/files/lean-to-shelter-f0709f/renders/hero.png",
+   "credit": "Lean-To Shelter by Polyfork (https://polyfork.dev/asset/lean-to-shelter-f0709f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/lean-to-shelter-f0709f.glb",
+   "bytes": 98356,
+   "usedFor": [
+    "Dominion building: archery_range (Tribal+)"
+   ]
+  },
+  {
+   "id": "library-book-stack-double-ce8d7f",
+   "title": "Library Book Stack (Double-Sided)",
+   "class": "prop",
+   "kit": "university-959b66",
+   "triangles": 1274,
+   "size_m": {
+    "x": 2,
+    "y": 1.85,
+    "z": 1
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/library-book-stack-double-ce8d7f",
+   "thumbnail": "https://polyfork.dev/files/library-book-stack-double-ce8d7f/renders/hero.png",
+   "credit": "Library Book Stack (Double-Sided) by Polyfork (https://polyfork.dev/asset/library-book-stack-double-ce8d7f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/library-book-stack-double-ce8d7f.glb",
+   "bytes": 146336,
+   "usedFor": [
+    "Dominion building: university (Renaissance+)",
+    "Dominion building: university (Tribal+)"
+   ]
+  },
+  {
+   "id": "lily-pad-86edbb",
+   "title": "Lily Pad",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 398,
+   "size_m": {
+    "x": 0.6,
+    "y": 0.04,
+    "z": 0.59
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/lily-pad-86edbb",
+   "thumbnail": "https://polyfork.dev/files/lily-pad-86edbb/renders/hero.png",
+   "credit": "Lily Pad by Polyfork (https://polyfork.dev/asset/lily-pad-86edbb), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/lily-pad-86edbb.glb",
+   "bytes": 47084,
+   "usedFor": [
+    "Dominion resource: fish"
+   ]
+  },
+  {
+   "id": "log-cabin-4fac3b",
+   "title": "Log Cabin",
+   "class": "building",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 1326,
+   "size_m": {
+    "x": 6,
+    "y": 5.47,
+    "z": 6.96
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/log-cabin-4fac3b",
+   "thumbnail": "https://polyfork.dev/files/log-cabin-4fac3b/renders/hero.png",
+   "credit": "Log Cabin by Polyfork (https://polyfork.dev/asset/log-cabin-4fac3b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/log-cabin-4fac3b.glb",
+   "bytes": 153540,
+   "usedFor": [
+    "Dominion building: lumber_camp (Tribal+)"
+   ]
+  },
+  {
+   "id": "low-stone-wall-8a8ea3",
+   "title": "Low Stone Wall",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 801,
+   "size_m": {
+    "x": 2,
+    "y": 0.68,
+    "z": 0.38
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/low-stone-wall-8a8ea3",
+   "thumbnail": "https://polyfork.dev/files/low-stone-wall-8a8ea3/renders/hero.png",
+   "credit": "Low Stone Wall by Polyfork (https://polyfork.dev/asset/low-stone-wall-8a8ea3), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/low-stone-wall-8a8ea3.glb",
+   "bytes": 92620,
+   "usedFor": [
+    "Dominion upgrade dressing (tier 3)"
+   ]
+  },
+  {
+   "id": "marble-statue-on-a-a2c1e7",
+   "title": "Marble Statue on a Plinth",
+   "class": "prop",
+   "kit": "myths-of-olympus-d03622",
+   "triangles": 1787,
+   "size_m": {
+    "x": 1,
+    "y": 3.08,
+    "z": 1
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/marble-statue-on-a-a2c1e7",
+   "thumbnail": "https://polyfork.dev/files/marble-statue-on-a-a2c1e7/renders/hero.png",
+   "credit": "Marble Statue on a Plinth by Polyfork (https://polyfork.dev/asset/marble-statue-on-a-a2c1e7), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/marble-statue-on-a-a2c1e7.glb",
+   "bytes": 204084,
+   "usedFor": [
+    "Dominion building: town_center (Renaissance+)",
+    "Dominion building: wonder"
+   ]
+  },
+  {
+   "id": "market-stall-94937d",
+   "title": "Market Stall",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 592,
+   "size_m": {
+    "x": 1.96,
+    "y": 2.02,
+    "z": 1.13
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/market-stall-94937d",
+   "thumbnail": "https://polyfork.dev/files/market-stall-94937d/renders/hero.png",
+   "credit": "Market Stall by Polyfork (https://polyfork.dev/asset/market-stall-94937d), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/market-stall-94937d.glb",
+   "bytes": 68548,
+   "usedFor": [
+    "Dominion building: market (Tribal+)"
+   ]
+  },
+  {
+   "id": "market-stall-9d0b29",
+   "title": "Market Stall",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 2638,
+   "size_m": {
+    "x": 4,
+    "y": 3.96,
+    "z": 4
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/market-stall-9d0b29",
+   "thumbnail": "https://polyfork.dev/files/market-stall-9d0b29/renders/hero.png",
+   "credit": "Market Stall by Polyfork (https://polyfork.dev/asset/market-stall-9d0b29), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/market-stall-9d0b29.glb",
+   "bytes": 301332,
+   "usedFor": [
+    "Dominion building: bazaar",
+    "Dominion building: market (Kingdom+)",
+    "Dominion building: market (Renaissance+)"
+   ]
+  },
+  {
+   "id": "medium-rock-e08405",
+   "title": "Medium Rock",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 374,
+   "size_m": {
+    "x": 1,
+    "y": 0.5,
+    "z": 0.95
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/medium-rock-e08405",
+   "thumbnail": "https://polyfork.dev/files/medium-rock-e08405/renders/hero.png",
+   "credit": "Medium Rock by Polyfork (https://polyfork.dev/asset/medium-rock-e08405), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/medium-rock-e08405.glb",
+   "bytes": 44328,
+   "usedFor": [
+    "Dominion resource: stone",
+    "Dominion ruins and rubble",
+    "Dominion scenery: dry"
+   ]
+  },
+  {
+   "id": "mine-cart-94bd76",
+   "title": "Mine Cart",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 816,
+   "size_m": {
+    "x": 0.8,
+    "y": 0.9,
+    "z": 1.23
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mine-cart-94bd76",
+   "thumbnail": "https://polyfork.dev/files/mine-cart-94bd76/renders/hero.png",
+   "credit": "Mine Cart by Polyfork (https://polyfork.dev/asset/mine-cart-94bd76), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mine-cart-94bd76.glb",
+   "bytes": 97132,
+   "usedFor": [
+    "Dominion building: mining_camp (Imperial+)",
+    "Dominion building: mining_camp (Tribal+)"
+   ]
+  },
+  {
+   "id": "mine-floor-tile-4caf1f",
+   "title": "Mine Floor Tile",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 190,
+   "size_m": {
+    "x": 2,
+    "y": 0.06,
+    "z": 2
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mine-floor-tile-4caf1f",
+   "thumbnail": "https://polyfork.dev/files/mine-floor-tile-4caf1f/renders/hero.png",
+   "credit": "Mine Floor Tile by Polyfork (https://polyfork.dev/asset/mine-floor-tile-4caf1f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mine-floor-tile-4caf1f.glb",
+   "bytes": 23256,
+   "usedFor": [
+    "Dominion building: spike_pit"
+   ]
+  },
+  {
+   "id": "mine-headframe-de1ad0",
+   "title": "Mine Headframe",
+   "class": "building",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 1800,
+   "size_m": {
+    "x": 2.82,
+    "y": 6,
+    "z": 3.03
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mine-headframe-de1ad0",
+   "thumbnail": "https://polyfork.dev/files/mine-headframe-de1ad0/renders/hero.png",
+   "credit": "Mine Headframe by Polyfork (https://polyfork.dev/asset/mine-headframe-de1ad0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mine-headframe-de1ad0.glb",
+   "bytes": 206580,
+   "usedFor": [
+    "Dominion building: mining_camp (Imperial+)"
+   ]
+  },
+  {
+   "id": "mine-shack-fce075",
+   "title": "Mine Shack",
+   "class": "building",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 1734,
+   "size_m": {
+    "x": 3.4,
+    "y": 3.16,
+    "z": 3.52
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mine-shack-fce075",
+   "thumbnail": "https://polyfork.dev/files/mine-shack-fce075/renders/hero.png",
+   "credit": "Mine Shack by Polyfork (https://polyfork.dev/asset/mine-shack-fce075), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mine-shack-fce075.glb",
+   "bytes": 204004,
+   "usedFor": [
+    "Dominion building: mining_camp (Tribal+)"
+   ]
+  },
+  {
+   "id": "miner-lantern-c13511",
+   "title": "Miner Lantern",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 780,
+   "size_m": {
+    "x": 0.18,
+    "y": 0.35,
+    "z": 0.15
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/miner-lantern-c13511",
+   "thumbnail": "https://polyfork.dev/files/miner-lantern-c13511/renders/hero.png",
+   "credit": "Miner Lantern by Polyfork (https://polyfork.dev/asset/miner-lantern-c13511), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/miner-lantern-c13511.glb",
+   "bytes": 93176,
+   "usedFor": [
+    "Dominion building: mining_camp (Tribal+)"
+   ]
+  },
+  {
+   "id": "mining-pickaxe-90bdf6",
+   "title": "Mining Pickaxe",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 710,
+   "size_m": {
+    "x": 0.68,
+    "y": 0.14,
+    "z": 0.9
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mining-pickaxe-90bdf6",
+   "thumbnail": "https://polyfork.dev/files/mining-pickaxe-90bdf6/renders/hero.png",
+   "credit": "Mining Pickaxe by Polyfork (https://polyfork.dev/asset/mining-pickaxe-90bdf6), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mining-pickaxe-90bdf6.glb",
+   "bytes": 82004,
+   "usedFor": [
+    "Dominion held gear: pickaxe"
+   ]
+  },
+  {
+   "id": "mole-lighthouse-c690b4",
+   "title": "Mole Lighthouse",
+   "class": "building",
+   "kit": "mediterranean-island-village-4ac936",
+   "triangles": 1742,
+   "size_m": {
+    "x": 4,
+    "y": 5,
+    "z": 4
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mole-lighthouse-c690b4",
+   "thumbnail": "https://polyfork.dev/files/mole-lighthouse-c690b4/renders/hero.png",
+   "credit": "Mole Lighthouse by Polyfork (https://polyfork.dev/asset/mole-lighthouse-c690b4), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mole-lighthouse-c690b4.glb",
+   "bytes": 203184,
+   "usedFor": [
+    "Dominion building: dock (Imperial+)"
+   ]
+  },
+  {
+   "id": "monk-s-quarterstaff-cbdadd",
+   "title": "Monk's Quarterstaff",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 496,
+   "size_m": {
+    "x": 0.08,
+    "y": 1.8,
+    "z": 0.08
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/monk-s-quarterstaff-cbdadd",
+   "thumbnail": "https://polyfork.dev/files/monk-s-quarterstaff-cbdadd/renders/hero.png",
+   "credit": "Monk's Quarterstaff by Polyfork (https://polyfork.dev/asset/monk-s-quarterstaff-cbdadd), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/monk-s-quarterstaff-cbdadd.glb",
+   "bytes": 57896,
+   "usedFor": [
+    "Dominion held gear: pike",
+    "Dominion held gear: staff"
+   ]
+  },
+  {
+   "id": "mountain-hare-base",
+   "title": "Mountain hare",
+   "class": "animal",
+   "kit": null,
+   "triangles": 2975,
+   "size_m": {
+    "x": 0.21,
+    "y": 0.53,
+    "z": 0.42
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mountain-hare-base",
+   "thumbnail": "https://polyfork.dev/files/mountain-hare-base/renders/hero.png",
+   "credit": "Mountain hare by Polyfork (https://polyfork.dev/asset/mountain-hare-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mountain-hare-base.glb",
+   "bytes": 1389984,
+   "usedFor": [
+    "Dominion scenery: wildlife"
+   ]
+  },
+  {
+   "id": "mounted-bed-crossbow-edb36f",
+   "title": "Mounted Bed Crossbow",
+   "class": "vehicle",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 3350,
+   "size_m": {
+    "x": 3.56,
+    "y": 2.05,
+    "z": 5.3
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mounted-bed-crossbow-edb36f",
+   "thumbnail": "https://polyfork.dev/files/mounted-bed-crossbow-edb36f/renders/hero.png",
+   "credit": "Mounted Bed Crossbow by Polyfork (https://polyfork.dev/asset/mounted-bed-crossbow-edb36f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mounted-bed-crossbow-edb36f.glb",
+   "bytes": 383576,
+   "usedFor": [
+    "Dominion unit: mangonel"
+   ]
+  },
+  {
+   "id": "mulberry-tree-032f4e",
+   "title": "Mulberry Tree",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 1219,
+   "size_m": {
+    "x": 3.89,
+    "y": 5.09,
+    "z": 3.57
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mulberry-tree-032f4e",
+   "thumbnail": "https://polyfork.dev/files/mulberry-tree-032f4e/renders/hero.png",
+   "credit": "Mulberry Tree by Polyfork (https://polyfork.dev/asset/mulberry-tree-032f4e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mulberry-tree-032f4e.glb",
+   "bytes": 146612,
+   "usedFor": [
+    "Dominion building: plantation",
+    "Dominion luxury good: silk",
+    "Dominion tree"
+   ]
+  },
+  {
+   "id": "mushroom-cluster-f2e3ba",
+   "title": "Mushroom Cluster",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 531,
+   "size_m": {
+    "x": 0.27,
+    "y": 0.23,
+    "z": 0.26
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/mushroom-cluster-f2e3ba",
+   "thumbnail": "https://polyfork.dev/files/mushroom-cluster-f2e3ba/renders/hero.png",
+   "credit": "Mushroom Cluster by Polyfork (https://polyfork.dev/asset/mushroom-cluster-f2e3ba), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/mushroom-cluster-f2e3ba.glb",
+   "bytes": 63808,
+   "usedFor": [
+    "Dominion scenery: grass"
+   ]
+  },
+  {
+   "id": "oak-tree-50ee7c",
+   "title": "Oak Tree",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 686,
+   "size_m": {
+    "x": 5.14,
+    "y": 6.17,
+    "z": 4.22
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/oak-tree-50ee7c",
+   "thumbnail": "https://polyfork.dev/files/oak-tree-50ee7c/renders/hero.png",
+   "credit": "Oak Tree by Polyfork (https://polyfork.dev/asset/oak-tree-50ee7c), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/oak-tree-50ee7c.glb",
+   "bytes": 79932,
+   "usedFor": [
+    "Dominion tree"
+   ]
+  },
+  {
+   "id": "olive-tree-3cb4a4",
+   "title": "Olive Tree",
+   "class": "prop",
+   "kit": "mediterranean-island-village-4ac936",
+   "triangles": 884,
+   "size_m": {
+    "x": 5.49,
+    "y": 3.93,
+    "z": 3.43
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/olive-tree-3cb4a4",
+   "thumbnail": "https://polyfork.dev/files/olive-tree-3cb4a4/renders/hero.png",
+   "credit": "Olive Tree by Polyfork (https://polyfork.dev/asset/olive-tree-3cb4a4), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/olive-tree-3cb4a4.glb",
+   "bytes": 136924,
+   "usedFor": [
+    "Dominion building: plantation",
+    "Dominion luxury good: wine"
+   ]
+  },
+  {
+   "id": "open-stable-dbf2d5",
+   "title": "Open Stable",
+   "class": "building",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 1112,
+   "size_m": {
+    "x": 4,
+    "y": 2.5,
+    "z": 3
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/open-stable-dbf2d5",
+   "thumbnail": "https://polyfork.dev/files/open-stable-dbf2d5/renders/hero.png",
+   "credit": "Open Stable by Polyfork (https://polyfork.dev/asset/open-stable-dbf2d5), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/open-stable-dbf2d5.glb",
+   "bytes": 127744,
+   "usedFor": [
+    "Dominion building: stable (Tribal+)"
+   ]
+  },
+  {
+   "id": "open-woodshed-050a0a",
+   "title": "Open Woodshed",
+   "class": "building",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 1250,
+   "size_m": {
+    "x": 4,
+    "y": 2.74,
+    "z": 2
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/open-woodshed-050a0a",
+   "thumbnail": "https://polyfork.dev/files/open-woodshed-050a0a/renders/hero.png",
+   "credit": "Open Woodshed by Polyfork (https://polyfork.dev/asset/open-woodshed-050a0a), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/open-woodshed-050a0a.glb",
+   "bytes": 141520,
+   "usedFor": [
+    "Dominion building: lumber_camp (Kingdom+)",
+    "Dominion building: siege_workshop"
+   ]
+  },
+  {
+   "id": "ore-sack-996ddf",
+   "title": "Ore Sack",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 725,
+   "size_m": {
+    "x": 0.65,
+    "y": 0.81,
+    "z": 0.74
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/ore-sack-996ddf",
+   "thumbnail": "https://polyfork.dev/files/ore-sack-996ddf/renders/hero.png",
+   "credit": "Ore Sack by Polyfork (https://polyfork.dev/asset/ore-sack-996ddf), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/ore-sack-996ddf.glb",
+   "bytes": 84676,
+   "usedFor": [
+    "Dominion building: mining_camp (Imperial+)",
+    "Dominion building: mining_camp (Tribal+)"
+   ]
+  },
+  {
+   "id": "palm-sapling-ef7ae4",
+   "title": "Palm Sapling",
+   "class": "prop",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 599,
+   "size_m": {
+    "x": 1.57,
+    "y": 1.78,
+    "z": 1.62
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/palm-sapling-ef7ae4",
+   "thumbnail": "https://polyfork.dev/files/palm-sapling-ef7ae4/renders/hero.png",
+   "credit": "Palm Sapling by Polyfork (https://polyfork.dev/asset/palm-sapling-ef7ae4), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/palm-sapling-ef7ae4.glb",
+   "bytes": 70040,
+   "usedFor": [
+    "Dominion tree"
+   ]
+  },
+  {
+   "id": "palm-tree-a307da",
+   "title": "Palm Tree",
+   "class": "prop",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 645,
+   "size_m": {
+    "x": 4.29,
+    "y": 5.97,
+    "z": 4.07
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/palm-tree-a307da",
+   "thumbnail": "https://polyfork.dev/files/palm-tree-a307da/renders/hero.png",
+   "credit": "Palm Tree by Polyfork (https://polyfork.dev/asset/palm-tree-a307da), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/palm-tree-a307da.glb",
+   "bytes": 75992,
+   "usedFor": [
+    "Dominion tree"
+   ]
+  },
+  {
+   "id": "parish-church-543cf8",
+   "title": "Parish Church",
+   "class": "building",
+   "kit": "dia-de-muertos-f2f8f8",
+   "triangles": 1973,
+   "size_m": {
+    "x": 10,
+    "y": 16,
+    "z": 18
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/parish-church-543cf8",
+   "thumbnail": "https://polyfork.dev/files/parish-church-543cf8/renders/hero.png",
+   "credit": "Parish Church by Polyfork (https://polyfork.dev/asset/parish-church-543cf8), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/parish-church-543cf8.glb",
+   "bytes": 279144,
+   "usedFor": [
+    "Dominion building: cathedral"
+   ]
+  },
+  {
+   "id": "peripteral-temple-5f6c81",
+   "title": "Peripteral Temple",
+   "class": "building",
+   "kit": "myths-of-olympus-d03622",
+   "triangles": 3022,
+   "size_m": {
+    "x": 12,
+    "y": 12.84,
+    "z": 24
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/peripteral-temple-5f6c81",
+   "thumbnail": "https://polyfork.dev/files/peripteral-temple-5f6c81/renders/hero.png",
+   "credit": "Peripteral Temple by Polyfork (https://polyfork.dev/asset/peripteral-temple-5f6c81), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/peripteral-temple-5f6c81.glb",
+   "bytes": 347444,
+   "usedFor": [
+    "Dominion building: wonder"
+   ]
+  },
+  {
+   "id": "pier-deck-section-7047d7",
+   "title": "Pier Deck Section",
+   "class": "building",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 836,
+   "size_m": {
+    "x": 4,
+    "y": 1.56,
+    "z": 3
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/pier-deck-section-7047d7",
+   "thumbnail": "https://polyfork.dev/files/pier-deck-section-7047d7/renders/hero.png",
+   "credit": "Pier Deck Section by Polyfork (https://polyfork.dev/asset/pier-deck-section-7047d7), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/pier-deck-section-7047d7.glb",
+   "bytes": 96900,
+   "usedFor": [
+    "Dominion building: dock (Imperial+)",
+    "Dominion building: dock (Tribal+)"
+   ]
+  },
+  {
+   "id": "pirate-captain-91f545",
+   "title": "Pirate Captain",
+   "class": "character",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 4205,
+   "size_m": {
+    "x": 1.67,
+    "y": 2.05,
+    "z": 0.45
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/pirate-captain-91f545",
+   "thumbnail": "https://polyfork.dev/files/pirate-captain-91f545/renders/hero.png",
+   "credit": "Pirate Captain by Polyfork (https://polyfork.dev/asset/pirate-captain-91f545), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/pirate-captain-91f545.glb",
+   "bytes": 908544,
+   "usedFor": [
+    "Dominion unit: musketeer"
+   ]
+  },
+  {
+   "id": "pirate-galleon-2e9aea",
+   "title": "Pirate Galleon",
+   "class": "vehicle",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 4461,
+   "size_m": {
+    "x": 7,
+    "y": 15.8,
+    "z": 26.48
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/pirate-galleon-2e9aea",
+   "thumbnail": "https://polyfork.dev/files/pirate-galleon-2e9aea/renders/hero.png",
+   "credit": "Pirate Galleon by Polyfork (https://polyfork.dev/asset/pirate-galleon-2e9aea), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/pirate-galleon-2e9aea.glb",
+   "bytes": 508928,
+   "usedFor": [
+    "Dominion unit: dromon"
+   ]
+  },
+  {
+   "id": "pirate-sloop-d8ead0",
+   "title": "Pirate Sloop",
+   "class": "vehicle",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 4773,
+   "size_m": {
+    "x": 3.21,
+    "y": 7.77,
+    "z": 9.72
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/pirate-sloop-d8ead0",
+   "thumbnail": "https://polyfork.dev/files/pirate-sloop-d8ead0/renders/hero.png",
+   "credit": "Pirate Sloop by Polyfork (https://polyfork.dev/asset/pirate-sloop-d8ead0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/pirate-sloop-d8ead0.glb",
+   "bytes": 545468,
+   "usedFor": [
+    "Dominion unit: trade_cog"
+   ]
+  },
+  {
+   "id": "pirate-sloop-hull-89cd04",
+   "title": "Pirate Sloop Hull",
+   "class": "vehicle",
+   "kit": "pirate-cove-2ebea4",
+   "triangles": 4347,
+   "size_m": {
+    "x": 3.71,
+    "y": 4.92,
+    "z": 9.37
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/pirate-sloop-hull-89cd04",
+   "thumbnail": "https://polyfork.dev/files/pirate-sloop-hull-89cd04/renders/hero.png",
+   "credit": "Pirate Sloop Hull by Polyfork (https://polyfork.dev/asset/pirate-sloop-hull-89cd04), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/pirate-sloop-hull-89cd04.glb",
+   "bytes": 497876,
+   "usedFor": [
+    "Dominion unit: fire_ship"
+   ]
+  },
+  {
+   "id": "pitch-torch-79d752",
+   "title": "Pitch Torch",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 679,
+   "size_m": {
+    "x": 0.15,
+    "y": 0.68,
+    "z": 0.18
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/pitch-torch-79d752",
+   "thumbnail": "https://polyfork.dev/files/pitch-torch-79d752/renders/hero.png",
+   "credit": "Pitch Torch by Polyfork (https://polyfork.dev/asset/pitch-torch-79d752), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/pitch-torch-79d752.glb",
+   "bytes": 88396,
+   "usedFor": [
+    "Dominion held gear: torch"
+   ]
+  },
+  {
+   "id": "polearm-d46232",
+   "title": "Polearm",
+   "class": "prop",
+   "kit": "primal-future-armory-kit-d7c368",
+   "triangles": 582,
+   "size_m": {
+    "x": 0.52,
+    "y": 2,
+    "z": 0.11
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/polearm-d46232",
+   "thumbnail": "https://polyfork.dev/files/polearm-d46232/renders/hero.png",
+   "credit": "Polearm by Polyfork (https://polyfork.dev/asset/polearm-d46232), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/polearm-d46232.glb",
+   "bytes": 68408,
+   "usedFor": [
+    "Dominion held gear: polearm"
+   ]
+  },
+  {
+   "id": "prickly-pear-cactus-57e065",
+   "title": "Prickly Pear Cactus",
+   "class": "prop",
+   "kit": "mediterranean-island-village-4ac936",
+   "triangles": 920,
+   "size_m": {
+    "x": 2.37,
+    "y": 2.02,
+    "z": 0.57
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/prickly-pear-cactus-57e065",
+   "thumbnail": "https://polyfork.dev/files/prickly-pear-cactus-57e065/renders/hero.png",
+   "credit": "Prickly Pear Cactus by Polyfork (https://polyfork.dev/asset/prickly-pear-cactus-57e065), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/prickly-pear-cactus-57e065.glb",
+   "bytes": 106308,
+   "usedFor": [
+    "Dominion luxury good: spice"
+   ]
+  },
+  {
+   "id": "quench-barrel-0c78fd",
+   "title": "Quench Barrel",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 576,
+   "size_m": {
+    "x": 1.08,
+    "y": 0.7,
+    "z": 1.08
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/quench-barrel-0c78fd",
+   "thumbnail": "https://polyfork.dev/files/quench-barrel-0c78fd/renders/hero.png",
+   "credit": "Quench Barrel by Polyfork (https://polyfork.dev/asset/quench-barrel-0c78fd), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/quench-barrel-0c78fd.glb",
+   "bytes": 68052,
+   "usedFor": [
+    "Dominion building: blacksmith (Tribal+)"
+   ]
+  },
+  {
+   "id": "recurve-hunting-bow-2903c8",
+   "title": "Recurve Hunting Bow",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 562,
+   "size_m": {
+    "x": 0.25,
+    "y": 1.45,
+    "z": 0.07
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/recurve-hunting-bow-2903c8",
+   "thumbnail": "https://polyfork.dev/files/recurve-hunting-bow-2903c8/renders/hero.png",
+   "credit": "Recurve Hunting Bow by Polyfork (https://polyfork.dev/asset/recurve-hunting-bow-2903c8), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/recurve-hunting-bow-2903c8.glb",
+   "bytes": 65412,
+   "usedFor": [
+    "Dominion held gear: bow"
+   ]
+  },
+  {
+   "id": "red-barn-d41683",
+   "title": "Red Barn",
+   "class": "building",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 652,
+   "size_m": {
+    "x": 6,
+    "y": 7.26,
+    "z": 7
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/red-barn-d41683",
+   "thumbnail": "https://polyfork.dev/files/red-barn-d41683/renders/hero.png",
+   "credit": "Red Barn by Polyfork (https://polyfork.dev/asset/red-barn-d41683), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/red-barn-d41683.glb",
+   "bytes": 77168,
+   "usedFor": [
+    "Dominion building: stable (Renaissance+)"
+   ]
+  },
+  {
+   "id": "red-fox-5c3bc0",
+   "title": "Red Fox",
+   "class": "animal",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 2280,
+   "size_m": {
+    "x": 0.38,
+    "y": 0.95,
+    "z": 1.47
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/red-fox-5c3bc0",
+   "thumbnail": "https://polyfork.dev/files/red-fox-5c3bc0/renders/hero.png",
+   "credit": "Red Fox by Polyfork (https://polyfork.dev/asset/red-fox-5c3bc0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/red-fox-5c3bc0.glb",
+   "bytes": 1434116,
+   "usedFor": [
+    "Dominion scenery: wildlife"
+   ]
+  },
+  {
+   "id": "reef-fish-base",
+   "title": "Reef fish",
+   "class": "animal",
+   "kit": null,
+   "triangles": 2996,
+   "size_m": {
+    "x": 0.3,
+    "y": 0.67,
+    "z": 0.79
+   },
+   "clips": [
+    "Idle",
+    "Swim",
+    "Swim fast"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/reef-fish-base",
+   "thumbnail": "https://polyfork.dev/files/reef-fish-base/renders/hero.png",
+   "credit": "Reef fish by Polyfork (https://polyfork.dev/asset/reef-fish-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/reef-fish-base.glb",
+   "bytes": 1008556,
+   "usedFor": [
+    "Dominion resource: fish"
+   ]
+  },
+  {
+   "id": "righthand-item-6c7ff0",
+   "title": "Bolt-Action Service Rifle",
+   "class": "ultra",
+   "kit": null,
+   "triangles": 280,
+   "size_m": {
+    "x": 1.01,
+    "y": 0.12,
+    "z": 0.1
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/righthand-item-6c7ff0",
+   "thumbnail": "https://polyfork.dev/files/righthand-item-6c7ff0/renders/hero.png",
+   "credit": "Bolt-Action Service Rifle by Polyfork (https://polyfork.dev/asset/righthand-item-6c7ff0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/righthand-item-6c7ff0.glb",
+   "bytes": 33608,
+   "usedFor": [
+    "Dominion held gear: musket"
+   ]
+  },
+  {
+   "id": "river-reed-cluster-cba87e",
+   "title": "River Reed Cluster",
+   "class": "prop",
+   "kit": "prehistoric-valley-8638dc",
+   "triangles": 900,
+   "size_m": {
+    "x": 1.5,
+    "y": 1.93,
+    "z": 1
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/river-reed-cluster-cba87e",
+   "thumbnail": "https://polyfork.dev/files/river-reed-cluster-cba87e/renders/hero.png",
+   "credit": "River Reed Cluster by Polyfork (https://polyfork.dev/asset/river-reed-cluster-cba87e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/river-reed-cluster-cba87e.glb",
+   "bytes": 163172,
+   "usedFor": [
+    "Dominion scenery: shore"
+   ]
+  },
+  {
+   "id": "rock-outcrop-158ac3",
+   "title": "Rock Outcrop",
+   "class": "prop",
+   "kit": "alpine-and-snow-092f66",
+   "triangles": 756,
+   "size_m": {
+    "x": 2.5,
+    "y": 2.05,
+    "z": 2.5
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/rock-outcrop-158ac3",
+   "thumbnail": "https://polyfork.dev/files/rock-outcrop-158ac3/renders/hero.png",
+   "credit": "Rock Outcrop by Polyfork (https://polyfork.dev/asset/rock-outcrop-158ac3), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/rock-outcrop-158ac3.glb",
+   "bytes": 119476,
+   "usedFor": [
+    "Dominion luxury good: salt",
+    "Dominion resource: stone",
+    "Dominion scenery: mountain",
+    "Dominion scenery: snow"
+   ]
+  },
+  {
+   "id": "rock-spire-13819c",
+   "title": "Rock Spire",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 378,
+   "size_m": {
+    "x": 1.29,
+    "y": 3.5,
+    "z": 1.46
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/rock-spire-13819c",
+   "thumbnail": "https://polyfork.dev/files/rock-spire-13819c/renders/hero.png",
+   "credit": "Rock Spire by Polyfork (https://polyfork.dev/asset/rock-spire-13819c), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/rock-spire-13819c.glb",
+   "bytes": 44824,
+   "usedFor": [
+    "Dominion scenery: mountain"
+   ]
+  },
+  {
+   "id": "round-tholos-c5c20e",
+   "title": "Round Tholos",
+   "class": "building",
+   "kit": "myths-of-olympus-d03622",
+   "triangles": 3374,
+   "size_m": {
+    "x": 8,
+    "y": 8.1,
+    "z": 8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/round-tholos-c5c20e",
+   "thumbnail": "https://polyfork.dev/files/round-tholos-c5c20e/renders/hero.png",
+   "credit": "Round Tholos by Polyfork (https://polyfork.dev/asset/round-tholos-c5c20e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/round-tholos-c5c20e.glb",
+   "bytes": 387428,
+   "usedFor": [
+    "Dominion building: university (Renaissance+)",
+    "Dominion building: university (Tribal+)"
+   ]
+  },
+  {
+   "id": "round-wooden-shield-b81fe3",
+   "title": "Round Wooden Shield",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 826,
+   "size_m": {
+    "x": 0.79,
+    "y": 0.79,
+    "z": 0.18
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/round-wooden-shield-b81fe3",
+   "thumbnail": "https://polyfork.dev/files/round-wooden-shield-b81fe3/renders/hero.png",
+   "credit": "Round Wooden Shield by Polyfork (https://polyfork.dev/asset/round-wooden-shield-b81fe3), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/round-wooden-shield-b81fe3.glb",
+   "bytes": 95944,
+   "usedFor": [
+    "Dominion held gear: roundShield"
+   ]
+  },
+  {
+   "id": "ruined-nave-wall-43d9a0",
+   "title": "Ruined Nave Wall",
+   "class": "building",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 1566,
+   "size_m": {
+    "x": 3.1,
+    "y": 4.8,
+    "z": 2.16
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/ruined-nave-wall-43d9a0",
+   "thumbnail": "https://polyfork.dev/files/ruined-nave-wall-43d9a0/renders/hero.png",
+   "credit": "Ruined Nave Wall by Polyfork (https://polyfork.dev/asset/ruined-nave-wall-43d9a0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/ruined-nave-wall-43d9a0.glb",
+   "bytes": 179860,
+   "usedFor": [
+    "Dominion ruins and rubble"
+   ]
+  },
+  {
+   "id": "saddled-horse-da86d3",
+   "title": "Saddled Horse",
+   "class": "animal",
+   "kit": "frontier-town-a0085b",
+   "triangles": 2998,
+   "size_m": {
+    "x": 0.64,
+    "y": 1.95,
+    "z": 2.59
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/saddled-horse-da86d3",
+   "thumbnail": "https://polyfork.dev/files/saddled-horse-da86d3/renders/hero.png",
+   "credit": "Saddled Horse by Polyfork (https://polyfork.dev/asset/saddled-horse-da86d3), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/saddled-horse-da86d3.glb",
+   "bytes": 1488364,
+   "usedFor": [
+    "Dominion building: stable (Renaissance+)",
+    "Dominion building: stable (Tribal+)",
+    "Dominion unit: horse_archer (mount)",
+    "Dominion unit: scout (mount)"
+   ]
+  },
+  {
+   "id": "saguaro-cactus-6b27eb",
+   "title": "Saguaro Cactus",
+   "class": "prop",
+   "kit": "frontier-town-a0085b",
+   "triangles": 525,
+   "size_m": {
+    "x": 1.15,
+    "y": 4,
+    "z": 1.09
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/saguaro-cactus-6b27eb",
+   "thumbnail": "https://polyfork.dev/files/saguaro-cactus-6b27eb/renders/hero.png",
+   "credit": "Saguaro Cactus by Polyfork (https://polyfork.dev/asset/saguaro-cactus-6b27eb), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/saguaro-cactus-6b27eb.glb",
+   "bytes": 61592,
+   "usedFor": [
+    "Dominion scenery: dry"
+   ]
+  },
+  {
+   "id": "scaffold-material-stack-836dd2",
+   "title": "Scaffold Material Stack",
+   "class": "prop",
+   "kit": "construction-site-9e40b0",
+   "triangles": 782,
+   "size_m": {
+    "x": 4,
+    "y": 0.59,
+    "z": 1.5
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/scaffold-material-stack-836dd2",
+   "thumbnail": "https://polyfork.dev/files/scaffold-material-stack-836dd2/renders/hero.png",
+   "credit": "Scaffold Material Stack by Polyfork (https://polyfork.dev/asset/scaffold-material-stack-836dd2), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/scaffold-material-stack-836dd2.glb",
+   "bytes": 94412,
+   "usedFor": [
+    "Dominion construction site"
+   ]
+  },
+  {
+   "id": "scarecrow-334079",
+   "title": "Scarecrow",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 697,
+   "size_m": {
+    "x": 1.36,
+    "y": 1.9,
+    "z": 0.58
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/scarecrow-334079",
+   "thumbnail": "https://polyfork.dev/files/scarecrow-334079/renders/hero.png",
+   "credit": "Scarecrow by Polyfork (https://polyfork.dev/asset/scarecrow-334079), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/scarecrow-334079.glb",
+   "bytes": 81136,
+   "usedFor": [
+    "Dominion building: farm"
+   ]
+  },
+  {
+   "id": "scroll-rack-f465dd",
+   "title": "Scroll Rack",
+   "class": "prop",
+   "kit": "dungeon-crypt-c27d93",
+   "triangles": 774,
+   "size_m": {
+    "x": 1.5,
+    "y": 1.8,
+    "z": 0.5
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/scroll-rack-f465dd",
+   "thumbnail": "https://polyfork.dev/files/scroll-rack-f465dd/renders/hero.png",
+   "credit": "Scroll Rack by Polyfork (https://polyfork.dev/asset/scroll-rack-f465dd), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/scroll-rack-f465dd.glb",
+   "bytes": 90768,
+   "usedFor": [
+    "Dominion building: printing_press"
+   ]
+  },
+  {
+   "id": "sheep-7b0187",
+   "title": "Sheep",
+   "class": "animal",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 2460,
+   "size_m": {
+    "x": 0.64,
+    "y": 1,
+    "z": 1.49
+   },
+   "clips": [
+    "Walk",
+    "Idle",
+    "Run"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/sheep-7b0187",
+   "thumbnail": "https://polyfork.dev/files/sheep-7b0187/renders/hero.png",
+   "credit": "Sheep by Polyfork (https://polyfork.dev/asset/sheep-7b0187), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/sheep-7b0187.glb",
+   "bytes": 1545240,
+   "usedFor": [
+    "Dominion resource: food"
+   ]
+  },
+  {
+   "id": "signal-beacon-tower-9c0d1a",
+   "title": "Signal Beacon Tower",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 2584,
+   "size_m": {
+    "x": 4,
+    "y": 9.25,
+    "z": 4
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/signal-beacon-tower-9c0d1a",
+   "thumbnail": "https://polyfork.dev/files/signal-beacon-tower-9c0d1a/renders/hero.png",
+   "credit": "Signal Beacon Tower by Polyfork (https://polyfork.dev/asset/signal-beacon-tower-9c0d1a), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/signal-beacon-tower-9c0d1a.glb",
+   "bytes": 298472,
+   "usedFor": [
+    "Dominion building: watch_tower (Imperial+)"
+   ]
+  },
+  {
+   "id": "silkworm-tray-rack-bf6067",
+   "title": "Silkworm Tray Rack",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 1690,
+   "size_m": {
+    "x": 1.3,
+    "y": 2.11,
+    "z": 0.86
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/silkworm-tray-rack-bf6067",
+   "thumbnail": "https://polyfork.dev/files/silkworm-tray-rack-bf6067/renders/hero.png",
+   "credit": "Silkworm Tray Rack by Polyfork (https://polyfork.dev/asset/silkworm-tray-rack-bf6067), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/silkworm-tray-rack-bf6067.glb",
+   "bytes": 191476,
+   "usedFor": [
+    "Dominion building: plantation",
+    "Dominion luxury good: silk"
+   ]
+  },
+  {
+   "id": "slim-knight-base",
+   "title": "Silver-Crested Order Knight",
+   "class": "animal",
+   "kit": null,
+   "triangles": 4944,
+   "size_m": {
+    "x": 1.94,
+    "y": 2.09,
+    "z": 0.41
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/slim-knight-base",
+   "thumbnail": "https://polyfork.dev/files/slim-knight-base/renders/hero.png",
+   "credit": "Silver-Crested Order Knight by Polyfork (https://polyfork.dev/asset/slim-knight-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/slim-knight-base.glb",
+   "bytes": 2103264,
+   "usedFor": [
+    "Dominion unit: halberdier",
+    "Dominion unit: paladin"
+   ]
+  },
+  {
+   "id": "small-rock-d43710",
+   "title": "Small Rock",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 80,
+   "size_m": {
+    "x": 0.52,
+    "y": 0.36,
+    "z": 0.46
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/small-rock-d43710",
+   "thumbnail": "https://polyfork.dev/files/small-rock-d43710/renders/hero.png",
+   "credit": "Small Rock by Polyfork (https://polyfork.dev/asset/small-rock-d43710), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/small-rock-d43710.glb",
+   "bytes": 10844,
+   "usedFor": [
+    "Dominion scenery: hill"
+   ]
+  },
+  {
+   "id": "small-rock-db33a7",
+   "title": "Small Rock",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 202,
+   "size_m": {
+    "x": 0.35,
+    "y": 0.22,
+    "z": 0.26
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/small-rock-db33a7",
+   "thumbnail": "https://polyfork.dev/files/small-rock-db33a7/renders/hero.png",
+   "credit": "Small Rock by Polyfork (https://polyfork.dev/asset/small-rock-db33a7), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/small-rock-db33a7.glb",
+   "bytes": 24756,
+   "usedFor": [
+    "Dominion carried load: stone",
+    "Dominion scenery: dry"
+   ]
+  },
+  {
+   "id": "smelting-furnace-3209f1",
+   "title": "Smelting Furnace",
+   "class": "building",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 1870,
+   "size_m": {
+    "x": 1.8,
+    "y": 2.6,
+    "z": 1.8
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/smelting-furnace-3209f1",
+   "thumbnail": "https://polyfork.dev/files/smelting-furnace-3209f1/renders/hero.png",
+   "credit": "Smelting Furnace by Polyfork (https://polyfork.dev/asset/smelting-furnace-3209f1), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/smelting-furnace-3209f1.glb",
+   "bytes": 257728,
+   "usedFor": [
+    "Dominion building: blacksmith (Kingdom+)",
+    "Dominion building: blacksmith (Renaissance+)",
+    "Dominion building: foundry"
+   ]
+  },
+  {
+   "id": "soldiers-tent-4bd5b9",
+   "title": "Soldiers' Tent",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 2400,
+   "size_m": {
+    "x": 4,
+    "y": 2.41,
+    "z": 4
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/soldiers-tent-4bd5b9",
+   "thumbnail": "https://polyfork.dev/files/soldiers-tent-4bd5b9/renders/hero.png",
+   "credit": "Soldiers' Tent by Polyfork (https://polyfork.dev/asset/soldiers-tent-4bd5b9), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/soldiers-tent-4bd5b9.glb",
+   "bytes": 287044,
+   "usedFor": [
+    "Dominion building: barracks (Kingdom+)"
+   ]
+  },
+  {
+   "id": "spear-e9824e",
+   "title": "Spear",
+   "class": "prop",
+   "kit": "dungeon-crypt-c27d93",
+   "triangles": 436,
+   "size_m": {
+    "x": 0.4,
+    "y": 2.1,
+    "z": 0.15
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/spear-e9824e",
+   "thumbnail": "https://polyfork.dev/files/spear-e9824e/renders/hero.png",
+   "credit": "Spear by Polyfork (https://polyfork.dev/asset/spear-e9824e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/spear-e9824e.glb",
+   "bytes": 51088,
+   "usedFor": [
+    "Dominion held gear: spear"
+   ]
+  },
+  {
+   "id": "spear-soldier-base",
+   "title": "Spear soldier",
+   "class": "animal",
+   "kit": null,
+   "triangles": 4962,
+   "size_m": {
+    "x": 1.91,
+    "y": 1.71,
+    "z": 1.75
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/spear-soldier-base",
+   "thumbnail": "https://polyfork.dev/files/spear-soldier-base/renders/hero.png",
+   "credit": "Spear soldier by Polyfork (https://polyfork.dev/asset/spear-soldier-base), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/spear-soldier-base.glb",
+   "bytes": 1461876,
+   "usedFor": [
+    "Dominion unit: pikeman"
+   ]
+  },
+  {
+   "id": "stake-palisade-run-548617",
+   "title": "Stake Palisade Run",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 794,
+   "size_m": {
+    "x": 4,
+    "y": 2.54,
+    "z": 2.95
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/stake-palisade-run-548617",
+   "thumbnail": "https://polyfork.dev/files/stake-palisade-run-548617/renders/hero.png",
+   "credit": "Stake Palisade Run by Polyfork (https://polyfork.dev/asset/stake-palisade-run-548617), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/stake-palisade-run-548617.glb",
+   "bytes": 91840,
+   "usedFor": [
+    "Dominion building: spike_pit",
+    "Dominion building: stakes"
+   ]
+  },
+  {
+   "id": "stilted-granary-3e7d7d",
+   "title": "Stilted Granary",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1424,
+   "size_m": {
+    "x": 2,
+    "y": 2.71,
+    "z": 1.99
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/stilted-granary-3e7d7d",
+   "thumbnail": "https://polyfork.dev/files/stilted-granary-3e7d7d/renders/hero.png",
+   "credit": "Stilted Granary by Polyfork (https://polyfork.dev/asset/stilted-granary-3e7d7d), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/stilted-granary-3e7d7d.glb",
+   "bytes": 165140,
+   "usedFor": [
+    "Dominion building: mill (Tribal+)"
+   ]
+  },
+  {
+   "id": "stone-chapel-03e774",
+   "title": "Stone Chapel",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1949,
+   "size_m": {
+    "x": 4.47,
+    "y": 8.15,
+    "z": 6.41
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/stone-chapel-03e774",
+   "thumbnail": "https://polyfork.dev/files/stone-chapel-03e774/renders/hero.png",
+   "credit": "Stone Chapel by Polyfork (https://polyfork.dev/asset/stone-chapel-03e774), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/stone-chapel-03e774.glb",
+   "bytes": 224580,
+   "usedFor": [
+    "Dominion building: temple (Tribal+)"
+   ]
+  },
+  {
+   "id": "stone-farmhouse-billet-2dbbf2",
+   "title": "Stone Farmhouse Billet",
+   "class": "building",
+   "kit": "world-war-ii-ba2289",
+   "triangles": 1844,
+   "size_m": {
+    "x": 8,
+    "y": 11.69,
+    "z": 8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/stone-farmhouse-billet-2dbbf2",
+   "thumbnail": "https://polyfork.dev/files/stone-farmhouse-billet-2dbbf2/renders/hero.png",
+   "credit": "Stone Farmhouse Billet by Polyfork (https://polyfork.dev/asset/stone-farmhouse-billet-2dbbf2), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/stone-farmhouse-billet-2dbbf2.glb",
+   "bytes": 212548,
+   "usedFor": [
+    "Dominion building: barracks (Renaissance+)",
+    "Dominion building: hospital"
+   ]
+  },
+  {
+   "id": "stone-fire-pit-4136b0",
+   "title": "Stone Fire Pit",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 584,
+   "size_m": {
+    "x": 1.21,
+    "y": 0.42,
+    "z": 1.16
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/stone-fire-pit-4136b0",
+   "thumbnail": "https://polyfork.dev/files/stone-fire-pit-4136b0/renders/hero.png",
+   "credit": "Stone Fire Pit by Polyfork (https://polyfork.dev/asset/stone-fire-pit-4136b0), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/stone-fire-pit-4136b0.glb",
+   "bytes": 68856,
+   "usedFor": [
+    "Dominion building: fire_trench",
+    "Dominion unit: fire_ship"
+   ]
+  },
+  {
+   "id": "stone-headed-maul-27e8cf",
+   "title": "Stone-Headed Maul",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 755,
+   "size_m": {
+    "x": 0.42,
+    "y": 1,
+    "z": 0.24
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/stone-headed-maul-27e8cf",
+   "thumbnail": "https://polyfork.dev/files/stone-headed-maul-27e8cf/renders/hero.png",
+   "credit": "Stone-Headed Maul by Polyfork (https://polyfork.dev/asset/stone-headed-maul-27e8cf), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/stone-headed-maul-27e8cf.glb",
+   "bytes": 87416,
+   "usedFor": [
+    "Dominion held gear: hammer"
+   ]
+  },
+  {
+   "id": "strategy-table-882a29",
+   "title": "Strategy Table",
+   "class": "prop",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 848,
+   "size_m": {
+    "x": 2,
+    "y": 0.76,
+    "z": 1
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/strategy-table-882a29",
+   "thumbnail": "https://polyfork.dev/files/strategy-table-882a29/renders/hero.png",
+   "credit": "Strategy Table by Polyfork (https://polyfork.dev/asset/strategy-table-882a29), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/strategy-table-882a29.glb",
+   "bytes": 102316,
+   "usedFor": [
+    "Dominion building: council_hall (Tribal+)"
+   ]
+  },
+  {
+   "id": "straw-training-dummy-64eeb4",
+   "title": "Straw Training Dummy",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 701,
+   "size_m": {
+    "x": 0.86,
+    "y": 1.78,
+    "z": 0.44
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/straw-training-dummy-64eeb4",
+   "thumbnail": "https://polyfork.dev/files/straw-training-dummy-64eeb4/renders/hero.png",
+   "credit": "Straw Training Dummy by Polyfork (https://polyfork.dev/asset/straw-training-dummy-64eeb4), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/straw-training-dummy-64eeb4.glb",
+   "bytes": 81256,
+   "usedFor": [
+    "Dominion building: barracks (Tribal+)"
+   ]
+  },
+  {
+   "id": "swinging-censer-bfd4ad",
+   "title": "Swinging Censer",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 811,
+   "size_m": {
+    "x": 0.23,
+    "y": 0.75,
+    "z": 0.23
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/swinging-censer-bfd4ad",
+   "thumbnail": "https://polyfork.dev/files/swinging-censer-bfd4ad/renders/hero.png",
+   "credit": "Swinging Censer by Polyfork (https://polyfork.dev/asset/swinging-censer-bfd4ad), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/swinging-censer-bfd4ad.glb",
+   "bytes": 97056,
+   "usedFor": [
+    "Dominion held gear: censer"
+   ]
+  },
+  {
+   "id": "tall-bronze-brazier-3eaba8",
+   "title": "Tall Bronze Brazier",
+   "class": "prop",
+   "kit": "myths-of-olympus-d03622",
+   "triangles": 903,
+   "size_m": {
+    "x": 0.5,
+    "y": 1.8,
+    "z": 0.5
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/tall-bronze-brazier-3eaba8",
+   "thumbnail": "https://polyfork.dev/files/tall-bronze-brazier-3eaba8/renders/hero.png",
+   "credit": "Tall Bronze Brazier by Polyfork (https://polyfork.dev/asset/tall-bronze-brazier-3eaba8), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/tall-bronze-brazier-3eaba8.glb",
+   "bytes": 157088,
+   "usedFor": [
+    "Dominion building: cathedral",
+    "Dominion building: monument",
+    "Dominion building: temple (Imperial+)",
+    "Dominion sacred site"
+   ]
+  },
+  {
+   "id": "tall-pine-tree-ab4108",
+   "title": "Tall Pine Tree",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 350,
+   "size_m": {
+    "x": 3.67,
+    "y": 9,
+    "z": 3.56
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/tall-pine-tree-ab4108",
+   "thumbnail": "https://polyfork.dev/files/tall-pine-tree-ab4108/renders/hero.png",
+   "credit": "Tall Pine Tree by Polyfork (https://polyfork.dev/asset/tall-pine-tree-ab4108), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/tall-pine-tree-ab4108.glb",
+   "bytes": 41632,
+   "usedFor": [
+    "Dominion tree"
+   ]
+  },
+  {
+   "id": "temple-bell-tower-745387",
+   "title": "Temple Bell Tower",
+   "class": "building",
+   "kit": "medieval-japan-cb01ad",
+   "triangles": 1782,
+   "size_m": {
+    "x": 4,
+    "y": 6.8,
+    "z": 4
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/temple-bell-tower-745387",
+   "thumbnail": "https://polyfork.dev/files/temple-bell-tower-745387/renders/hero.png",
+   "credit": "Temple Bell Tower by Polyfork (https://polyfork.dev/asset/temple-bell-tower-745387), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/temple-bell-tower-745387.glb",
+   "bytes": 210556,
+   "usedFor": [
+    "Dominion building: shrine (Imperial+)"
+   ]
+  },
+  {
+   "id": "thatched-cottage-0e63f5",
+   "title": "Thatched Cottage",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1764,
+   "size_m": {
+    "x": 6,
+    "y": 5.06,
+    "z": 3.97
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/thatched-cottage-0e63f5",
+   "thumbnail": "https://polyfork.dev/files/thatched-cottage-0e63f5/renders/hero.png",
+   "credit": "Thatched Cottage by Polyfork (https://polyfork.dev/asset/thatched-cottage-0e63f5), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/thatched-cottage-0e63f5.glb",
+   "bytes": 203276,
+   "usedFor": [
+    "Dominion building: default",
+    "Dominion building: house (Tribal+)"
+   ]
+  },
+  {
+   "id": "tilled-soil-tile-d9152e",
+   "title": "Tilled Soil Tile",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 426,
+   "size_m": {
+    "x": 1,
+    "y": 0.05,
+    "z": 1
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/tilled-soil-tile-d9152e",
+   "thumbnail": "https://polyfork.dev/files/tilled-soil-tile-d9152e/renders/hero.png",
+   "credit": "Tilled Soil Tile by Polyfork (https://polyfork.dev/asset/tilled-soil-tile-d9152e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/tilled-soil-tile-d9152e.glb",
+   "bytes": 50212,
+   "usedFor": [
+    "Dominion building: farm"
+   ]
+  },
+  {
+   "id": "timber-barn-90b3ce",
+   "title": "Timber Barn",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1382,
+   "size_m": {
+    "x": 4,
+    "y": 5.35,
+    "z": 6.91
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/timber-barn-90b3ce",
+   "thumbnail": "https://polyfork.dev/files/timber-barn-90b3ce/renders/hero.png",
+   "credit": "Timber Barn by Polyfork (https://polyfork.dev/asset/timber-barn-90b3ce), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/timber-barn-90b3ce.glb",
+   "bytes": 161292,
+   "usedFor": [
+    "Dominion building: barracks (Kingdom+)"
+   ]
+  },
+  {
+   "id": "timber-shaft-frame-87f96b",
+   "title": "Timber Shaft Frame",
+   "class": "prop",
+   "kit": "loot-lode-kit-63191e",
+   "triangles": 560,
+   "size_m": {
+    "x": 2.4,
+    "y": 2.4,
+    "z": 0.55
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/timber-shaft-frame-87f96b",
+   "thumbnail": "https://polyfork.dev/files/timber-shaft-frame-87f96b/renders/hero.png",
+   "credit": "Timber Shaft Frame by Polyfork (https://polyfork.dev/asset/timber-shaft-frame-87f96b), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/timber-shaft-frame-87f96b.glb",
+   "bytes": 65668,
+   "usedFor": [
+    "Dominion construction site"
+   ]
+  },
+  {
+   "id": "tower-shield-09ff7d",
+   "title": "Tower Shield",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 686,
+   "size_m": {
+    "x": 0.76,
+    "y": 1.4,
+    "z": 0.19
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/tower-shield-09ff7d",
+   "thumbnail": "https://polyfork.dev/files/tower-shield-09ff7d/renders/hero.png",
+   "credit": "Tower Shield by Polyfork (https://polyfork.dev/asset/tower-shield-09ff7d), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/tower-shield-09ff7d.glb",
+   "bytes": 79584,
+   "usedFor": [
+    "Dominion held gear: towerShield"
+   ]
+  },
+  {
+   "id": "traction-trebuchet-1e5d18",
+   "title": "Traction Trebuchet",
+   "class": "vehicle",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 2412,
+   "size_m": {
+    "x": 3.72,
+    "y": 7.27,
+    "z": 7.35
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/traction-trebuchet-1e5d18",
+   "thumbnail": "https://polyfork.dev/files/traction-trebuchet-1e5d18/renders/hero.png",
+   "credit": "Traction Trebuchet by Polyfork (https://polyfork.dev/asset/traction-trebuchet-1e5d18), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/traction-trebuchet-1e5d18.glb",
+   "bytes": 291948,
+   "usedFor": [
+    "Dominion building: siege_workshop",
+    "Dominion unit: trebuchet"
+   ]
+  },
+  {
+   "id": "tradesman-1707b9",
+   "title": "Tradesman",
+   "class": "character",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 3919,
+   "size_m": {
+    "x": 1.67,
+    "y": 1.75,
+    "z": 0.5
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/tradesman-1707b9",
+   "thumbnail": "https://polyfork.dev/files/tradesman-1707b9/renders/hero.png",
+   "credit": "Tradesman by Polyfork (https://polyfork.dev/asset/tradesman-1707b9), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/tradesman-1707b9.glb",
+   "bytes": 853508,
+   "usedFor": [
+    "Dominion unit: villager (job variant)"
+   ]
+  },
+  {
+   "id": "tree-stump-8c0513",
+   "title": "Tree Stump",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 524,
+   "size_m": {
+    "x": 1.25,
+    "y": 1.32,
+    "z": 1.14
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/tree-stump-8c0513",
+   "thumbnail": "https://polyfork.dev/files/tree-stump-8c0513/renders/hero.png",
+   "credit": "Tree Stump by Polyfork (https://polyfork.dev/asset/tree-stump-8c0513), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/tree-stump-8c0513.glb",
+   "bytes": 61680,
+   "usedFor": [
+    "Dominion tree stump"
+   ]
+  },
+  {
+   "id": "two-story-house-40f6dc",
+   "title": "Two-Story House",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1554,
+   "size_m": {
+    "x": 5.7,
+    "y": 8.37,
+    "z": 7.66
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/two-story-house-40f6dc",
+   "thumbnail": "https://polyfork.dev/files/two-story-house-40f6dc/renders/hero.png",
+   "credit": "Two-Story House by Polyfork (https://polyfork.dev/asset/two-story-house-40f6dc), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/two-story-house-40f6dc.glb",
+   "bytes": 179284,
+   "usedFor": [
+    "Dominion building: house (Kingdom+)"
+   ]
+  },
+  {
+   "id": "village-gatehouse-181a9e",
+   "title": "Village Gatehouse",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1628,
+   "size_m": {
+    "x": 6,
+    "y": 6.8,
+    "z": 1.99
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/village-gatehouse-181a9e",
+   "thumbnail": "https://polyfork.dev/files/village-gatehouse-181a9e/renders/hero.png",
+   "credit": "Village Gatehouse by Polyfork (https://polyfork.dev/asset/village-gatehouse-181a9e), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/village-gatehouse-181a9e.glb",
+   "bytes": 187736,
+   "usedFor": [
+    "Dominion building: castle",
+    "Dominion upgrade dressing (tier 4)"
+   ]
+  },
+  {
+   "id": "village-guard-5f0f6f",
+   "title": "Village Guard",
+   "class": "character",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 4355,
+   "size_m": {
+    "x": 1.66,
+    "y": 1.79,
+    "z": 0.53
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/village-guard-5f0f6f",
+   "thumbnail": "https://polyfork.dev/files/village-guard-5f0f6f/renders/hero.png",
+   "credit": "Village Guard by Polyfork (https://polyfork.dev/asset/village-guard-5f0f6f), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/village-guard-5f0f6f.glb",
+   "bytes": 958492,
+   "usedFor": [
+    "Dominion unit: horseman",
+    "Dominion unit: militia"
+   ]
+  },
+  {
+   "id": "village-tavern-4e94e3",
+   "title": "Village Tavern",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1996,
+   "size_m": {
+    "x": 12.91,
+    "y": 11,
+    "z": 8.41
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/village-tavern-4e94e3",
+   "thumbnail": "https://polyfork.dev/files/village-tavern-4e94e3/renders/hero.png",
+   "credit": "Village Tavern by Polyfork (https://polyfork.dev/asset/village-tavern-4e94e3), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/village-tavern-4e94e3.glb",
+   "bytes": 231364,
+   "usedFor": [
+    "Dominion building: town_center (Feudal+)",
+    "Dominion building: town_center (Tribal+)"
+   ]
+  },
+  {
+   "id": "village-well-f8e361",
+   "title": "Village Well",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 788,
+   "size_m": {
+    "x": 1.96,
+    "y": 2.56,
+    "z": 1.53
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/village-well-f8e361",
+   "thumbnail": "https://polyfork.dev/files/village-well-f8e361/renders/hero.png",
+   "credit": "Village Well by Polyfork (https://polyfork.dev/asset/village-well-f8e361), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/village-well-f8e361.glb",
+   "bytes": 92388,
+   "usedFor": [
+    "Dominion building: town_center (Feudal+)",
+    "Dominion building: town_center (Tribal+)"
+   ]
+  },
+  {
+   "id": "villager-40255c",
+   "title": "Male Villager",
+   "class": "character",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 3735,
+   "size_m": {
+    "x": 1.67,
+    "y": 1.73,
+    "z": 0.38
+   },
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+   ],
+   "skeleton": true,
+   "page": "https://polyfork.dev/asset/villager-40255c",
+   "thumbnail": "https://polyfork.dev/files/villager-40255c/renders/hero.png",
+   "credit": "Male Villager by Polyfork (https://polyfork.dev/asset/villager-40255c), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/villager-40255c.glb",
+   "bytes": 816324,
+   "usedFor": [
+    "Dominion unit: villager"
+   ]
+  },
+  {
+   "id": "wall-corner-tower-524c61",
+   "title": "Wall Corner Tower",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 3428,
+   "size_m": {
+    "x": 8,
+    "y": 12.44,
+    "z": 8
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wall-corner-tower-524c61",
+   "thumbnail": "https://polyfork.dev/files/wall-corner-tower-524c61/renders/hero.png",
+   "credit": "Wall Corner Tower by Polyfork (https://polyfork.dev/asset/wall-corner-tower-524c61), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wall-corner-tower-524c61.glb",
+   "bytes": 392080,
+   "usedFor": [
+    "Dominion building: castle",
+    "Dominion building: star_fort",
+    "Dominion building: town_center (Renaissance+)"
+   ]
+  },
+  {
+   "id": "wall-module-b92556",
+   "title": "Wall Module",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 788,
+   "size_m": {
+    "x": 2,
+    "y": 3,
+    "z": 0.32
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wall-module-b92556",
+   "thumbnail": "https://polyfork.dev/files/wall-module-b92556/renders/hero.png",
+   "credit": "Wall Module by Polyfork (https://polyfork.dev/asset/wall-module-b92556), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wall-module-b92556.glb",
+   "bytes": 91436,
+   "usedFor": [
+    "Dominion building: stone_wall (Tribal+)",
+    "Dominion upgrade dressing (tier 4)"
+   ]
+  },
+  {
+   "id": "wall-watchtower-721547",
+   "title": "Wall Watchtower",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 2630,
+   "size_m": {
+    "x": 4,
+    "y": 4.8,
+    "z": 4
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wall-watchtower-721547",
+   "thumbnail": "https://polyfork.dev/files/wall-watchtower-721547/renders/hero.png",
+   "credit": "Wall Watchtower by Polyfork (https://polyfork.dev/asset/wall-watchtower-721547), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wall-watchtower-721547.glb",
+   "bytes": 301104,
+   "usedFor": [
+    "Dominion building: archery_range (Imperial+)",
+    "Dominion building: castle",
+    "Dominion building: town_center (Imperial+)",
+    "Dominion building: town_center (Kingdom+)",
+    "Dominion building: wall_tower",
+    "Dominion upgrade dressing (tier 4)"
+   ]
+  },
+  {
+   "id": "wall-with-door-f936e9",
+   "title": "Wall with Door",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 972,
+   "size_m": {
+    "x": 2,
+    "y": 3,
+    "z": 0.38
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wall-with-door-f936e9",
+   "thumbnail": "https://polyfork.dev/files/wall-with-door-f936e9/renders/hero.png",
+   "credit": "Wall with Door by Polyfork (https://polyfork.dev/asset/wall-with-door-f936e9), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wall-with-door-f936e9.glb",
+   "bytes": 111144,
+   "usedFor": [
+    "Dominion building: stone_gate (Tribal+)"
+   ]
+  },
+  {
+   "id": "war-drum-on-stand-cbb91a",
+   "title": "War Drum On Stand",
+   "class": "prop",
+   "kit": "medieval-japan-cb01ad",
+   "triangles": 636,
+   "size_m": {
+    "x": 1,
+    "y": 1.35,
+    "z": 1
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/war-drum-on-stand-cbb91a",
+   "thumbnail": "https://polyfork.dev/files/war-drum-on-stand-cbb91a/renders/hero.png",
+   "credit": "War Drum On Stand by Polyfork (https://polyfork.dev/asset/war-drum-on-stand-cbb91a), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/war-drum-on-stand-cbb91a.glb",
+   "bytes": 75128,
+   "usedFor": [
+    "Dominion building: barracks (Renaissance+)"
+   ]
+  },
+  {
+   "id": "war-pick-4cd4eb",
+   "title": "War Pick",
+   "class": "prop",
+   "kit": "primal-future-armory-kit-d7c368",
+   "triangles": 548,
+   "size_m": {
+    "x": 0.51,
+    "y": 0.8,
+    "z": 0.08
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/war-pick-4cd4eb",
+   "thumbnail": "https://polyfork.dev/files/war-pick-4cd4eb/renders/hero.png",
+   "credit": "War Pick by Polyfork (https://polyfork.dev/asset/war-pick-4cd4eb), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/war-pick-4cd4eb.glb",
+   "bytes": 65396,
+   "usedFor": [
+    "Dominion held gear: warPick"
+   ]
+  },
+  {
+   "id": "watchtower-140f78",
+   "title": "Watchtower",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1736,
+   "size_m": {
+    "x": 3.61,
+    "y": 9.45,
+    "z": 4.56
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/watchtower-140f78",
+   "thumbnail": "https://polyfork.dev/files/watchtower-140f78/renders/hero.png",
+   "credit": "Watchtower by Polyfork (https://polyfork.dev/asset/watchtower-140f78), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/watchtower-140f78.glb",
+   "bytes": 200644,
+   "usedFor": [
+    "Dominion building: town_center (Feudal+)",
+    "Dominion building: watch_tower (Tribal+)",
+    "Dominion upgrade dressing (tier 3)"
+   ]
+  },
+  {
+   "id": "water-mill-b31972",
+   "title": "Water Mill",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1758,
+   "size_m": {
+    "x": 4,
+    "y": 7.89,
+    "z": 3.98
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/water-mill-b31972",
+   "thumbnail": "https://polyfork.dev/files/water-mill-b31972/renders/hero.png",
+   "credit": "Water Mill by Polyfork (https://polyfork.dev/asset/water-mill-b31972), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/water-mill-b31972.glb",
+   "bytes": 205776,
+   "usedFor": [
+    "Dominion building: lumber_camp (Renaissance+)"
+   ]
+  },
+  {
+   "id": "water-trough-318ee1",
+   "title": "Water Trough",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 670,
+   "size_m": {
+    "x": 2.35,
+    "y": 0.65,
+    "z": 1.06
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/water-trough-318ee1",
+   "thumbnail": "https://polyfork.dev/files/water-trough-318ee1/renders/hero.png",
+   "credit": "Water Trough by Polyfork (https://polyfork.dev/asset/water-trough-318ee1), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/water-trough-318ee1.glb",
+   "bytes": 78964,
+   "usedFor": [
+    "Dominion building: stable (Tribal+)"
+   ]
+  },
+  {
+   "id": "weapon-rack-962f74",
+   "title": "Weapon Rack",
+   "class": "prop",
+   "kit": "the-ultimate-rpg-character-a066e1",
+   "triangles": 731,
+   "size_m": {
+    "x": 1.74,
+    "y": 1.5,
+    "z": 0.5
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/weapon-rack-962f74",
+   "thumbnail": "https://polyfork.dev/files/weapon-rack-962f74/renders/hero.png",
+   "credit": "Weapon Rack by Polyfork (https://polyfork.dev/asset/weapon-rack-962f74), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/weapon-rack-962f74.glb",
+   "bytes": 84652,
+   "usedFor": [
+    "Dominion building: barracks (Kingdom+)",
+    "Dominion building: barracks (Tribal+)"
+   ]
+  },
+  {
+   "id": "wheat-crop-7e08e6",
+   "title": "Wheat Crop",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 672,
+   "size_m": {
+    "x": 0.58,
+    "y": 0.89,
+    "z": 0.48
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wheat-crop-7e08e6",
+   "thumbnail": "https://polyfork.dev/files/wheat-crop-7e08e6/renders/hero.png",
+   "credit": "Wheat Crop by Polyfork (https://polyfork.dev/asset/wheat-crop-7e08e6), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wheat-crop-7e08e6.glb",
+   "bytes": 86340,
+   "usedFor": [
+    "Dominion building: farm"
+   ]
+  },
+  {
+   "id": "wheelbarrow-0f8406",
+   "title": "Wheelbarrow",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 556,
+   "size_m": {
+    "x": 0.54,
+    "y": 0.75,
+    "z": 1.3
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wheelbarrow-0f8406",
+   "thumbnail": "https://polyfork.dev/files/wheelbarrow-0f8406/renders/hero.png",
+   "credit": "Wheelbarrow by Polyfork (https://polyfork.dev/asset/wheelbarrow-0f8406), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wheelbarrow-0f8406.glb",
+   "bytes": 65096,
+   "usedFor": [
+    "Dominion carried load: wheelbarrow"
+   ]
+  },
+  {
+   "id": "wildflower-68d3a1",
+   "title": "Wildflower",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 405,
+   "size_m": {
+    "x": 0.15,
+    "y": 0.4,
+    "z": 0.15
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wildflower-68d3a1",
+   "thumbnail": "https://polyfork.dev/files/wildflower-68d3a1/renders/hero.png",
+   "credit": "Wildflower by Polyfork (https://polyfork.dev/asset/wildflower-68d3a1), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wildflower-68d3a1.glb",
+   "bytes": 47936,
+   "usedFor": [
+    "Dominion scenery: grass"
+   ]
+  },
+  {
+   "id": "windmill-3aad49",
+   "title": "Windmill",
+   "class": "building",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 1842,
+   "size_m": {
+    "x": 5.65,
+    "y": 9.6,
+    "z": 4.18
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/windmill-3aad49",
+   "thumbnail": "https://polyfork.dev/files/windmill-3aad49/renders/hero.png",
+   "credit": "Windmill by Polyfork (https://polyfork.dev/asset/windmill-3aad49), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/windmill-3aad49.glb",
+   "bytes": 210928,
+   "usedFor": [
+    "Dominion building: mill (Imperial+)",
+    "Dominion building: mill (Tribal+)"
+   ]
+  },
+  {
+   "id": "wine-inn-a41b12",
+   "title": "Wine Inn",
+   "class": "building",
+   "kit": "three-kingdoms-settlements-a-1e817b",
+   "triangles": 3161,
+   "size_m": {
+    "x": 8,
+    "y": 8.88,
+    "z": 8
+   },
+   "clips": [
+    "tick"
+   ],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wine-inn-a41b12",
+   "thumbnail": "https://polyfork.dev/files/wine-inn-a41b12/renders/hero.png",
+   "credit": "Wine Inn by Polyfork (https://polyfork.dev/asset/wine-inn-a41b12), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wine-inn-a41b12.glb",
+   "bytes": 376808,
+   "usedFor": [
+    "Dominion building: bazaar",
+    "Dominion building: market (Renaissance+)"
+   ]
+  },
+  {
+   "id": "wooden-crate-b9c96a",
+   "title": "Wooden Crate",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 700,
+   "size_m": {
+    "x": 0.9,
+    "y": 0.61,
+    "z": 0.66
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wooden-crate-b9c96a",
+   "thumbnail": "https://polyfork.dev/files/wooden-crate-b9c96a/renders/hero.png",
+   "credit": "Wooden Crate by Polyfork (https://polyfork.dev/asset/wooden-crate-b9c96a), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wooden-crate-b9c96a.glb",
+   "bytes": 80972,
+   "usedFor": [
+    "Dominion construction site"
+   ]
+  },
+  {
+   "id": "wooden-crate-e46521",
+   "title": "Wooden Crate",
+   "class": "prop",
+   "kit": "cozy-farm-cc979f",
+   "triangles": 308,
+   "size_m": {
+    "x": 0.6,
+    "y": 0.6,
+    "z": 0.6
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wooden-crate-e46521",
+   "thumbnail": "https://polyfork.dev/files/wooden-crate-e46521/renders/hero.png",
+   "credit": "Wooden Crate by Polyfork (https://polyfork.dev/asset/wooden-crate-e46521), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wooden-crate-e46521.glb",
+   "bytes": 36772,
+   "usedFor": [
+    "Dominion building: market (Tribal+)"
+   ]
+  },
+  {
+   "id": "wooden-fence-3d8ee7",
+   "title": "Wooden Fence",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 464,
+   "size_m": {
+    "x": 2,
+    "y": 1.22,
+    "z": 0.15
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wooden-fence-3d8ee7",
+   "thumbnail": "https://polyfork.dev/files/wooden-fence-3d8ee7/renders/hero.png",
+   "credit": "Wooden Fence by Polyfork (https://polyfork.dev/asset/wooden-fence-3d8ee7), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wooden-fence-3d8ee7.glb",
+   "bytes": 54576,
+   "usedFor": [
+    "Dominion upgrade dressing (tier 1)"
+   ]
+  },
+  {
+   "id": "wooden-gate-0e001c",
+   "title": "Wooden Gate",
+   "class": "prop",
+   "kit": "medieval-village-kit-ca0b43",
+   "triangles": 630,
+   "size_m": {
+    "x": 2.03,
+    "y": 1.72,
+    "z": 0.4
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wooden-gate-0e001c",
+   "thumbnail": "https://polyfork.dev/files/wooden-gate-0e001c/renders/hero.png",
+   "credit": "Wooden Gate by Polyfork (https://polyfork.dev/asset/wooden-gate-0e001c), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wooden-gate-0e001c.glb",
+   "bytes": 73156,
+   "usedFor": [
+    "Dominion building: palisade_gate (Tribal+)"
+   ]
+  },
+  {
+   "id": "wooden-hand-cart-3ae5b5",
+   "title": "Wooden Hand Cart",
+   "class": "vehicle",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 1416,
+   "size_m": {
+    "x": 1.46,
+    "y": 0.96,
+    "z": 2.41
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wooden-hand-cart-3ae5b5",
+   "thumbnail": "https://polyfork.dev/files/wooden-hand-cart-3ae5b5/renders/hero.png",
+   "credit": "Wooden Hand Cart by Polyfork (https://polyfork.dev/asset/wooden-hand-cart-3ae5b5), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wooden-hand-cart-3ae5b5.glb",
+   "bytes": 162028,
+   "usedFor": [
+    "Dominion unit: ram",
+    "Dominion unit: siege_tower"
+   ]
+  },
+  {
+   "id": "wooden-palisade-d4f4db",
+   "title": "Wooden Palisade",
+   "class": "prop",
+   "kit": "medieval-japan-cb01ad",
+   "triangles": 434,
+   "size_m": {
+    "x": 2,
+    "y": 2.4,
+    "z": 0.38
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/wooden-palisade-d4f4db",
+   "thumbnail": "https://polyfork.dev/files/wooden-palisade-d4f4db/renders/hero.png",
+   "credit": "Wooden Palisade by Polyfork (https://polyfork.dev/asset/wooden-palisade-d4f4db), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/wooden-palisade-d4f4db.glb",
+   "bytes": 51148,
+   "usedFor": [
+    "Dominion building: palisade (Tribal+)",
+    "Dominion building: town_center (Feudal+)",
+    "Dominion upgrade dressing (tier 2)"
+   ]
+  },
+  {
+   "id": "young-pine-0d7695",
+   "title": "Young Pine",
+   "class": "prop",
+   "kit": "nature-forest-kit-f29d6a",
+   "triangles": 270,
+   "size_m": {
+    "x": 1.84,
+    "y": 3,
+    "z": 1.87
+   },
+   "clips": [],
+   "skeleton": false,
+   "page": "https://polyfork.dev/asset/young-pine-0d7695",
+   "thumbnail": "https://polyfork.dev/files/young-pine-0d7695/renders/hero.png",
+   "credit": "Young Pine by Polyfork (https://polyfork.dev/asset/young-pine-0d7695), CC BY 4.0",
+   "license": "CC BY 4.0",
+   "file": "models/polyfork/young-pine-0d7695.glb",
+   "bytes": 32528,
+   "usedFor": [
+    "Dominion tree"
+   ]
+  }
+ ]
+}

@@ -1,93 +1,58 @@
-# Age of AI · Battle Arena & Dominion
+# Age of AI · Dominion
 
-**A real-time strategy simulation where AI rulers build cities, govern people, and lead armies.**
+**A real-time medieval strategy war where every nation is ruled by a real AI model.**
 
 ![2–8 empires · Isometric RTS · Free exhibitions · JSON reports](docs/badges.svg)
 
-Set the map and choose the contenders, then watch the match as a spectator. Follow a ruler’s decisions, inspect individual people and buildings, or compare what each empire invested in before the next war. Both editions run locally with built-in strategists and no API keys.
+Pick up to eight models (OpenAI, Anthropic, Google, xAI, DeepSeek, Mistral, OpenRouter or Groq, each with your own API key) and watch them build cities, govern their people, research, trade, make and break treaties, and go to war on one shared map. Every model plays under the same rules, sees only its own nation and what its scouts found, and learns from its past matches.
 
-[Quick start](#quick-start) · [Game systems](#game-systems) · [Victory and Wonders](#victory-and-wonders) · [Analytics](#match-analytics) · [Architecture](#architecture)
+[Quick start](#quick-start) · [How models rule](#how-models-rule) · [Game systems](#game-systems) · [League and analytics](#league-and-analytics) · [Architecture](#architecture)
 
-![Valoria's town, farms, and troops during a four-nation Dominion battle](arena/docs/screenshots/dominion/valoria-battlefield.png)
-
-*Dominion at 38:26. Troops gather near Valoria while the event log records a raid, a building capture, and a trade agreement.*
+![Valoria's town, farms, and troops during a four-nation Dominion battle](empires/docs/screenshots/valoria-battlefield.png)
 
 ## Quick start
 
-### Battle Arena
-
-Battle Arena is a conquest sandbox with scripted exhibitions and server-run API matches. From the repository root, with **Node.js 22.12+**:
-
-```sh
-cd arena
-npm ci
-npm run dev
-```
-
-Open the viewer. For a fresh example, select **New match**, choose **Great Frontier**, set **4 players**, and enter seed **42671**. Select **Launch exhibition**, then switch to one empire’s vision to see what it has scouted. [Open Battle Arena locally](http://127.0.0.1:5173)
-
-### Dominion
-
-Dominion is a medieval simulation with named rulers and heroes, provincial politics, trade, and faith. From the repository root, with **Node.js 18+**:
+With **Node.js 18+** (no install, no dependencies):
 
 ```sh
 cd empires
 node server.mjs
 ```
 
-Select **New Battle**, leave **Live** unchecked, and select **Start Battle**. Click a nation card to inspect its realm, army, and recent decisions. If port 8080 is busy, set `PORT` before starting the server. [Open Dominion locally](http://localhost:8080)
+Open [http://localhost:8080](http://localhost:8080), go to **AI Keys & Models**, save a key for each provider you want to use (one key per provider, shared by every nation on it) and choose the model for each seat. Then **New Battle → Start Battle**. A battle starts only when every nation's provider has a key. If port 8080 is busy, set `PORT`. Open `/gallery.html` to see every 3D model, age tier and upgrade.
+
+## How models rule
+
+- **The model decides everything:** economy, research, ages, buildings, army size and mix, attacks, diplomacy, government, laws, faith and trade. An executor only carries out its orders between turns (gathering, building, training, defending the town when attacked). There is no built-in strategy.
+- **Same rules, private view.** Every model gets the same instructions and a report of its own nation only. Rival strength, age and location appear only after scouting.
+- **Every order is checked.** Refused orders come back with a reason on the next turn (not at war, target not scouted, locked tech, opening peace …), together with orders that could not be done yet. Attacks need war and a scouted target. Peace, alliances and trade agreements need both models to agree.
+- **Keys and budgets.** Keys are encrypted on the local server, never sent back to the browser and never written to reports. Each nation has a budget per game; every turn's worst-case cost is reserved before the call and real usage is charged after it.
+- **Learning.** After each match every model gets a lesson from what happened (result, refused orders, best and worst decisions, how it fell) plus its own written reflection. Its next briefing includes its Elo, its record against the other models and its last lessons.
 
 ## Game systems
 
-### People, work, and the economy
+- **Economy:** villagers gather food, wood, stone, gold and iron, farm, build and repair; trade caravans and cogs, luxury goods, market trading, taxes and tolls.
+- **Society and government:** happiness, famine, disease, unrest and rebellions; rulers and heirs, seven governments, nine ministries, laws, governors and provinces; invented religions with rites and sacred sites.
+- **Knowledge:** five ages (Tribal → Renaissance) built as a pyramid of buildings; a technology tree; Schools and Universities that speed research.
+- **War:** unit counters, formations, flanking, charges, morale and rout, heroes, wounded and medicine, walls, gates and traps, sieges, fleets, captures and surrender.
+- **Diplomacy:** war and peace, alliances, trade agreements, embargoes and tribute, all by offer and answer between the models.
+- **3D world:** three.js with Polyfork models (CC BY 4.0), shadows and detailed terrain. Buildings change with the ages and soldiers with their armour and weapons research. See [empires/docs/ASSETS.md](empires/docs/ASSETS.md).
 
-Villagers walk to resource deposits, carry supplies home, work farms, and build. Houses add room for workers and troops. Recruiting a larger army puts more pressure on food supplies. In Battle Arena, soldiers also draw wages, and advanced equipment depends on villagers staffing refineries that turn ore and timber into metal.
+## League and analytics
 
-In Dominion, food shortages, high taxes, casualties, and disease can lower happiness. That reduces productivity and morale. Trade caravans bring in gold, while hospitals and priests help wounded soldiers recover.
+![Dominion analytics with score histories, projected trends, and momentum for four nations](empires/docs/screenshots/analytics-overview.png)
 
-### Government, law, and diplomacy
-
-| Battle Arena | Dominion |
-| --- | --- |
-| The Council Hall lets an empire adopt a Monarchy for faster construction, a Republic for stronger gathering and taxes, or a War Council for faster recruitment. Departments draw staff from the same pool as farms and industry. | Governments change how a nation raises money, fights, and keeps people content. Monarchies pass power to heirs and can face succession crises. Republics elect War, Peace, or Merchant parties. |
-| Market trades settle only when both sides can pay. Temporary truces require acceptance. | Governors manage provinces, where loyalty can fall far enough to trigger rebellion. Laws have costs. Conscription speeds up training but reduces happiness, and public feasts raise happiness at the cost of food. Alliances, embargoes, and tribute demands give rulers more ways to negotiate. |
-
-### Education, construction, and upgrades
-
-**Battle Arena** ties progress to finished buildings and available workers. A depot unlocks the lumber camp, the camp supports houses and farms, and housing plus the camp unlock the barracks. Higher town levels unlock more advanced structures. Builders must reach a site to make progress, and research pauses when no scholars are present at the required building.
-
-**Dominion** advances through Tribal, Feudal, Kingdom, Imperial, and Renaissance ages. Completed buildings unlock new branches of the technology tree. Universities can research Scholarship, and printing presses can research Printed Books. Later ages open stronger unit lines and structures, including musketeers, bombard cannons, and star forts.
-
-### Warriors, soldiers, and heroes
-
-**Battle Arena** separates infantry, ranged, cavalry, and siege orders. Spearmen counter cavalry, cavalry can close on archers, and rams deal heavy damage to buildings. The AI must scout targets before ordering attacks. Hills, rivers, and forests affect how armies reach the fight.
-
-**Dominion** adds cavalry flanks, siege camps, and morale. Soldiers can rout when surrounded or after heavy losses. A named hero can raise nearby morale and earn fame in battle, progressing from Captain to Commander, Warlord, and Legend.
-
-## Victory and Wonders
-
-| Edition | Conquest | Wonder |
-| --- | --- | --- |
-| Battle Arena | Destroying a town center eliminates its empire. The last surviving empire or team wins, with no match timer. | Requires Town Center L10, Academy L3, Council Hall L3, and Temple L2. The completed Wonder has a five-minute timer that unlocks a 10% gathering bonus. |
-| Dominion | In total conquest, a nation falls after losing its remaining people on land and all buildings except walls and traps. A faster setup option focuses on town centers and castles. | A City with a University and Castle can build a Wonder in the Imperial Age. When Wonder victory is enabled, keeping it standing for 15 simulation minutes wins the match. |
-
-## Match analytics
-
-![Dominion analytics with score histories, projected trends, and momentum for four nations](arena/docs/screenshots/dominion/analytics-overview.png)
-
-*Dominion at 38:49. Solid lines show recorded scores and dashed lines project the next 20 minutes from those trends.*
-
-- **Battle Arena Stats** shows army strength over time, accepted and rejected orders, and API call counts, token usage, latency, and estimated cost for live matches. **Report** exports the match timeline and decisions as JSON.
-- **Dominion Analytics** compares momentum, build orders, and play styles. It grades decisions against later outcomes and can compare the current match with recorded games. Press **I** to open it and use **Export JSON** to save the data.
+- **🏅 League & Matches:** Elo per model, games, wins, tokens, money spent and lessons; every finished match with placements, Elo changes, cost and accepted/refused orders, and a downloadable **Report JSON** (timeline, every decision with its grade, every model turn with its plan and order results).
+- **📈 Analytics** (key **I**): momentum and 20-minute forecasts, play styles and build orders, decisions graded A–F, orders accepted and refused per nation, every model call with tokens, latency and cost, what wins across recorded matches, and an AI Analyst that writes a full analysis.
 
 ## Architecture
 
-| Layer | Battle Arena | Dominion |
-| --- | --- | --- |
-| Simulation | JavaScript engine applies the rules for movement, economy, buildings, combat, and fog of war. [Engine](arena/src/engine.mjs) · [Rules](arena/src/rules.mjs) | JavaScript game loop handles society, combat, trade, and victory. [Simulation](empires/src/game.js) · [Game data](empires/src/config.js) |
-| AI decisions | Exhibitions use scripted plans in the browser. Live matches run on Node.js or Cloudflare Durable Objects. Each model receives its own empire’s observation and submits actions the engine validates. [Match runner](arena/src/arena.mjs) · [Provider adapters](arena/src/providers.mjs) | Built-in generals manage economies and armies. Optional live models provide strategic orders through the Node server. [Built-in AI](empires/src/ai.js) · [Model integration](empires/src/llm.js) |
-| Presentation | React and Vite power the interface. Canvas renders the isometric world. [Client](arena/src/client/) | The browser renders the world on Canvas and displays a spectator HUD and analytics. [Renderer](empires/src/render/) · [Interface](empires/src/ui/) |
+| Layer | Where |
+| --- | --- |
+| Simulation | [Game](empires/src/game.js) · [Nations](empires/src/player.js) · [Game data](empires/src/config.js) |
+| Model turns | [Reports, validation, timing](empires/src/llm.js) · [Executor](empires/src/ai.js) · [Learning](empires/src/learning.js) |
+| Server | [server.mjs](empires/server.mjs) · [Key vault](empires/server/vault.mjs) · [Metered turns](empires/server/runner.mjs) · [League](empires/server/league.mjs) |
+| Presentation | [3D renderer](empires/src/render/) · [Interface](empires/src/ui/) |
+| Tests | `node --test tests` in `empires/` |
 
-Battle Arena can carry lessons from a model’s last three matches into its next prompts. The lessons summarize past outcomes, rejected orders, and resource shortages so the same model can try a different strategy. [Match records and model observations](arena/docs/design.md#model-turns-records-and-privacy)
-
-[Battle Arena guide](arena/README.md) · [Rules and architecture](arena/docs/design.md) · [Deployment](arena/docs/deployment.md) · [Dominion guide](empires/README.md) · [Screenshot gallery](arena/docs/dominion-gallery.md)
+[Dominion guide](empires/README.md) · [Screenshot gallery](empires/docs/gallery.md) · [3D asset catalogue](empires/docs/ASSETS.md)

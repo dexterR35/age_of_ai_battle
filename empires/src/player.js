@@ -1,12 +1,12 @@
 // A nation: resources, technology, population, government, religion, society.
-import { GOV_CHANGE, UNITS, BUILDINGS, TECHS, AGES, CIVS, GOVERNMENTS, DEPARTMENTS, DEPT_UPKEEP, TAX, DOCTRINES, RITES, LINES, POP_MAX, RES, AI, FOUND_FAITH, LAWS, LAW_CHANGE_COST, GOVERNOR_TRAITS, RULER_TRAITS, PARTIES, GOODS, TOWN_RANKS, RULER_TITLES, HERO_NAMES, HERO_EPITHETS } from './config.js';
+import { GOV_CHANGE, UNITS, BUILDINGS, TECHS, AGES, CIVS, GOVERNMENTS, DEPARTMENTS, DEPT_UPKEEP, TAX, DOCTRINES, RITES, LINES, POP_MAX, RES, AI, FOUND_FAITH, LAWS, LAW_CHANGE_COST, GOVERNOR_TRAITS, RULER_TRAITS, PARTIES, GOODS, TOWN_RANKS, RULER_TITLES, HERO_NAMES } from './config.js';
 
 const START_RES = { low: { food: 150, wood: 150, stone: 100, gold: 50, iron: 0 }, standard: { food: 250, wood: 250, stone: 150, gold: 100, iron: 0 }, high: { food: 800, wood: 800, stone: 500, gold: 400, iron: 100 } };
 
 export class Player {
   constructor(game, id, cfg) {
     this.g = game; this.id = id; this.cfg = cfg;
-    this.aiKey = cfg.ai; this.profile = cfg.profile || AI[cfg.ai];
+    this.aiKey = cfg.ai; this.profile = AI[cfg.ai]; // the seat: name and default model
     this.name = cfg.name || this.profile.name;
     this.color = cfg.color; this.team = cfg.team ?? null;
     this.civKey = cfg.civ; this.civ = CIVS[cfg.civ];
@@ -53,6 +53,9 @@ export class Player {
     add(TOWN_RANKS[this.townRank].fx);
     if (this.civ.monument && this.blds.some(b => b.type === 'monument' && b.done)) add(this.civ.monument.fx);
     if (m['gather.all']) for (const r of RES) m['gather.' + r] = (m['gather.' + r] || 0) + m['gather.all'];
+    // schools and universities: scholars speed every research
+    let schools = 0, unis = 0; for (const b of this.blds) if (b.done) { if (b.type === 'school') schools++; else if (b.type === 'university') unis++; }
+    m.research = (m.research || 0) + Math.min(3, schools) * BUILDINGS.school.research + Math.min(2, unis) * BUILDINGS.university.research;
     this.mods = m; this.cache = {};
   }
   // Effective stats of a unit type for this nation.
@@ -311,12 +314,7 @@ export class Player {
     g.log(`🏛 ${this.name} proclaims a ${G.name}.`, 'civic', [this.id], this.home.x, this.home.y);
     return true;
   }
-  setDepartment(key, lv) {
-    if (!this.has('council_hall') || !(key in this.departments)) return false;
-    lv = Math.max(0, Math.min(this.age >= 3 ? 3 : 2, lv | 0));
-    if (this.departments[key] === lv) return false;
-    this.departments[key] = lv; this.recalc(); return true;
-  }
+
   score() {
     let s = this.stats.razed * 20 + this.stats.kills * 4 + this.age * 150 + this.techs.size * 12;
     for (const u of this.units) s += u.cls === 'villager' ? 3 : u.pop * 6;
